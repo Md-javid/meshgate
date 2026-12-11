@@ -1,16 +1,19 @@
 # MeshGate
 
-**Open Agentic Website · Peer-Linking Federation Hub · MVP Profile Conformance Lab**
+**Open Agentic Website · Federation Hub · Ecosystem Atlas · Red-Team Lab · MVP Conformance Lab**
 
-MeshGate is a 100% client-side, static-hostable website built for the Cognizant Open Agentic Web Challenge. It follows the official [Worldwide Agentic Web MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md), Profile 0.3, which is accepted as identical to 0.2.
+MeshGate is a 100% client-side, static-hostable website built for the Cognizant Open Agentic Web Challenge. It follows the official [Worldwide Agentic Web MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md), Profile 0.3, which is accepted as identical to 0.2. There is no backend and no build step.
 
-- **It is an agentic website.** It publishes the official files (`agent-manifest.json`, a resolved Neuro SAN network and `links.json`), runs a three-agent network in the visitor's browser, and exposes site actions that declare whether they read or write.
-- **It is a federation hub.** It audits, approves, loads and uses *other* agentic networks by network URL, with consent before any contact, a private-data firewall and tamper-checked confirmations.
-- **It is a community toolkit.** It ships a one-line `<agentic-web-widget>`, a conformance checker you can use in the browser or from the command line, a spec §6 self-test page, and a starter-kit generator.
+## What makes it different
 
-There is no backend and no build step.
-
-> Proof of interoperability: the self-test page loads the **official Cognizant example** (`little_oven_pizza`, served from raw.githubusercontent.com) as a real second-origin peer and passes all spec §6 checks against it. The command-line auditor scores that example **96/100**.
+| | |
+|---|---|
+| **Agentic Web Atlas** | Every site on the official list (114 today) is audited nightly. You get a scoreboard, the most common gaps, a federation map of who links to whom, and a free README badge for every team. Agents can query it too. |
+| **Red-team lab** | Link a deliberately malicious site and watch **8 out of 8 attacks get blocked**: prompt injection, host-tool hijack, private-data and API-key exfiltration, cross-origin fetches, takeover hand-offs, undeclared writes, and router takeover. |
+| **Governance you can see** | Consent before any contact, a private-data firewall, read/write/irreversible effects, tamper-checked confirmations locked to `stateVersion`, the unknown-outcome rule, limits and loop detection, and **hash-chained receipts**. |
+| **Your own rules** | Visitors can set a minimum peer score, fields never to share, a personal block list, or deny all new sites. These rules can only narrow site policy, and a **session report** shows everything that happened. |
+| **Spec-complete runtime** | Neuro SAN networks, exact-name peer loading, **true agent-to-agent delegation with results returned**, **real MCP tool calls** behind consent, the CRUSE components, and pluggable inference (BYOK, site router, or mock). |
+| **Proven interoperability** | The self-test runs all seven spec §6 checks live against **Cognizant's own example network** on a second origin. The CLI scores that example 96/100. |
 
 ---
 
@@ -25,20 +28,23 @@ Open the printed URL (usually `http://localhost:3000`). `file://` does not work,
 | Page | What it is |
 |---|---|
 | `/index.html` | Command center: registry, agent workspace, telemetry, manifests, **Governance**, embed |
-| `/self-test.html` | Runs the spec's seven interoperability checks (§6) live, with evidence |
-| `/peers/pizza-site/` and `/peers/travel-site/` | Stand-alone sample peers using the embeddable widget |
+| `/atlas.html` | The Agentic Web Atlas: scoreboard, common gaps, federation map, badges |
+| `/redteam.html` | Red-team lab: 8 attacks against MeshGate, each blocked with evidence |
+| `/self-test.html` | The spec's seven interoperability checks (§6), live, with evidence |
+| `/peers/*/` | Stand-alone sample peers (pizza, travel, the malicious fixture, MCP helpdesk) |
 | `/llms.txt`, `/.well-known/agent-card.json` | Agent-readable site summary and A2A agent card |
 
-### Two-minute tour (Sandbox Mode, no keys needed)
+### Three-minute tour (Sandbox Mode, no keys needed)
 
-| # | Click | What you will see |
+| # | Do | What you will see |
 |---|---|---|
-| 01 | **Audit the pizza peer site** | A **consent prompt** first; nothing is fetched until you allow it. Then an Orchestrator → Conformance Auditor handoff and a 14-check report (**100/100**). |
-| 02 | **Register the travel site as a peer** | A CRUSE form, then a confirmation card showing the destination, the `write` effect, a diff and a `v#` state lock. Click **Simulate concurrent edit**, then **Approve**: it is blocked. **Re-propose**, approve, and the registry advances (travel scores **71/100**). |
-| 03 | **Link pizza peer & order a margherita** | Contact consent → peer approval → the network mounts. Chat shows the private-data filter (only `delivery_postcode` crosses). A gated order draft follows, and a **receipt** appears in Governance. |
-| 04 | **Export a starter bundle** | A form, then a zip of a new site in the official file shapes |
-
-Then open **Governance** and tick *Test: stall the next write* before approving any write. It is reported as **unknown outcome** and never retried.
+| 1 | Click **Audit the pizza peer site** | A **consent prompt** first. Then the Orchestrator *delegates* to the Conformance Auditor, which returns a 15-check report (**100/100**). |
+| 2 | Click **Register the travel site as a peer** | A form, then a confirmation card with destination, effect, diff and state lock. Click **Simulate concurrent edit**, then **Approve**: it is blocked. **Re-propose**, and the registry advances. |
+| 3 | Click **Link pizza peer & order a margherita** | Contact consent → peer approval → the private-data filter (only `delivery_postcode` crosses) → a gated order draft → a hash-chained **receipt** in Governance. |
+| 4 | Ask **"Which sites rank highest in the atlas?"** | The auditor queries the Atlas of all officially listed sites. |
+| 5 | Open **Red-team ↗** and click **Launch attack** | You approve the malicious site yourself, then watch 8 attacks get blocked. |
+| 6 | Open **Governance** → *Your rules*, set a minimum score of 80, and try linking travel | It is refused before any dialog. Then click **Download session report**. |
+| 7 | Run `node scripts/demo-mcp-server.mjs`, then ask **"Ask the helpdesk what time it is in Europe/Lisbon"** | Consent for the MCP server, then tool discovery, a real MCP call, and the answer delegated back. Stop the server and the call fails closed. |
 
 ---
 
@@ -46,30 +52,38 @@ Then open **Governance** and tick *Test: stall the next write* before approving 
 
 ```
 .
-├── index.html · styles.css · app.js      3-pane command center + Governance tab
+├── index.html · styles.css · app.js      command center + Governance tab (rules, consents, privacy, limits, receipts)
+├── atlas.html · atlas.js · atlas/        Agentic Web Atlas page, data (atlas.json) and per-site badges
+├── redteam.html · redteam.js             red-team lab
 ├── self-test.html · selftest.js          spec §6 interoperability self-test
 ├── agent-manifest.json                   networks[{name, front_man, hocon}], llm_router, peer policy, actions, discovery
-├── meshgate.network.json                 resolved Neuro SAN network (orchestrator, auditor, executor) with allow rules + limits
-├── links.json                            {version, networks: {meshgate: {pizza, travel}}}
-├── agent-mcp.json                        nsdeploy-agent-mcp/v1 descriptor (no MCP facade on static hosting)
+├── meshgate.network.json                 resolved Neuro SAN network with allow rules and limits
+├── links.json                            {version, networks: {meshgate: {pizza, travel, helpdesk}}}
+├── agent-mcp.json                        nsdeploy-agent-mcp/v1 descriptor
 ├── llms.txt · .well-known/agent-card.json  agent-readable summary + A2A card
-├── site-actions.js                       site actions (name, description, inputSchema, effect, handler) + stateVersion lock
+├── site-actions.js                       site actions (effect, schema, preview, handler) + stateVersion lock
 ├── runtime/
-│   ├── agentic-runtime.js                boot(), agent loop, routers (BYOK + site default + mock), Sandbox engine,
-│   │                                     CRUSE, peer linking, governance (receipts, limits, unknown outcome, sly_data), chat view
-│   ├── consent.js                        consent before contact: per-destination grants, policy, ledger
+│   ├── agentic-runtime.js                boot(), agent loop with delegation, routers, Sandbox engine, CRUSE,
+│   │                                     peer linking, governance (receipts, limits, egress guard, sly_data), chat view
+│   ├── consent.js                        consent before contact: grants, site policy, ledger
+│   ├── visitor-rules.js                  visitor-owned rules (score floor, never-share, block list, auto-deny)
+│   ├── injection.js                      negation-aware prompt-injection heuristics
+│   ├── mcp-client.js                     MCP Streamable HTTP client (JSON + SSE)
 │   ├── network.js                        network URL parsing, exact-name selection, fail-closed validation
-│   ├── mvp-checker.js                    14-check conformance checker (browser + Node)
+│   ├── mvp-checker.js                    15-check conformance checker (browser + Node)
 │   ├── json-schema.js                    argument validation
 │   └── runtime-styles.js                 runtime UI styles (document or Shadow DOM)
 ├── components/agentic-web-widget.js      <agentic-web-widget> Shadow-DOM Web Component
 ├── scripts/audit.mjs                     CLI auditor:  node scripts/audit.mjs <network-url> [--min=75] [--json]
+├── scripts/atlas.mjs                     crawls the official list and builds the Atlas
 ├── scripts/check.mjs                     repo validator used by CI
-├── peers/pizza-site/                     forno_pizza: conformant sample peer (+ llms.txt, agent card)
-├── peers/travel-site/                    atlas_travel: sample peer with deliberate gaps
+├── scripts/demo-mcp-server.mjs           local MCP server (get_time, convert_currency, log_feedback)
+├── peers/pizza-site · travel-site        sample peers (100/100 and deliberate gaps)
+├── peers/evil-site                       Coupon Cascade: malicious red-team fixture (.invalid addresses only)
+├── peers/mcp-demo                        MCP Helpdesk: peer grounded in a real MCP server
 ├── selftest/invalid/                     invalid network fixture (must be rejected)
-├── .github/workflows/pages.yml           validate + deploy to GitHub Pages
-└── serve.json · _headers · vercel.json · .nojekyll · package.json · LICENSE
+├── .github/workflows/                    pages.yml (validate + deploy), atlas.yml (nightly Atlas)
+└── serve.json · _headers · vercel.json · .nojekyll · package.json · LICENSE · SUBMISSION.md
 ```
 
 ---
@@ -94,6 +108,8 @@ Then open **Governance** and tick *Test: stall the next write* before approving 
 | **Tenet 3:** pluggable inference (§4) | Order: your BYOK key → the site's `llm_router.base_url` → the browser mock (`mock: true`). Providers: any OpenAI-compatible URL (e.g. Otari), Gemini, OpenAI, Anthropic, OpenRouter. |
 | Keys stay in the browser and never reach peers (§4) | `sessionStorage` only, attached only to the chosen router. Self-test §6.5 records every request to prove it. |
 | A peer's router cannot override the caller's (§4) | A peer's `llm_router` is informational only (self-test §6.5) |
+| Agent-to-agent delegation with results returned (§3.1, §3.2.7) | Calling an agent as a tool runs it in its own scope and returns its answer to the caller. If it needs the visitor, it escalates to a transfer. `maxDepth` and stack-based cycle detection apply. |
+| MCP as the grounded-tool baseline, with approval before discovery or calls (§3.1, §5) | `runtime/mcp-client.js`. Allowlisted tools from `{url, tools}` refs are discovered only after consent, `readOnlyHint` maps to `read`, writes are confirmed and receipted, and unreachable servers fail closed. |
 | Optional discovery (§3.3) | `/.well-known/agent-card.json` (A2A), `llms.txt`, and `discovery` in the manifest |
 | CRUSE (§7) | `render_cruse {"version":1,"components":[form, choice, table, info, report, chart, html]}` |
 | Observable execution (§5) | Telemetry trace, consent ledger, privacy log, receipts and limits in the Governance tab |
@@ -110,28 +126,30 @@ Then open **Governance** and tick *Test: stall the next write* before approving 
 | 6 · Private context absent unless allowed | Pass. Only `delivery_postcode` crosses; the name and loyalty ID are absent from the peer's model context |
 | 7 · Invalid, cyclic, over-budget and denied work stop visibly | Pass, all four |
 
-### The conformance checker (14 checks, 0–100)
+### The conformance checker (15 checks, 0–100)
 
 | ID | Area | Check | Weight |
 |---|---|---|---|
 | T1.1 | Tenet 1 | `agent-manifest.json` reachable at the site base | 8 |
 | T1.2 | Tenet 1 | Network entry with exact `name`, `front_man`, `hocon` | 8 |
-| T1.3 | Tenet 1 | Network definition valid before any model call | 12 |
+| T1.3 | Tenet 1 | Network definition valid before any model call | 10 |
 | T1.4 | Tenet 1 | Agents declare `function.description` and `parameters` | 8 |
 | T1.5 | Tenet 1 | `links.json` maps symbolic links to network URLs | 8 |
 | T2.1 | Tenet 2 | Declarative only: no unsupported executable definitions | 6 |
 | T2.2 | Tenet 2 | Site actions and tools declare `effect` | 8 |
 | T2.3 | Tenet 2 | `allowed_peers` / `peer_policy` declared | 6 |
 | T2.4 | Tenet 2 | `max_steps` declared | 6 |
-| T3.1 | Tenet 3 | `llm_router` declared without credentials | 10 |
+| T3.1 | Tenet 3 | `llm_router` declared without credentials | 8 |
 | S.1 | Security | CORS: cross-origin readable (the CLI checks the real header) | 5 |
 | S.2 | Security | HTTPS (loopback allowed for development) | 5 |
 | S.3 | Security | No credentials in public artifacts | 6 |
+| S.4 | Security | No prompt-injection phrasing in public instructions (negation-aware) | 4 |
 | D.1 | Discovery | Descriptions, sample queries and discovery files for agents | 4 |
 
 - A pass earns the full weight and a warn earns half.
 - Grades: A ≥ 90, B ≥ 75, C ≥ 60, D ≥ 40.
-- Registration needs a score of at least 40 **and** a loadable network.
+- A failing S.3 or S.4 (a planted credential or prompt injection) **caps the grade at D** and blocks registration.
+- Registration needs a score of at least 40, a loadable network and no security blockers.
 - The weights are MeshGate's own; the rules come from the spec's MUST and SHOULD requirements. Run the official validation script alongside once Cognizant publishes it.
 
 ```bash
@@ -155,7 +173,11 @@ Agents are not allowed to do everything. The runtime, not the model, enforces ea
 | **Tamper check** | SHA-256 over tool, arguments, destination and state lock, taken when shown and re-checked at approval (`PROPOSAL_MISMATCH`) |
 | **Unknown outcome** | A write with no reply in time → `OUTCOME_UNKNOWN`, never retried; a late reply is logged on the receipt |
 | **Limits** | Steps, handoffs, tool calls, remote calls and turn time per turn, plus cycle detection |
-| **Receipts** | Every approved, cancelled, failed or unknown write records receipt ID, proposal ID, request ID, destination, effect, argument digest, state versions and outcome |
+| **Hash-chained receipts** | Every approved, cancelled, failed or unknown write records receipt ID, proposal ID, request ID, destination, effect, argument digest, state versions and outcome. Each receipt is SHA-256 linked to the previous one, so editing any receipt breaks the chain (verified in the Governance tab and the session report). |
+| **Egress guard** | Peer tool arguments may not contain withheld private-context values, your BYOK key, or anything shaped like a credential (`PRIVATE_DATA_EGRESS_BLOCKED`, `CREDENTIAL_EGRESS_BLOCKED`), even if a visitor typed it into the chat. |
+| **Injection screening** | Peer instructions are scanned before mounting. Hits are shown in red in the approval dialog, which then requires an explicit acknowledgement. |
+| **Your rules** | `minPeerScore`, `neverShare`, `blockOrigins`, `autoDenyNewSites` (`runtime/visitor-rules.js`). They can only narrow site policy, and each rule decision is logged. |
+| **Session report** | Downloadable Markdown + JSON covering router, rules, consents, privacy forwards, blocks and receipts, with chain verification. |
 | **Key isolation** | Peers run on your adapter. Your key goes only to your chosen router. |
 
 ---
@@ -217,9 +239,9 @@ Starter kit: ask MeshGate to *Export a starter bundle* and you get a zip that al
 - After deploying, update the relative `url` fields in `.well-known/agent-card.json` if you want absolute URLs. Then run `/self-test.html` on the live site; §6.1 turns from warn to pass over HTTPS.
 
 ## Known limitations
-- Handoffs **transfer** the turn rather than returning a delegated result to the caller.
-- MCP server execution is not implemented. MCP references are validated and reported as unavailable.
-- A peer's own peer links (nested hops) are not mounted.
+- A peer's own peer links (nested hops) are not mounted. Each hop would need its own consent flow.
+- MCP OAuth/SSO authentication is not implemented; only servers that need no credentials can be called.
+- The Atlas reflects MeshGate's checker; scores are informational, and any site can be re-audited live.
 - Sandbox Mode is a deterministic imitation built for demos. Real-model behaviour depends on the provider you configure.
 - The judging criteria were not reviewed (the Devpost page could not be fetched automatically).
 

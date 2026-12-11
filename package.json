@@ -1,6 +1,6 @@
 {
   "name": "meshgate",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Open Agentic Website, peer-linking federation hub and Worldwide Agentic Web MVP Profile conformance lab. Static, client-side, zero build step.",
   "private": true,
   "type": "module",

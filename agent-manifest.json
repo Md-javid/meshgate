@@ -1,7 +1,7 @@
 {
   "brand": "MeshGate",
   "description": "Open Agentic Website, peer-linking federation hub, and Worldwide Agentic Web MVP Profile conformance lab. Audit, approve, link and invoke other agentic sites entirely in the browser.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "profile": "mvp-0.3",
   "networks": [
     {

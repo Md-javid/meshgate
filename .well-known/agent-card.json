@@ -3,7 +3,7 @@
   "name": "MeshGate",
   "description": "Open Agentic Website, peer-linking federation hub and Worldwide Agentic Web MVP Profile conformance lab. Audits agentic websites, keeps a consent-gated peer registry, and links peer networks into the visitor's browser after explicit approval. Runs entirely in the browser; no server-side agent endpoint.",
   "url": "/meshgate",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "documentationUrl": "/llms.txt",
   "provider": {
     "organization": "MeshGate contributors",
@@ -20,7 +20,7 @@
     {
       "id": "audit_agentic_site",
       "name": "Audit an agentic website",
-      "description": "Fetches a site's agent-manifest.json, network definition and links.json (after the visitor consents to contact), runs 14 checks derived from the MVP spec, and returns a 0-100 Trust and Interoperability Score with per-check evidence.",
+      "description": "Fetches a site's agent-manifest.json, network definition and links.json (after the visitor consents to contact), runs 15 checks derived from the MVP spec, and returns a 0-100 Trust and Interoperability Score with per-check evidence.",
       "tags": ["conformance", "audit", "trust-score", "mvp-profile"],
       "examples": ["Audit the pizza peer site", "Audit https://example.org/agents/transit", "Audit all declared peer links"]
     },
