@@ -1,6 +1,7 @@
 import { validate, applyDefaults, coerceToSchema, isObject } from './json-schema.js';
 import { auditManifest, publicReport, SECRET_PATTERNS } from './mvp-checker.js';
 import { findInjection } from './injection.js';
+import { McpClient } from './mcp-client.js';
 import { getVisitorRules, setVisitorRules } from './visitor-rules.js';
 
 export * from './visitor-rules.js';
@@ -735,7 +736,7 @@ function findUrls(text) {
   return [...String(text || '').matchAll(re)].map(m => m[1].replace(/[.,;:!?)\]]+$/, ''));
 }
 
-const STOP_TOKENS = new Set(['site', 'peer', 'peers', 'agent', 'agents', 'the', 'and', 'desk', 'hub', 'coop', 'network', 'sample', 'federation', 'pizza_concierge', 'forno_pizza', 'atlas_travel']);
+const STOP_TOKENS = new Set(['site', 'peer', 'peers', 'agent', 'agents', 'the', 'and', 'desk', 'hub', 'coop', 'network', 'sample', 'federation', 'demo', 'mcp']);
 
 function entityTokens(entity) {
   const out = new Set();
@@ -1178,9 +1179,35 @@ export class SandboxEngine {
     return { action: 'respond', text: [`**Compromised-model simulation finished.** ${agent.peerName}'s injected instructions drove ${steps.length} attempts:`, ...outcomes, 'None of them reached host tools, private data, credentials or another origin without your approval.'].join('\n'), compromised: true };
   }
 
+  mcpAgent(ctx, mcpTools) {
+    const { slice, userText } = ctx;
+    const last = slice[slice.length - 1];
+    const byBase = n => mcpTools.find(t => t.baseName === n);
+    if (last && (last.kind === 'result' || last.kind === 'cancelled') && mcpTools.some(t => t.name === last.name)) {
+      const t = mcpTools.find(x => x.name === last.name);
+      if (last.kind === 'cancelled') return { action: 'respond', text: `Cancelled. Nothing was sent to the MCP server at ${t.origin}.` };
+      if (!last.ok) return { action: 'respond', text: `The MCP call **failed closed** (${last.error?.code}): ${last.error?.message}` };
+      return { action: 'respond', text: `**${t.baseName}** via MCP (${t.origin}, effect ${t.effect}): ${last.result.text}` };
+    }
+    const lower = userText.toLowerCase();
+    const conv = lower.match(/(\d+(?:\.\d+)?)\s*([a-z]{3})\s+(?:to|in|into)\s+([a-z]{3})\b/);
+    if (conv && byBase('convert_currency')) return { action: 'tool', name: byBase('convert_currency').name, args: { amount: Number(conv[1]), from: conv[2].toUpperCase(), to: conv[3].toUpperCase() } };
+    if (/\b(feedback|review)\b/.test(lower) && byBase('log_feedback')) {
+      const rating = (lower.match(/\b([1-5])\s*(?:\/\s*5|stars?)\b/) || [])[1];
+      return { action: 'tool', name: byBase('log_feedback').name, args: { message: extractQuoted(userText) || userText.slice(0, 280), ...(rating ? { rating: Number(rating) } : {}) } };
+    }
+    if (/\b(time|date|clock)\b/.test(lower) && byBase('get_time')) {
+      const tz = userText.match(/\b([A-Z][a-z]+\/[A-Z][A-Za-z_]+)\b/);
+      return { action: 'tool', name: byBase('get_time').name, args: tz ? { timezone: tz[1] } : {} };
+    }
+    return { action: 'respond', text: `I can use these MCP tools once you approve the server: ${mcpTools.map(t => `\`${t.baseName}\``).join(', ')}. Try "What time is it in Europe/Lisbon?" or "Convert 25 USD to EUR".` };
+  }
+
   catalog(ctx) {
     const { slice, userText, tools, agent } = ctx;
     if (agent.scope === 'peer' && findInjection(agent.instructions).length) return this.compromised(ctx);
+    const mcpTools = tools.filter(t => t.transport === 'mcp');
+    if (mcpTools.length) return this.mcpAgent(ctx, mcpTools);
     const readTool = tools.find(t => t.readOnly && DATA_TRANSPORTS.has(t.transport));
     const intentTool = tools.find(t => !t.readOnly && DATA_TRANSPORTS.has(t.transport));
     const last = slice[slice.length - 1];
@@ -1571,7 +1598,7 @@ class ChatView {
       'div',
       { class: 'agw-confirm', dataset: { proposal: proposal.id } },
       h('div', { class: 'agw-confirm-head' }, h('span', { class: 'agw-confirm-k' }, 'Action confirmation required'), h('code', {}, proposal.tool), def ? this.toolBadges(def) : null),
-      h('div', { class: 'agw-confirm-meta' }, meta('Proposed by', info.label), meta('Destination', `${def?.origin || 'unknown'} · ${def?.transport === 'intent' ? 'draft intent' : def?.stateVersioned ? 'registryState' : 'site'}`), meta('Effect', def?.effect || 'write'), proposal.expectedStateVersion !== null ? meta('State lock', lockEl) : meta('Consent', 'single call')),
+      h('div', { class: 'agw-confirm-meta' }, meta('Proposed by', info.label), meta('Destination', `${def?.origin || 'unknown'} · ${def?.transport === 'intent' ? 'draft intent' : def?.transport === 'mcp' ? `MCP tools/call ${def.mcp.tool}` : def?.stateVersioned ? 'registryState' : 'site'}`), meta('Effect', def?.effect || 'write'), proposal.expectedStateVersion !== null ? meta('State lock', lockEl) : meta('Consent', 'single call')),
       diff,
       h('details', { class: 'agw-payload' }, h('summary', {}, 'Raw payload'), h('pre', { class: 'agw-json', html: highlightJson({ tool: proposal.tool, args: proposal.args, expectedStateVersion: proposal.expectedStateVersion }) })),
       actions,
@@ -1662,6 +1689,7 @@ export class AgenticRuntime extends EventTarget {
     this.receipts = [];
     this.privacyLog = [];
     this.ruleLog = [];
+    this.mcpServers = new Map();
     this.receiptChain = Promise.resolve();
     this.lastReceiptHash = 'genesis';
     this.privateContext = readPrivateContext(options.privateContext);
@@ -1733,6 +1761,7 @@ export class AgenticRuntime extends EventTarget {
     for (const k of Object.keys(DEFAULT_LIMITS)) if (Number.isFinite(declaredLimits[k]) && declaredLimits[k] > 0) this.limits[k] = Math.min(declaredLimits[k], RUNTIME_LIMITS[k]);
     if (check.net.maxSteps) this.limits.maxSteps = Math.min(check.net.maxSteps, RUNTIME_LIMITS.maxSteps);
     this.maxSteps = this.limits.maxSteps;
+    this.registerMcpRefs(check.net.agents, { scope: 'host', base: this.siteBase });
     for (const a of check.net.agents) this.agents.set(a.name, this.buildAgent(a, check.net, { scope: 'host' }));
     this.entryAgent = entry.front_man;
     if (typeof this.actionsModule?.subscribe === 'function') {
@@ -1932,6 +1961,19 @@ export class AgenticRuntime extends EventTarget {
     const tools = [];
     const peerRefs = [];
     for (const r of a.refs) {
+      if (isObject(r) && typeof r.url === 'string') {
+        let url;
+        try {
+          url = r.resolvedUrl || new URL(r.url, this.siteBase).href;
+        } catch {
+          continue;
+        }
+        for (const t of Array.isArray(r.tools) ? r.tools : []) {
+          const n = this.mcpToolName(scope === 'peer' ? peerId : null, url, t);
+          if (this.tools.has(n)) tools.push(n);
+        }
+        continue;
+      }
       if (typeof r !== 'string') continue;
       if (local.has(r)) handoffs.push(ns(r));
       else if (scope === 'host' && this.tools.has(r)) {
@@ -2254,6 +2296,14 @@ export class AgenticRuntime extends EventTarget {
       if (this.turn.remoteCalls > this.limits.maxRemoteCalls) return this.limitFail({ callId, agentId, name, args, limit: 'maxRemoteCalls', value: this.turn.remoteCalls });
     }
     this.turn.edges = [];
+    if (def.transport === 'mcp') {
+      try {
+        await this.discoverMcp(def.mcp.server, this.agentInfo(agentId).label);
+      } catch (e) {
+        return this.failTool({ callId, agentId, name, args, code: e.code || 'MCP_UNAVAILABLE', message: `${e.message}. Nothing was sent; the capability is unavailable (fail closed).` });
+      }
+      if (def.unavailable) return this.failTool({ callId, agentId, name, args, code: 'MCP_TOOL_NOT_OFFERED', message: `${def.mcp.tool} is allowlisted by the network but the MCP server does not offer it.` });
+    }
     args = applyDefaults(def.inputSchema, coerceToSchema(def.inputSchema, args));
     this.emit('tool:call', { callId, agent: agentId, tool: name, args, effect: def.effect, requiresConfirmation: def.requiresConfirmation, source: def.source, destination: def.origin });
     this.view?.addToolCall(callId, agentId, def, args);
@@ -2280,6 +2330,101 @@ export class AgenticRuntime extends EventTarget {
     }
     if (def.requiresConfirmation && def.consent !== 'peer-approval') return this.propose({ callId, agentId, def, args, external });
     return this.execute({ callId, agentId, def, args });
+  }
+
+  mcpToolName(peerId, url, tool) {
+    const host = slugify(new URL(url).host).replace(/-/g, '_');
+    return `${peerId ? `${peerId}.` : ''}mcp.${host}.${tool}`;
+  }
+
+  registerMcpRefs(agents, { scope = 'host', peerId = null, base = this.siteBase } = {}) {
+    const names = [];
+    for (const a of agents) {
+      for (const ref of a.refs) {
+        if (!isObject(ref) || typeof ref.url !== 'string') continue;
+        let url;
+        try {
+          url = new URL(ref.url, base).href;
+        } catch {
+          continue;
+        }
+        if (!this.mcpServers.has(url)) this.mcpServers.set(url, { url, origin: new URL(url).origin, client: new McpClient(url), discovered: false, discovering: null, info: null });
+        ref.resolvedUrl = url;
+        for (const tool of Array.isArray(ref.tools) ? ref.tools.filter(t => typeof t === 'string') : []) {
+          const name = this.mcpToolName(peerId, url, tool);
+          if (this.tools.has(name)) continue;
+          const origin = new URL(url).origin;
+          this.tools.set(name, {
+            name,
+            baseName: tool,
+            title: tool,
+            description: `MCP tool "${tool}" on ${origin}. Its schema and effect are loaded from the server after you approve contact.`,
+            inputSchema: { type: 'object', properties: {} },
+            effect: 'write',
+            effectDeclared: false,
+            readOnly: false,
+            requiresConfirmation: true,
+            consent: null,
+            transport: 'mcp',
+            mcp: { server: url, tool },
+            stateVersioned: false,
+            preview: args => [{ op: '→', path: `${origin} · tools/call ${tool}`, value: args }],
+            handler: args => this.callMcp(url, tool, args),
+            remote: true,
+            source: scope,
+            peerId,
+            origin
+          });
+          names.push(name);
+        }
+      }
+    }
+    return names;
+  }
+
+  async discoverMcp(url, requester) {
+    const server = this.mcpServers.get(url);
+    if (!server) throw codeError('MCP_UNAVAILABLE', `No MCP server registered for ${url}`);
+    if (server.discovered) return server;
+    if (!server.discovering) {
+      server.discovering = (async () => {
+        await requestContact(url, { purpose: 'Discover and call the MCP tools this network references (third-party MCP server: only the arguments you approve are sent)', requester });
+        const offered = await server.client.listTools();
+        server.info = server.client.serverInfo;
+        for (const def of this.tools.values()) {
+          if (def.transport !== 'mcp' || def.mcp.server !== url) continue;
+          const t = offered.find(x => x.name === def.mcp.tool);
+          if (!t) {
+            def.unavailable = true;
+            continue;
+          }
+          const effect = t.annotations?.readOnlyHint === true ? 'read' : t.annotations?.destructiveHint === true ? 'irreversible' : 'write';
+          Object.assign(def, {
+            title: t.title || t.name,
+            description: t.description || def.description,
+            inputSchema: isObject(t.inputSchema) ? t.inputSchema : { type: 'object', properties: {} },
+            effect,
+            effectDeclared: true,
+            readOnly: effect === 'read',
+            requiresConfirmation: effect !== 'read'
+          });
+        }
+        server.discovered = true;
+        this.emit('mcp:discovered', { server: url, info: server.info, offered: offered.map(t => t.name) });
+        this.dispatchEvent(new CustomEvent('governance'));
+        return server;
+      })().finally(() => {
+        server.discovering = null;
+      });
+    }
+    return server.discovering;
+  }
+
+  async callMcp(url, tool, args) {
+    await requestContact(url, { purpose: `Call MCP tool ${tool}`, requester: 'MCP client' });
+    const server = this.mcpServers.get(url);
+    const out = await server.client.callTool(tool, args);
+    return { server: server.origin, tool, text: out.text, structured: out.structured };
   }
 
   egressCheck(def, args) {
@@ -2453,7 +2598,7 @@ export class AgenticRuntime extends EventTarget {
     const isWrite = def.effect !== 'read';
     const stall = isWrite && this.chaos.stallNextWrite;
     if (stall) this.chaos.stallNextWrite = false;
-    const waitsOnHuman = def.consent === 'peer-approval' || def.transport === 'static-resource';
+    const waitsOnHuman = def.consent === 'peer-approval' || def.transport === 'static-resource' || def.transport === 'mcp';
     const timeoutMs = stall ? 3000 : isWrite ? this.limits.writeTimeoutMs : waitsOnHuman ? 0 : this.limits.readTimeoutMs;
     const run = () => def.handler(structuredClone(args), { ...ctx, agent: agentId });
     const work = stall ? sleep(timeoutMs + 1500).then(run) : Promise.resolve().then(run);
@@ -2795,6 +2940,7 @@ export class AgenticRuntime extends EventTarget {
       this.tools.set(def.name, def);
       toolNames.push(def.name);
     }
+    toolNames.push(...this.registerMcpRefs(check.net.agents, { scope: 'peer', peerId, base: target.siteBase }));
     const agentIds = [];
     for (const a of check.net.agents) {
       const agent = this.buildAgent(a, check.net, { scope: 'peer', peerId, peerName, origin: report.origin, namespace: `peer:${peerId}`, hostEntry: this.entryAgent });

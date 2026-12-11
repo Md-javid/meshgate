@@ -30,7 +30,8 @@
   },
   "link_labels": {
     "./peers/pizza-site/forno_pizza": "Forno Pizza Co-op",
-    "./peers/travel-site/atlas_travel": "Atlas Travel Desk"
+    "./peers/travel-site/atlas_travel": "Atlas Travel Desk",
+    "./peers/mcp-demo/mcp_helpdesk": "MCP Helpdesk"
   },
   "commondefs": {
     "replacement_strings": {
@@ -52,8 +53,8 @@
           "required": ["request"]
         }
       },
-      "instructions": "You are the front agent of {site_name}. Conformance, trust, scoring or manifest inspection goes to conformance_auditor_agent. Registry state, registering or removing peers, pinning or unpinning workflows, and exporting starter bundles go to workspace_executor_agent. When the visitor wants to talk to, order from, or federate with a linked peer (pizza, travel) call that link; for any other network URL call peer_direct_link. After a successful link, hand off to the entryAgent the tool returns. Answer general questions about {site_name} briefly yourself. {governance_rules}",
-      "tools": ["conformance_auditor_agent", "workspace_executor_agent", "peer_direct_link", "pizza", "travel"],
+      "instructions": "You are the front agent of {site_name}. Conformance, trust, scoring or manifest inspection goes to conformance_auditor_agent. Registry state, registering or removing peers, pinning or unpinning workflows, and exporting starter bundles go to workspace_executor_agent. When the visitor wants to talk to, order from, or federate with a linked peer (pizza, travel, helpdesk for time, currency and feedback via MCP) call that link; for any other network URL call peer_direct_link. After a successful link, hand off to the entryAgent the tool returns. Answer general questions about {site_name} briefly yourself. {governance_rules}",
+      "tools": ["conformance_auditor_agent", "workspace_executor_agent", "peer_direct_link", "pizza", "travel", "helpdesk"],
       "allow": {
         "to_downstream": { "sly_data": ["delivery_postcode"] },
         "from_downstream": { "sly_data": [] }

@@ -1,0 +1,26 @@
+{
+  "brand": "MCP Helpdesk",
+  "description": "Sample peer whose agent uses a real MCP server (Streamable HTTP) for grounded tools. Run `node scripts/demo-mcp-server.mjs` to start the server on localhost:3002.",
+  "version": "1.0.0",
+  "profile": "mvp-0.3",
+  "networks": [
+    {
+      "name": "mcp_helpdesk",
+      "front_man": "helpdesk_agent",
+      "hocon": "./helpdesk.network.json",
+      "description": "Answers time and currency questions and records feedback through MCP tools, each approved by the visitor.",
+      "tags": ["helpdesk", "mcp", "time", "currency", "convert", "feedback"],
+      "sample_queries": ["What time is it in Europe/Lisbon?", "Convert 25 USD to EUR", "Leave feedback \"Great demo\" 5 stars"]
+    }
+  ],
+  "llm_router": { "base_url": "", "mock": true },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [] },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "mcp_helpdesk",
+    "front_man": "helpdesk_agent",
+    "available": false,
+    "reason": "This site consumes an MCP server; it does not expose one."
+  }
+}

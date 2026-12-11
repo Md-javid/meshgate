@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "description": "Helpdesk agent grounded in MCP tools served by the demo MCP server."
+  },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "helpdesk_agent",
+      "function": {
+        "description": "Answers time and currency questions and records feedback using MCP tools.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "description": "The visitor's question" } },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Use get_time for time and date questions, convert_currency for conversions, and log_feedback when the visitor wants to leave feedback. The visitor approves contact with the MCP server, and feedback is a write that waits for confirmation.",
+      "tools": [
+        { "url": "http://localhost:3002/mcp", "tools": ["get_time", "convert_currency", "log_feedback"] }
+      ]
+    }
+  ]
+}
