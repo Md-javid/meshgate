@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "meshgate": {
+      "pizza": "./peers/pizza-site/forno_pizza",
+      "travel": "./peers/travel-site/atlas_travel"
+    }
+  }
+}

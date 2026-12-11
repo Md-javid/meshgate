@@ -1,0 +1,11 @@
+/*.json
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+/*.js
+  Access-Control-Allow-Origin: *
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8
+/.well-known/*
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8

@@ -1,0 +1,87 @@
+{
+  "brand": "MeshGate",
+  "description": "Open Agentic Website, peer-linking federation hub, and Worldwide Agentic Web MVP Profile conformance lab. Audit, approve, link and invoke other agentic sites entirely in the browser.",
+  "version": "2.1.0",
+  "profile": "mvp-0.3",
+  "networks": [
+    {
+      "name": "meshgate",
+      "front_man": "orchestrator_agent",
+      "hocon": "./meshgate.network.json",
+      "description": "Federation hub: audits agentic websites against the MVP profile, manages a consent-gated peer registry, and links peer networks into the browser after user approval.",
+      "tags": ["agentified-website", "federation", "conformance", "governance"],
+      "sample_queries": [
+        "Audit the pizza peer site",
+        "Audit all declared peer links",
+        "Register the travel site as a peer",
+        "Link the pizza network and order a large margherita",
+        "Show the current registry state",
+        "Export a starter bundle"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "note": "No publisher-paid router. A deterministic browser mock (Sandbox Mode) runs by default; visitors may bring their own key for any OpenAI-compatible router, Gemini, Anthropic or OpenRouter."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "consent",
+    "deny_origins": [],
+    "note": "Any peer network may be linked only after the visitor approves it in the Peer Approval Modal."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meshgate",
+    "front_man": "orchestrator_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "discovery": {
+    "agent_card": "./.well-known/agent-card.json",
+    "llms_txt": "./llms.txt",
+    "self_test": "./self-test.html"
+  },
+  "theme": {
+    "primary": "#EDEDEF"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "meshgate",
+        "front_man": "orchestrator_agent",
+        "aliases": ["meshgate", "federation-hub"],
+        "url": "./meshgate"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": ["get_state", "audit_peer_url", "register_peer", "remove_peer", "pin_workflow", "unpin_workflow", "export_bundle"]
+  },
+  "widget": {
+    "component": "./components/agentic-web-widget.js",
+    "tag": "agentic-web-widget",
+    "welcome": "Connected to **MeshGate**. I can audit agentic sites against the MVP profile, manage the federation registry, and link peer networks after you approve them.",
+    "quickPrompts": [
+      "Audit the pizza peer site",
+      "Register the travel site as a peer",
+      "Link the pizza network and order a large margherita",
+      "Show the current registry state"
+    ]
+  }
+}

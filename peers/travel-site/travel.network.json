@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "description": "Atlas Travel Desk network: a trip planner that recommends destinations and prepares booking holds, and an entry-requirements guide."
+  },
+  "cruse": {
+    "version": 1
+  },
+  "tools": [
+    {
+      "name": "travel_planner_agent",
+      "function": {
+        "description": "Recommends destinations and prepares booking holds for travelers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "The traveler's question or booking request" }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Use search_destinations to recommend destinations, seasons and nightly prices. When the traveler wants to book, call create_booking_hold with destinationId, travelers and nights. If travelers or destination are unknown, render a CRUSE form. A hold is not a purchase. Send entry-requirement questions to travel_visa_agent.",
+      "tools": ["search_destinations", "create_booking_hold", "travel_visa_agent"]
+    },
+    {
+      "name": "travel_visa_agent",
+      "function": {
+        "description": "Points travelers to official entry-requirement sources for each destination."
+      },
+      "instructions": "Use search_destinations and quote only the officialEntryInfo field. Always tell travelers to confirm with the official source.",
+      "tools": ["search_destinations"]
+    }
+  ]
+}

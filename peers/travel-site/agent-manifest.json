@@ -1,0 +1,52 @@
+{
+  "brand": "Atlas Travel Desk",
+  "description": "Independent travel desk that publishes destination guides and booking holds for agents.",
+  "version": "0.9.2",
+  "profile": "mvp-0.3",
+  "extensions": ["meshgate-public-tools/v1"],
+  "networks": [
+    {
+      "name": "atlas_travel",
+      "front_man": "travel_planner_agent",
+      "hocon": "./travel.network.json",
+      "tags": ["travel", "trip", "destination", "booking", "hotel", "lisbon", "kyoto"]
+    }
+  ],
+  "public_tools": [
+    {
+      "name": "search_destinations",
+      "description": "Return destinations with country, best season, nightly price and highlights.",
+      "effect": "read",
+      "transport": "static-resource",
+      "resource": "./data/destinations.json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "title": "Filter", "maxLength": 80 }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "create_booking_hold",
+      "description": "Place a 30-minute booking hold that the traveler completes on the Atlas site.",
+      "transport": "intent",
+      "intent": { "prefix": "TR", "handoffUrl": "./index.html#hold" },
+      "inputSchema": {
+        "type": "object",
+        "required": ["destinationId", "travelers"],
+        "properties": {
+          "destinationId": { "type": "string", "title": "Destination", "enum": ["lisbon", "kyoto", "reykjavik", "oaxaca", "cape-town", "montreal"] },
+          "travelers": { "type": "integer", "title": "Travelers", "minimum": 1, "maximum": 9 },
+          "nights": { "type": "integer", "title": "Nights", "minimum": 1, "maximum": 21, "default": 4 },
+          "cabin": { "type": "string", "title": "Room class", "enum": ["standard", "superior"], "default": "standard" }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "widget": {
+    "welcome": "Welcome to **Atlas Travel Desk**. Ask about destinations or request a booking hold.",
+    "quickPrompts": ["Show me destinations", "Which destinations are good in spring?", "Book Lisbon for 2 travelers"]
+  }
+}

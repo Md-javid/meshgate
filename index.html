@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeshGate — Open Agentic Web Federation Hub</title>
+  <meta name="description" content="MeshGate is a static, client-side Open Agentic Website, peer-linking federation hub, and Worldwide Agentic Web MVP Profile 0.2 conformance lab.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0A0A0B">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt (site summary for AI agents)">
+  <link rel="alternate" type="application/json" href="./.well-known/agent-card.json" title="A2A agent card">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0A0B'/%3E%3Crect x='6' y='6' width='8' height='8' fill='none' stroke='%23EDEDEF' stroke-width='2'/%3E%3Crect x='18' y='6' width='8' height='8' fill='none' stroke='%23EDEDEF' stroke-width='2'/%3E%3Crect x='12' y='18' width='8' height='8' fill='%23EDEDEF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="MeshGate home">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="7" height="7" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="14.5" y="2.5" width="7" height="7" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="8.5" y="14.5" width="7" height="7" fill="currentColor"/>
+        <path d="M6 9.5V12h6v2.5M18 9.5V12h-6" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="brand-name">MeshGate</span>
+      <span class="brand-sub">Federation Hub · Conformance Lab</span>
+    </a>
+    <div class="top-meta">
+      <span class="chip mono hide-sm" title="Official spec: MVP Profile 0.3 (0.2 compatible)">MVP Profile 0.3</span>
+      <a class="chip mono hide-sm" href="./self-test.html" title="Run the seven interoperability checks from spec section 6" style="text-decoration:none">Self-test ↗</a>
+      <span class="chip mono hide-sm" id="peer-count">0 peers mounted</span>
+      <span class="chip mono state-chip" id="state-badge" title="registryState.stateVersion (optimistic lock for gated actions)">State v—</span>
+      <button class="mode-pill" id="mode-pill" type="button" aria-haspopup="dialog">
+        <span class="mode-dot" aria-hidden="true"></span>
+        <span id="mode-text">Sandbox Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="view-tabs" aria-label="Panes">
+    <button type="button" data-view="left">Registry</button>
+    <button type="button" data-view="center" aria-current="true">Workspace</button>
+    <button type="button" data-view="right">Telemetry</button>
+  </nav>
+
+  <main class="shell" id="shell" data-view="center">
+    <aside class="pane pane-left" aria-label="Network and peer federation registry">
+      <div class="pane-head">
+        <span class="pane-k">01</span>
+        <h2>Network &amp; Federation Registry</h2>
+      </div>
+      <div class="pane-scroll">
+        <section class="block">
+          <h3>Connect / audit peer URL</h3>
+          <form class="connect" id="connect-form" autocomplete="off">
+            <label class="sr" for="connect-url">Peer agent-manifest.json URL</label>
+            <input id="connect-url" class="input mono" type="text" spellcheck="false" placeholder="https://site.example/agent-manifest.json" required>
+            <div class="connect-actions">
+              <button class="btn btn-primary" type="submit">Audit</button>
+              <button class="btn" type="button" id="link-btn">Link peer</button>
+            </div>
+          </form>
+          <div class="samples" id="samples" aria-label="Sample manifests"></div>
+        </section>
+
+        <section class="block">
+          <h3>Local agents <span class="count" id="agents-count"></span></h3>
+          <div class="list" id="agents-list"></div>
+        </section>
+
+        <section class="block">
+          <h3>Host tools <span class="count" id="tools-count"></span></h3>
+          <div class="list" id="tools-list"></div>
+        </section>
+
+        <section class="block">
+          <h3>Declared links · links.json</h3>
+          <div class="list" id="links-list"></div>
+        </section>
+
+        <section class="block">
+          <h3>Mounted peers · this tab</h3>
+          <div class="list" id="mounted-list"></div>
+        </section>
+
+        <section class="block">
+          <h3>Registered peers · registryState</h3>
+          <div class="list" id="registered-list"></div>
+        </section>
+
+        <section class="block">
+          <h3>Pinned workflows</h3>
+          <div class="list" id="workflows-list"></div>
+        </section>
+
+        <section class="block block-foot">
+          <button class="btn btn-ghost" type="button" id="reset-btn">Reset lab state</button>
+          <span class="muted small">Persists in localStorage · syncs across tabs</span>
+        </section>
+      </div>
+    </aside>
+
+    <section class="pane pane-center" aria-label="Interactive agent workspace">
+      <div class="pane-head">
+        <span class="pane-k">02</span>
+        <h2>Agent Workspace</h2>
+        <div class="active-agent" id="active-agent"><span class="aa-dot"></span><span id="active-agent-text">idle</span></div>
+      </div>
+      <div class="chat-mount" id="chat-mount"></div>
+    </section>
+
+    <aside class="pane pane-right" aria-label="Live telemetry and manifest inspector">
+      <div class="pane-head">
+        <span class="pane-k">03</span>
+        <h2>Telemetry &amp; Inspector</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Inspector">
+        <button role="tab" type="button" aria-selected="true" aria-controls="tab-trace" id="tabbtn-trace">Trace</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="tab-manifests" id="tabbtn-manifests">Manifests</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="tab-governance" id="tabbtn-governance">Governance</button>
+        <button role="tab" type="button" aria-selected="false" aria-controls="tab-embed" id="tabbtn-embed">Embed</button>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="tab-trace" aria-labelledby="tabbtn-trace">
+        <div class="stats" id="trace-stats"></div>
+        <div class="toolbar">
+          <select class="input input-sm" id="trace-filter" aria-label="Filter events">
+            <option value="all">All events</option>
+            <option value="agent">agent:*</option>
+            <option value="tool">tool:*</option>
+            <option value="peer">peer:*</option>
+            <option value="cruse">cruse:*</option>
+            <option value="inference">inference:*</option>
+            <option value="state">state / runtime</option>
+            <option value="governance">governance (privacy, limits, receipts)</option>
+          </select>
+          <span class="spacer"></span>
+          <button class="btn btn-sm" type="button" id="trace-export">Export JSON</button>
+          <button class="btn btn-sm btn-ghost" type="button" id="trace-clear">Clear</button>
+        </div>
+        <div class="trace" id="trace" aria-live="off"></div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="tab-manifests" aria-labelledby="tabbtn-manifests" hidden>
+        <div class="subtabs" id="doc-tabs"></div>
+        <div class="doc-meta" id="doc-meta"></div>
+        <pre class="doc agw-json" id="doc-view"></pre>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="tab-governance" aria-labelledby="tabbtn-governance" hidden>
+        <div class="gov">
+          <div id="gov-policy"></div>
+          <div id="gov-consent"></div>
+          <div id="gov-private"></div>
+          <div id="gov-limits"></div>
+          <div id="gov-receipts"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="tab-embed" aria-labelledby="tabbtn-embed" hidden>
+        <div class="embed">
+          <p class="lede">Agentify any static site in one line. The component ships the runtime, chat UI, CRUSE renderer, confirmation cards, peer approval modal and BYOK settings inside Shadow DOM.</p>
+          <div class="code-head"><span>Embed snippet</span><button class="btn btn-sm" type="button" id="copy-embed">Copy Embed Snippet</button></div>
+          <pre class="agw-json snippet" id="embed-snippet"></pre>
+          <div class="code-head"><span>Attributes</span></div>
+          <table class="attrs">
+            <tbody>
+              <tr><td class="mono">manifest</td><td>URL of the site's <span class="mono">agent-manifest.json</span></td></tr>
+              <tr><td class="mono">mode</td><td><span class="mono">floating</span> (default) or <span class="mono">inline</span></td></tr>
+              <tr><td class="mono">title</td><td>Header label; defaults to the manifest name</td></tr>
+              <tr><td class="mono">open</td><td>Start expanded (floating mode)</td></tr>
+              <tr><td class="mono">prompts</td><td>JSON array of quick prompts; defaults to <span class="mono">widget.quickPrompts</span></td></tr>
+              <tr><td class="mono">webmcp</td><td><span class="mono">off</span> to skip <span class="mono">navigator.modelContext</span> registration</td></tr>
+            </tbody>
+          </table>
+          <div class="code-head"><span>Events</span></div>
+          <p class="small muted"><span class="mono">agentic:ready</span>, <span class="mono">agentic:telemetry</span>, <span class="mono">agentic:error</span>, <span class="mono">agentic:open</span>, <span class="mono">agentic:close</span> — all bubble and cross the shadow boundary.</p>
+          <div class="code-head"><span>Interoperability checker as a module</span><button class="btn btn-sm" type="button" id="copy-checker">Copy</button></div>
+          <pre class="agw-json snippet" id="checker-snippet"></pre>
+          <div class="embed-actions">
+            <button class="btn btn-primary" type="button" id="preview-widget">Launch preview widget</button>
+            <a class="btn" href="./self-test.html">Run spec §6 self-test</a>
+            <a class="btn" href="./peers/pizza-site/index.html" target="_blank" rel="noopener">Pizza peer page ↗</a>
+            <a class="btn" href="./peers/travel-site/index.html" target="_blank" rel="noopener">Travel peer page ↗</a>
+          </div>
+          <p class="small muted">The preview widget boots a second, independent runtime against the same manifest. Both share <span class="mono">registryState</span>, so a confirmed action in one updates the other.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <noscript>
+    <div class="noscript">MeshGate is a client-side application and needs JavaScript. The four manifest files remain readable: <a href="./agent-manifest.json">agent-manifest.json</a>, <a href="./meshgate.network.json">meshgate.network.json</a>, <a href="./links.json">links.json</a>, <a href="./agent-mcp.json">agent-mcp.json</a>.</div>
+  </noscript>
+</body>
+</html>

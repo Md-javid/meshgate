@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "description": "Invalid on purpose."
+  },
+  "max_steps": 4,
+  "tools": [
+    {
+      "name": "helper_agent",
+      "function": { "description": "First copy of a duplicated agent." },
+      "instructions": "Help.",
+      "tools": ["ghost_agent", "nonexistent_tool"]
+    },
+    {
+      "name": "helper_agent",
+      "function": { "description": "Second copy of a duplicated agent." },
+      "instructions": "Help again.",
+      "tools": []
+    }
+  ]
+}

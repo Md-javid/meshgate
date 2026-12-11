@@ -1,0 +1,17 @@
+{
+  "brand": "Broken Network Fixture",
+  "description": "Deliberately invalid network used by self-test.html to prove the runtime rejects malformed networks before any model call.",
+  "version": "1.0.0",
+  "profile": "mvp-0.3",
+  "networks": [
+    {
+      "name": "broken_network",
+      "front_man": "missing_front_agent",
+      "hocon": "./broken.network.json",
+      "description": "Invalid on purpose: duplicate agent names, unknown references and a front_man that does not exist."
+    }
+  ],
+  "llm_router": { "base_url": "", "mock": true },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [] }
+}

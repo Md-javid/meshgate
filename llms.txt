@@ -1,0 +1,42 @@
+# MeshGate
+
+> MeshGate is an Open Agentic Website and federation hub. It audits other agentic websites against the Worldwide Agentic Web MVP Profile, keeps a consent-gated registry of peer networks, and links peer networks into the visitor's browser only after explicit approval. Everything runs client-side; there is no server endpoint to call.
+
+How an AI agent should use this site:
+
+- Load the network through the official files below, not by scraping pages.
+- The network URL is `/meshgate` (site base `/` + network name `meshgate`). The front agent is `orchestrator_agent`.
+- Read actions run immediately. Write actions (`register_peer`, `remove_peer`, `pin_workflow`, `unpin_workflow`) always wait for the human to approve a confirmation card, and are locked to `stateVersion`.
+- Contacting any other site needs the human's consent first. Do not assume consent.
+- Private context (`sly_data`) is deny-by-default; only `delivery_postcode` may be forwarded to peers.
+
+## Agent files
+
+- [agent-manifest.json](/agent-manifest.json): public index of networks (`name`, `front_man`, `hocon`), router, peer policy, site actions
+- [meshgate.network.json](/meshgate.network.json): resolved Neuro SAN network (orchestrator, conformance auditor, workspace executor)
+- [links.json](/links.json): symbolic links `pizza` and `travel` to peer network URLs
+- [agent-mcp.json](/agent-mcp.json): MCP facade descriptor (not available on static hosting)
+- [.well-known/agent-card.json](/.well-known/agent-card.json): A2A agent card with skills and examples
+
+## What the agents can do
+
+- Conformance Auditor: audits a network or manifest URL and returns a 0-100 Trust and Interoperability Score with 14 evidence-backed checks. Example: "Audit the pizza peer site".
+- Workspace Executor: reads and changes the peer registry, pins workflows, exports a starter bundle. Example: "Register the travel site as a peer".
+- Orchestrator: routes requests and links peer networks after consent. Example: "Link the pizza network and order a large margherita".
+
+## Sample peer networks
+
+- [Forno Pizza Co-op](/peers/pizza-site/forno_pizza): fully conformant (100/100); read menu, write order drafts
+- [Atlas Travel Desk](/peers/travel-site/atlas_travel): deliberately incomplete (71/100); used to demonstrate audit findings
+
+## For developers
+
+- [README.md](/README.md): setup, architecture, spec mapping, governance rules
+- [self-test.html](/self-test.html): runs the spec's seven interoperability checks (section 6) live in the browser
+- [runtime/mvp-checker.js](/runtime/mvp-checker.js): importable conformance checker
+- [components/agentic-web-widget.js](/components/agentic-web-widget.js): one-line embeddable agent widget
+- [scripts/audit.mjs](/scripts/audit.mjs): command-line auditor (`node scripts/audit.mjs <network-url>`)
+
+## Optional
+
+- [Official MVP specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)

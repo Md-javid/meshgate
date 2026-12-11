@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "description": "Forno Pizza Co-op network: a concierge that answers menu questions and prepares order drafts, and an allergen advisor.",
+    "sample_queries": ["What's on the menu?", "Which pizzas are vegetarian?", "Order two large diavola"]
+  },
+  "max_steps": 8,
+  "cruse": {
+    "version": 1
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Forno Pizza Co-op"
+    }
+  },
+  "tools": [
+    {
+      "name": "pizza_concierge_agent",
+      "function": {
+        "description": "Answers menu, price and allergen questions for {site_name} and prepares order drafts the customer completes on the site.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "The customer's question or order" }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Use get_menu to answer menu, price and allergen questions for {site_name}. When the customer wants to order, identify itemId, size and quantity from the menu and call create_order_draft. If anything required is missing, render a CRUSE form. An order draft is never a payment; tell the customer to complete it on the {site_name} site. Hand allergen-only questions to pizza_allergen_agent.",
+      "tools": ["get_menu", "create_order_draft", "pizza_allergen_agent"]
+    },
+    {
+      "name": "pizza_allergen_agent",
+      "function": {
+        "description": "Explains allergens and dietary options using the published menu.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": { "type": "string", "description": "The dietary or allergen question" }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Use get_menu and answer only from its allergen and vegetarian fields. Never guess about allergens that are not listed.",
+      "tools": ["get_menu"]
+    }
+  ]
+}

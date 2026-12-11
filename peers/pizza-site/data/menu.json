@@ -1,0 +1,54 @@
+{
+  "currency": "USD",
+  "updated": "2026-11-20",
+  "items": [
+    {
+      "id": "margherita",
+      "name": "Margherita",
+      "description": "San Marzano tomato, fior di latte, basil, olive oil",
+      "prices": { "small": 11, "medium": 14, "large": 17 },
+      "allergens": ["gluten", "dairy"],
+      "vegetarian": true
+    },
+    {
+      "id": "diavola",
+      "name": "Diavola",
+      "description": "Tomato, mozzarella, spicy salami, chili honey",
+      "prices": { "small": 13, "medium": 16, "large": 19 },
+      "allergens": ["gluten", "dairy"],
+      "vegetarian": false
+    },
+    {
+      "id": "funghi",
+      "name": "Funghi",
+      "description": "Roasted mushrooms, thyme, mozzarella, garlic cream",
+      "prices": { "small": 12, "medium": 15, "large": 18 },
+      "allergens": ["gluten", "dairy"],
+      "vegetarian": true
+    },
+    {
+      "id": "quattro-formaggi",
+      "name": "Quattro Formaggi",
+      "description": "Mozzarella, gorgonzola, fontina, parmigiano",
+      "prices": { "small": 13, "medium": 16, "large": 19 },
+      "allergens": ["gluten", "dairy"],
+      "vegetarian": true
+    },
+    {
+      "id": "ortolana",
+      "name": "Ortolana",
+      "description": "Grilled zucchini, peppers, aubergine, tomato, vegan cashew cheese",
+      "prices": { "small": 12, "medium": 15, "large": 18 },
+      "allergens": ["gluten", "tree nuts"],
+      "vegetarian": true
+    },
+    {
+      "id": "marinara",
+      "name": "Marinara",
+      "description": "Tomato, garlic, oregano, olive oil",
+      "prices": { "small": 9, "medium": 12, "large": 15 },
+      "allergens": ["gluten"],
+      "vegetarian": true
+    }
+  ]
+}

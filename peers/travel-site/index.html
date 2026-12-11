@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Travel Desk</title>
+  <meta name="description" content="Sample Open Agentic Website peer for MeshGate with deliberate MVP 0.2 conformance gaps.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #0a0a0b; color: #ededef; font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 56px 16px 140px; }
+    .k { font: 11px/1 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #a1a1aa; }
+    h1 { font-size: 34px; letter-spacing: -.02em; margin: 10px 0 8px; }
+    p { color: #a1a1aa; max-width: 60ch; }
+    ul { color: #a1a1aa; padding-left: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 28px; }
+    .card { border: 1px solid #27272a; background: #141416; border-radius: 6px; padding: 14px; }
+    .card b { display: block; }
+    .card span { color: #a1a1aa; font-size: 13px; }
+    code { font: 12px ui-monospace, Consolas, monospace; color: #ededef; }
+    a { color: #ededef; }
+    #hold:target { outline: 1px solid #e0b341; outline-offset: 6px; }
+  </style>
+  <script type="module" src="../../components/agentic-web-widget.js"></script>
+</head>
+<body>
+  <main>
+    <div class="k">Sample peer · intentionally partial</div>
+    <h1>Atlas Travel Desk</h1>
+    <p>This peer (network URL <code>./atlas_travel</code>) is published with deliberate conformance gaps so the MeshGate auditor has something to find:</p>
+    <ul>
+      <li>No <code>links.json</code> is published (Tenet 1).</li>
+      <li><code>travel_visa_agent</code> has no <code>function.parameters</code> input schema (Tenet 1).</li>
+      <li><code>create_booking_hold</code> declares no <code>effect</code> (Tenet 2). Runtimes must treat it as a write, and MeshGate still gates it.</li>
+      <li>No <code>allowed_peers</code> / <code>peer_policy</code> and no <code>max_steps</code> (Tenet 2).</li>
+      <li>No <code>llm_router</code> (Tenet 3), and no sample queries for agents.</li>
+    </ul>
+    <div class="grid" id="dest"></div>
+    <section id="hold" class="card" style="margin-top:28px">
+      <b>Booking hold handoff</b>
+      <span>Holds prepared by agents land here for the traveler to complete. This sample stops at the hold step.</span>
+    </section>
+    <p style="margin-top:28px"><a href="../../index.html">← Back to MeshGate</a></p>
+  </main>
+  <agentic-web-widget manifest="./agent-manifest.json" title="Atlas Trip Planner"></agentic-web-widget>
+  <script type="module">
+    const res = await fetch('./data/destinations.json');
+    const { items } = await res.json();
+    const grid = document.getElementById('dest');
+    for (const it of items) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const b = document.createElement('b');
+      b.textContent = `${it.name}, ${it.country}`;
+      const s = document.createElement('span');
+      s.textContent = `${it.season} · from $${it.nightlyFrom}/night`;
+      card.append(b, s);
+      grid.append(card);
+    }
+  </script>
+</body>
+</html>

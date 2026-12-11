@@ -1,0 +1,60 @@
+{
+  "currency": "USD",
+  "updated": "2026-11-18",
+  "items": [
+    {
+      "id": "lisbon",
+      "name": "Lisbon",
+      "country": "Portugal",
+      "season": "spring, autumn",
+      "nightlyFrom": 140,
+      "highlights": ["Alfama walking routes", "Belém pastries", "Sintra day trip"],
+      "officialEntryInfo": "https://www.visitportugal.com"
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "country": "Japan",
+      "season": "spring, autumn",
+      "nightlyFrom": 190,
+      "highlights": ["Temple gardens", "Nishiki market", "Arashiyama bamboo grove"],
+      "officialEntryInfo": "https://www.japan.travel"
+    },
+    {
+      "id": "reykjavik",
+      "name": "Reykjavík",
+      "country": "Iceland",
+      "season": "summer, winter aurora",
+      "nightlyFrom": 210,
+      "highlights": ["Golden Circle", "Geothermal lagoons", "Northern lights"],
+      "officialEntryInfo": "https://www.visiticeland.com"
+    },
+    {
+      "id": "oaxaca",
+      "name": "Oaxaca",
+      "country": "Mexico",
+      "season": "autumn, winter",
+      "nightlyFrom": 95,
+      "highlights": ["Mezcal tastings", "Monte Albán", "Textile workshops"],
+      "officialEntryInfo": "https://www.visitmexico.com"
+    },
+    {
+      "id": "cape-town",
+      "name": "Cape Town",
+      "country": "South Africa",
+      "season": "summer",
+      "nightlyFrom": 120,
+      "highlights": ["Table Mountain", "Winelands", "Boulders Beach penguins"],
+      "officialEntryInfo": "https://www.southafrica.net"
+    },
+    {
+      "id": "montreal",
+      "name": "Montréal",
+      "country": "Canada",
+      "season": "summer, autumn",
+      "nightlyFrom": 160,
+      "highlights": ["Old Port", "Jazz festival", "Mount Royal"],
+      "officialEntryInfo": "https://www.mtl.org"
+    }
+  ]
+}

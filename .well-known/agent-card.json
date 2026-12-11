@@ -1,0 +1,56 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "MeshGate",
+  "description": "Open Agentic Website, peer-linking federation hub and Worldwide Agentic Web MVP Profile conformance lab. Audits agentic websites, keeps a consent-gated peer registry, and links peer networks into the visitor's browser after explicit approval. Runs entirely in the browser; no server-side agent endpoint.",
+  "url": "/meshgate",
+  "version": "2.1.0",
+  "documentationUrl": "/llms.txt",
+  "provider": {
+    "organization": "MeshGate contributors",
+    "url": "/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true
+  },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "audit_agentic_site",
+      "name": "Audit an agentic website",
+      "description": "Fetches a site's agent-manifest.json, network definition and links.json (after the visitor consents to contact), runs 14 checks derived from the MVP spec, and returns a 0-100 Trust and Interoperability Score with per-check evidence.",
+      "tags": ["conformance", "audit", "trust-score", "mvp-profile"],
+      "examples": ["Audit the pizza peer site", "Audit https://example.org/agents/transit", "Audit all declared peer links"]
+    },
+    {
+      "id": "manage_peer_registry",
+      "name": "Manage the peer registry",
+      "description": "Registers, removes and lists verified peer networks, and pins reusable workflows. Every write needs the visitor's confirmation on a card that shows destination, effect and arguments, and is locked to the registry's stateVersion.",
+      "tags": ["registry", "governance", "confirmation", "state-versioning"],
+      "examples": ["Register the travel site as a peer", "Remove a peer", "Show the current registry state"]
+    },
+    {
+      "id": "link_peer_network",
+      "name": "Link and use a peer network",
+      "description": "Loads an exact named network from another site into the visitor's browser after two approvals (contact, then mount). Peer instructions are treated as untrusted, the visitor's API key never reaches the peer, and only explicitly allowed private-context fields cross the boundary.",
+      "tags": ["federation", "peer-linking", "consent", "privacy"],
+      "examples": ["Link the pizza network and order a large margherita"]
+    },
+    {
+      "id": "export_starter_bundle",
+      "name": "Export a starter bundle",
+      "description": "Generates a zip of a new agentic website already in the official file shapes (manifest, network, links, site actions, widget-ready index.html).",
+      "tags": ["starter-kit", "developer-tools"],
+      "examples": ["Export a starter bundle"]
+    }
+  ],
+  "x-agentic-web": {
+    "manifest": "/agent-manifest.json",
+    "networks": ["/meshgate"],
+    "links": "/links.json",
+    "profile": "mvp-0.3",
+    "note": "Optional discovery file (spec 3.3). Conforming runtimes load the network through agent-manifest.json; this card is informational."
+  }
+}

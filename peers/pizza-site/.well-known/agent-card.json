@@ -1,0 +1,29 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "Forno Pizza Co-op",
+  "description": "Menu questions, allergen guidance and confirmation-gated order drafts for a wood-fired pizza co-op. Runs in the caller's browser; no server-side agent endpoint.",
+  "url": "/peers/pizza-site/forno_pizza",
+  "version": "1.3.0",
+  "documentationUrl": "/peers/pizza-site/llms.txt",
+  "provider": { "organization": "Forno Pizza Co-op (sample peer)", "url": "/peers/pizza-site/" },
+  "capabilities": { "streaming": false, "pushNotifications": false },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "menu",
+      "name": "Menu and allergens",
+      "description": "Answers questions about pizzas, sizes, prices, allergens and vegetarian options from the published menu.",
+      "tags": ["menu", "allergens", "food"],
+      "examples": ["What's on the menu?", "Which pizzas are vegetarian?"]
+    },
+    {
+      "id": "order_draft",
+      "name": "Order draft",
+      "description": "Prepares an order draft the customer completes on the site. Requires confirmation; no payment is taken by the agent.",
+      "tags": ["order", "confirmation"],
+      "examples": ["Order two large diavola"]
+    }
+  ],
+  "x-agentic-web": { "manifest": "/peers/pizza-site/agent-manifest.json", "networks": ["/peers/pizza-site/forno_pizza"], "profile": "mvp-0.3" }
+}

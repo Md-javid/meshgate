@@ -1,0 +1,15 @@
+# Forno Pizza Co-op
+
+> Neighborhood wood-fired pizza co-op. Its agent network answers menu, price and allergen questions and prepares order drafts that the customer completes and pays for on this site. Agents never take payment.
+
+- Network URL: `./forno_pizza` (front agent `pizza_concierge_agent`).
+- `get_menu` is a read; `create_order_draft` is a write and needs the customer's confirmation.
+- An order draft may include `deliveryPostcode` only if the calling site explicitly forwards it.
+
+## Agent files
+
+- [agent-manifest.json](./agent-manifest.json)
+- [pizza.network.json](./pizza.network.json)
+- [links.json](./links.json)
+- [data/menu.json](./data/menu.json): menu with sizes, prices, allergens and vegetarian flags
+- [.well-known/agent-card.json](./.well-known/agent-card.json)
