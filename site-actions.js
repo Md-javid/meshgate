@@ -699,6 +699,39 @@ export const actions = [
     }
   },
   {
+    name: 'atlas_lookup',
+    description: 'Query the Agentic Web Atlas: every site on the official list, audited nightly. Returns the top sites, a name search, or sites with a given grade, plus the most common gaps.',
+    effect: 'read',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', title: 'Name, team or URL contains', maxLength: 80 },
+        grade: { type: 'string', title: 'Grade', enum: ['A', 'B', 'C', 'D', 'F'] },
+        top: { type: 'integer', title: 'How many', minimum: 1, maximum: 20, default: 5 }
+      },
+      additionalProperties: false
+    },
+    async handler({ query = '', grade, top = 5 } = {}) {
+      const res = await fetch(new URL('./atlas/atlas.json', import.meta.url).href, { cache: 'no-store' });
+      if (!res.ok) throw codeError('ATLAS_UNAVAILABLE', 'The atlas has not been generated yet (run node scripts/atlas.mjs).');
+      const atlas = await res.json();
+      const q = String(query).toLowerCase().trim();
+      const ranked = atlas.sites.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.name.localeCompare(b.name));
+      const results = ranked
+        .map((s, i) => ({ rank: i + 1, ...s }))
+        .filter(s => !q || `${s.name} ${s.team} ${s.siteUrl}`.toLowerCase().includes(q))
+        .filter(s => !grade || (s.grade || 'F') === grade)
+        .slice(0, top)
+        .map(s => ({ rank: s.rank, name: s.name, team: s.team || null, score: s.score, grade: s.grade, networkUrl: s.networkUrl, gaps: s.gaps.map(g => g.id) }));
+      const commonGaps = Object.entries(atlas.checkStats)
+        .map(([id, v]) => ({ id, sites: v.fail + v.warn }))
+        .filter(g => g.sites > 0)
+        .sort((a, b) => b.sites - a.sites)
+        .slice(0, 3);
+      return { generatedAt: atlas.generatedAt, totals: atlas.totals, query: q || null, grade: grade || null, results, commonGaps, atlasPage: new URL('./atlas.html', import.meta.url).href };
+    }
+  },
+  {
     name: 'export_bundle',
     description: 'Generate and download a starter bundle in the official MVP Profile file shapes (manifest, network, links, site actions, widget-ready index.html) as a zip.',
     effect: 'read',

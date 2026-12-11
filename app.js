@@ -717,6 +717,12 @@ async function main() {
   renderTrace();
   renderGovernance({ includePrivate: true });
   auditLinks();
+  const deepAudit = new URLSearchParams(location.search).get('audit');
+  if (deepAudit && /^https?:\/\//i.test(deepAudit)) {
+    $('#connect-url').value = deepAudit;
+    history.replaceState(null, '', location.pathname);
+    runtime.send(`Audit ${deepAudit}`);
+  }
 }
 
 main().catch(e => {

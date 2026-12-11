@@ -39,6 +39,13 @@
       "examples": ["Link the pizza network and order a large margherita"]
     },
     {
+      "id": "ecosystem_atlas",
+      "name": "Query the Agentic Web Atlas",
+      "description": "Answers questions about every site on the official Open Agentic Web list, audited nightly: rankings, a site's score and gaps, and the most common gaps across the ecosystem.",
+      "tags": ["ecosystem", "leaderboard", "atlas"],
+      "examples": ["Which sites rank highest in the atlas?", "How does \"Trip Relay\" score in the atlas?"]
+    },
+    {
       "id": "export_starter_bundle",
       "name": "Export a starter bundle",
       "description": "Generates a zip of a new agentic website already in the official file shapes (manifest, network, links, site actions, widget-ready index.html).",

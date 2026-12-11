@@ -1,0 +1,35 @@
+name: Agentic Web Atlas
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas
+  cancel-in-progress: false
+
+jobs:
+  build-atlas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit every site on the official list
+        run: node scripts/atlas.mjs
+      - name: Commit refreshed atlas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atlas
+          if git diff --cached --quiet; then
+            echo "Atlas unchanged"
+          else
+            git commit -m "Refresh Agentic Web Atlas"
+            git push
+          fi

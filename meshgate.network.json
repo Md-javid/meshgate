@@ -71,8 +71,8 @@
           "required": ["request"]
         }
       },
-      "instructions": "Audit agentic websites with website_audit_peer_url, one call per target. Resolve targets from URLs in the request, declared link names, registered peer aliases, or 'all declared links'. If no target can be identified, render a CRUSE form asking for the network URL. Summarize each report with score, grade, verdict, and the failing or warning checks. Never register peers yourself; suggest that the visitor asks to register a registrable peer. {cruse_rules}",
-      "tools": ["website_audit_peer_url", "website_get_state"]
+      "instructions": "Audit agentic websites with website_audit_peer_url, one call per target. Resolve targets from URLs in the request, declared link names, registered peer aliases, or 'all declared links'. If no target can be identified, render a CRUSE form asking for the network URL. Summarize each report with score, grade, verdict, and the failing or warning checks. For questions about the wider ecosystem (rankings, leaderboards, how a listed site scores, common gaps) call website_atlas_lookup instead of auditing each site. Never register peers yourself; suggest that the visitor asks to register a registrable peer. {cruse_rules}",
+      "tools": ["website_audit_peer_url", "website_atlas_lookup", "website_get_state"]
     },
     {
       "name": "workspace_executor_agent",

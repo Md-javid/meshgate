@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Web Atlas — MeshGate</title>
+  <meta name="description" content="Every site on the official Open Agentic Web list, audited nightly against the MVP profile: scoreboard, common gaps, federation map and README badges.">
+  <meta name="color-scheme" content="dark">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0A0B'/%3E%3Ccircle cx='9' cy='10' r='3' fill='%23EDEDEF'/%3E%3Ccircle cx='23' cy='9' r='3' fill='%23EDEDEF'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%23EDEDEF'/%3E%3Cpath d='M9 10L23 9L16 23Z' fill='none' stroke='%23EDEDEF' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body { display: block; height: auto; overflow: auto; }
+    .at-wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 64px; display: grid; gap: 18px; }
+    .at-hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.01em; }
+    .at-hero p { margin: 0; color: var(--muted); max-width: 86ch; }
+    .at-meta { font: 11px/1.4 var(--mono); color: var(--dim); margin-top: 8px; }
+    .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .tile { border: 1px solid var(--border); border-radius: 6px; background: var(--panel); padding: 12px 14px; display: grid; gap: 4px; min-width: 0; }
+    .tile b { font: 600 26px/1.1 var(--mono); }
+    .tile span { font: 10.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
+    .tile small { color: var(--muted); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .panel { border: 1px solid var(--border); border-radius: 6px; background: var(--panel); padding: 14px; display: grid; gap: 10px; min-width: 0; }
+    .panel h2 { margin: 0; font-size: 13px; font-weight: 600; }
+    .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .hint { font: 10.5px/1.3 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; align-items: start; }
+    .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    .gap-row { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; }
+    .gap-id { font: 500 11.5px/1 var(--mono); color: var(--text); }
+    .gap-bar { display: flex; gap: 2px; align-items: center; min-height: 18px; cursor: default; }
+    .gap-bar span { height: 12px; display: block; }
+    .gap-bar .f { background: var(--fail); border-radius: 0; }
+    .gap-bar .w { background: var(--warn); }
+    .gap-bar span:last-of-type { border-radius: 0 4px 4px 0; }
+    .gap-bar em { font: 11px/1 var(--mono); color: var(--muted); font-style: normal; margin-left: 6px; white-space: nowrap; }
+    .gap-title { grid-column: 2; font-size: 11px; color: var(--dim); margin-top: -4px; }
+    #map { width: 100%; height: 420px; display: block; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; }
+    #map line { stroke: var(--border-strong); stroke-width: 1; }
+    #map circle { stroke: var(--panel); stroke-width: 2; cursor: pointer; }
+    #map text { font: 600 9px var(--mono); fill: #0A0A0B; pointer-events: none; text-anchor: middle; dominant-baseline: central; }
+    .toolbar2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .toolbar2 .input { width: auto; min-width: 220px; }
+    table.lb { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.lb th { text-align: left; font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--dim); padding: 8px; border-bottom: 1px solid var(--border); cursor: pointer; white-space: nowrap; user-select: none; }
+    table.lb th[aria-sort] { color: var(--text); }
+    table.lb td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.lb tr:hover td { background: var(--panel-2); }
+    table.lb tr.flash td { background: color-mix(in srgb, var(--info) 18%, transparent); }
+    .site-name a { color: var(--text); text-decoration: none; font-weight: 500; }
+    .site-name a:hover { text-decoration: underline; }
+    .site-name small { display: block; color: var(--dim); font-size: 11px; max-width: 46ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .score-cell { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+    .score-num { font: 600 13px/1 var(--mono); width: 28px; text-align: right; }
+    .score-track { flex: 1; height: 6px; background: var(--border); border-radius: 0 4px 4px 0; overflow: hidden; }
+    .score-track span { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+    .grade { font: 600 11px/1 var(--mono); padding: 3px 6px; border-radius: 3px; border: 1px solid currentColor; }
+    .g-A, .g-B { color: var(--ok); }
+    .g-C, .g-D { color: var(--warn); }
+    .g-F, .g-none { color: var(--fail); }
+    .gaps { display: flex; gap: 4px; flex-wrap: wrap; }
+    .gaps .tag { cursor: help; }
+    .row-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tip { position: fixed; z-index: 50; pointer-events: none; background: rgba(20, 20, 22, .96); border: 1px solid var(--border-strong); border-radius: 4px; padding: 7px 9px; font-size: 12px; max-width: 280px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+    .tip b { display: block; margin-bottom: 2px; }
+    .tip span { color: var(--muted); font-size: 11.5px; }
+    .note { font-size: 11.5px; color: var(--dim); }
+    @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two { grid-template-columns: minmax(0, 1fr); } table.lb .hide-md { display: none; } }
+  </style>
+  <script type="module" src="./atlas.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Back to MeshGate">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="7" height="7" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="14.5" y="2.5" width="7" height="7" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="8.5" y="14.5" width="7" height="7" fill="currentColor"/>
+        <path d="M6 9.5V12h6v2.5M18 9.5V12h-6" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="brand-name">MeshGate</span>
+      <span class="brand-sub">Agentic Web Atlas</span>
+    </a>
+    <div class="top-meta">
+      <a class="chip mono hide-sm" href="./self-test.html">Self-test ↗</a>
+      <a class="chip mono" href="./index.html">← Command center</a>
+    </div>
+  </header>
+
+  <main class="at-wrap">
+    <section class="at-hero">
+      <h1>The Agentic Web, audited</h1>
+      <p>Every site on the official <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md" target="_blank" rel="noopener">Open Agentic Web list</a>, checked nightly against the MVP profile with MeshGate's 14-check auditor. Scores are informational and reflect MeshGate's reading of the specification. Every row can be re-audited live from your browser, which asks for your consent first.</p>
+      <div class="at-meta" id="meta">Loading atlas…</div>
+    </section>
+
+    <section class="tiles" id="tiles" aria-label="Ecosystem totals"></section>
+
+    <section class="two">
+      <div class="panel">
+        <div class="panel-head"><h2>Most common gaps</h2><span class="hint">sites per check</span></div>
+        <div class="legend"><span><i style="background:var(--fail)"></i>✘ fail</span><span><i style="background:var(--warn)"></i>! warn</span></div>
+        <div id="gaps"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Federation map</h2><span class="hint" id="map-hint"></span></div>
+        <svg id="map" role="img" aria-label="Network of sites that link to each other through links.json or agent tool references"></svg>
+        <div class="legend"><span><i style="background:var(--ok)"></i>A–B</span><span><i style="background:var(--warn)"></i>C–D</span><span><i style="background:var(--fail)"></i>F</span><span>Circle size = links · letter = grade · click a node to find it in the table</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Scoreboard</h2>
+        <div class="toolbar2">
+          <input class="input input-sm" id="q" type="search" placeholder="Filter by name, team or URL" aria-label="Filter sites">
+          <select class="input input-sm" id="grade-filter" aria-label="Filter by grade">
+            <option value="">All grades</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="F">F</option>
+          </select>
+          <select class="input input-sm" id="gap-filter" aria-label="Filter by gap"><option value="">Any gaps</option></select>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="lb" id="lb">
+          <thead>
+            <tr>
+              <th data-sort="rank">#</th>
+              <th data-sort="name">Site</th>
+              <th data-sort="team" class="hide-md">Team</th>
+              <th data-sort="score" aria-sort="descending">Score</th>
+              <th>Gaps</th>
+              <th data-sort="links" class="hide-md">Links</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Badge for your README: click <b>Badge</b> on your row to copy Markdown that links back to this atlas. Data is rebuilt every night by <code>scripts/atlas.mjs</code>; anyone can run it.</p>
+    </section>
+  </main>
+  <div class="tip" id="tip" hidden></div>
+</body>
+</html>

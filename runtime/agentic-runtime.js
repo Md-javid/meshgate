@@ -873,7 +873,7 @@ export class SandboxEngine {
     if (last && (last.kind === 'result' || last.kind === 'cancelled')) return { action: 'respond', text: 'Done.' };
     const text = userText.toLowerCase();
     const urls = findUrls(userText);
-    if (auditor && /\b(audit|check|score|conformance|conformant|inspect|validate|verify|trust)\b/.test(text)) {
+    if (auditor && /\b(audit|check|score|conformance|conformant|inspect|validate|verify|trust|atlas|ecosystem|leaderboard|rank|ranks|ranking)\b/.test(text)) {
       return { action: 'handoff', to: auditor, reason: 'Conformance or trust evaluation requested; the auditor owns MVP profile checks.' };
     }
     if (executor && /\b(register|unregister|remove|disconnect|delete|forget|pin|unpin|workflows?|state|registry|status|version|export|bundle|starter|scaffold)\b/.test(text)) {
@@ -922,6 +922,7 @@ export class SandboxEngine {
 
   auditor(ctx) {
     const { slice, userText } = ctx;
+    if (/\b(atlas|ecosystem|leaderboard|rank|ranks|ranking|top sites|best sites)\b/i.test(userText) && ctx.tools.some(t => t.name === 'website_atlas_lookup')) return this.atlas(ctx);
     const toolName = 'website_audit_peer_url';
     const last = slice[slice.length - 1];
     if (last && last.kind === 'result' && last.name === toolName && !last.ok && last.error?.code === 'SCHEMA_VALIDATION_FAILED') {
@@ -961,6 +962,32 @@ export class SandboxEngine {
     const link = candidate ? ctx.links.find(l => l.url === candidate.result.url) : null;
     const next = candidate ? `\nNext: say **Register the ${link ? link.id : candidate.result.manifest?.name || 'audited'} site as a peer** to add it to the registry (confirmation-gated, stateVersion-locked).` : '';
     return { action: 'respond', text: `Audited ${done.length} manifest${done.length === 1 ? '' : 's'} against **the MVP profile**:\n${lines.join('\n')}${next}` };
+  }
+
+  atlas(ctx) {
+    const { slice, userText } = ctx;
+    const done = slice.filter(e => e.kind === 'result' && e.name === 'website_atlas_lookup').pop();
+    if (!done) {
+      const quoted = extractQuoted(userText);
+      const grade = (userText.match(/\bgrade\s+([A-F])\b/i) || [])[1];
+      const top = Number((userText.match(/\btop\s+(\d{1,2})\b/i) || [])[1]) || 5;
+      const args = { top: Math.min(20, top) };
+      if (quoted) args.query = quoted;
+      if (grade) args.grade = grade.toUpperCase();
+      return { action: 'tool', name: 'website_atlas_lookup', args };
+    }
+    if (!done.ok) return { action: 'respond', text: `The atlas is not available: ${done.error?.message}` };
+    const r = done.result;
+    const lines = r.results.map(s => `- **#${s.rank} ${s.name}** — ${s.score ?? '–'}/100 (grade ${s.grade ?? '–'})${s.team ? ` · ${s.team}` : ''}${s.gaps.length ? ` · gaps: ${s.gaps.join(', ')}` : ' · no gaps'}`);
+    return {
+      action: 'respond',
+      text: [
+        `**Agentic Web Atlas** · ${r.totals.sites} listed sites, ${r.totals.loadable} loadable, average **${r.totals.averageScore}/100** (built ${new Date(r.generatedAt).toLocaleDateString()}).`,
+        r.query || r.grade ? `Matches for ${[r.query ? `"${r.query}"` : '', r.grade ? `grade ${r.grade}` : ''].filter(Boolean).join(' and ')}:` : 'Top sites:',
+        ...(lines.length ? lines : ['- No matching sites.']),
+        `Most common gaps across the ecosystem: ${r.commonGaps.map(g => `\`${g.id}\` (${g.sites} sites)`).join(', ') || 'none'}. Full scoreboard and federation map: [atlas](${r.atlasPage}).`
+      ].join('\n')
+    };
   }
 
   executor(ctx) {

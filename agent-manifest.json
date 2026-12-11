@@ -16,7 +16,8 @@
         "Register the travel site as a peer",
         "Link the pizza network and order a large margherita",
         "Show the current registry state",
-        "Export a starter bundle"
+        "Export a starter bundle",
+        "Which sites rank highest in the atlas?"
       ]
     }
   ],
@@ -42,7 +43,9 @@
   "discovery": {
     "agent_card": "./.well-known/agent-card.json",
     "llms_txt": "./llms.txt",
-    "self_test": "./self-test.html"
+    "self_test": "./self-test.html",
+    "atlas": "./atlas.html",
+    "atlas_data": "./atlas/atlas.json"
   },
   "theme": {
     "primary": "#EDEDEF"
@@ -71,7 +74,7 @@
   "actions": {
     "version": 1,
     "module": "./site-actions.js",
-    "agentTools": ["get_state", "audit_peer_url", "register_peer", "remove_peer", "pin_workflow", "unpin_workflow", "export_bundle"]
+    "agentTools": ["get_state", "audit_peer_url", "atlas_lookup", "register_peer", "remove_peer", "pin_workflow", "unpin_workflow", "export_bundle"]
   },
   "widget": {
     "component": "./components/agentic-web-widget.js",
