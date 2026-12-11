@@ -1,3 +1,5 @@
+import { getVisitorRules, visitorBlockFor } from './visitor-rules.js';
+
 const GRANTS_KEY = 'agentic-web.consent.v1';
 const SETTINGS_KEY = 'agentic-web.consent-settings.v1';
 const ONCE_TTL_MS = 30000;
@@ -196,7 +198,16 @@ export async function requestContact(url, { purpose = 'Fetch public agent data',
     record({ destination: d.label, key: d.key, decision: 'not-in-allowed-peers', purpose, requester });
     throw new ConsentError('ORIGIN_NOT_ALLOWED', `${d.label} is not in this site's allowed_peers; it was not contacted.`, d);
   }
+  const personal = visitorBlockFor(href, d.origin);
+  if (personal) {
+    record({ destination: d.label, key: d.key, decision: 'blocked-by-your-rule', purpose, requester });
+    throw new ConsentError('ORIGIN_BLOCKED_BY_VISITOR', `${d.label} is on your personal block list (${personal}); it was not contacted.`, d);
+  }
   if (hasGrant(href)) return { allowed: true, scope: 'granted' };
+  if (getVisitorRules().autoDenyNewSites) {
+    record({ destination: d.label, key: d.key, decision: 'auto-denied-by-your-rule', purpose, requester });
+    throw new ConsentError('ORIGIN_DENIED', `Your rule "deny new sites automatically" blocked contact with ${d.label}; nothing was fetched.`, d);
+  }
   if ([...deniedThisPage].some(k => covers(k, href, d))) throw new ConsentError('ORIGIN_DENIED', `You declined contact with ${d.label} earlier in this session; it was not contacted.`, d);
   if (!prompt) return { allowed: true, scope: 'no-interactive-runtime' };
   if (pending.has(d.key)) return pending.get(d.key);

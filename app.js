@@ -208,11 +208,72 @@ function renderGovLimits(g) {
   );
 }
 
+function renderGovRules(g) {
+  const r = g.visitorRules;
+  const score = h('input', { class: 'input input-sm mono', type: 'number', min: 0, max: 100, step: 5, value: r.minPeerScore, 'aria-label': 'Minimum peer score', style: 'width:80px' });
+  const fields = Object.keys(g.privateContext);
+  const never = fields.map(k => {
+    const cb = h('input', { type: 'checkbox', value: k, checked: r.neverShare.includes(k) });
+    return h('label', { class: 'gov-toggle', style: 'align-items:center' }, cb, h('span', { class: 'mono' }, k));
+  });
+  const blocks = h('textarea', { class: 'input input-sm mono', rows: 2, placeholder: 'https://example.com or /peers/travel-site/ (one per line)', 'aria-label': 'Blocked sites' });
+  blocks.value = r.blockOrigins.join('\n');
+  const autoDeny = h('input', { type: 'checkbox', checked: r.autoDenyNewSites });
+  const save = h('button', { class: 'btn btn-xs btn-primary', type: 'button' }, 'Save rules');
+  const status = h('span', { class: 'small muted' }, '');
+  save.addEventListener('click', () => {
+    runtime.setVisitorRules({
+      minPeerScore: Number(score.value),
+      neverShare: never.map(l => l.querySelector('input')).filter(c => c.checked).map(c => c.value),
+      blockOrigins: blocks.value,
+      autoDenyNewSites: autoDeny.checked
+    });
+    status.textContent = 'Saved · applies immediately';
+    renderGovRules(runtime.governance());
+  });
+  $('#gov-rules').replaceChildren(
+    govSection(
+      'Your rules',
+      'yours, on top of site policy',
+      h('p', { class: 'gov-note' }, 'Personal rules can only narrow what a site allows, never widen it. They are stored in this browser and apply to every agentic site that uses this runtime here.'),
+      h('div', { class: 'gov-kv' }, h('span', {}, 'Refuse to mount peers scoring below'), h('div', { style: 'display:flex;gap:8px;align-items:center' }, score, h('span', { class: 'small muted' }, '/ 100'))),
+      h('div', { class: 'gov-kv' }, h('span', {}, 'Never share these private fields, even if a site allows it'), never.length ? h('div', { style: 'display:flex;gap:12px;flex-wrap:wrap' }, never) : h('span', { class: 'small muted' }, 'No private fields set.')),
+      h('div', { class: 'gov-kv' }, h('span', {}, 'Never contact'), blocks),
+      h('label', { class: 'gov-toggle' }, autoDeny, h('span', {}, h('b', {}, 'Deny new sites automatically. '), 'Only sites you already approved this session can be contacted; everything else is refused without asking.')),
+      g.ruleLog.length ? h('div', { class: 'gov-log' }, g.ruleLog.slice(0, 6).map(e => h('div', { class: 'gov-log-row' }, h('span', { class: 'mono' }, timeOf(e.at)), h('span', { class: 'tag tag-gated' }, e.rule), h('span', { class: 'gov-log-t' }, e.detail)))) : null,
+      h('div', { class: 'gov-actions' }, status, save)
+    )
+  );
+}
+
+async function downloadSessionReport(btn) {
+  btn.disabled = true;
+  try {
+    const { markdown } = await runtime.sessionReport();
+    const blob = new Blob([markdown], { type: 'text/markdown' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: `meshgate-session-${new Date().toISOString().replace(/[:.]/g, '-')}.md` });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 function renderGovReceipts(g) {
+  const dl = h('button', { class: 'btn btn-xs', type: 'button' }, 'Download session report');
+  dl.addEventListener('click', () => downloadSessionReport(dl));
+  const chain = h('span', { class: 'small muted', id: 'gov-chain' }, 'checking chain…');
+  runtime.verifyReceipts().then(v => {
+    chain.textContent = v.ok ? `Chain verified · ${v.count} receipt${v.count === 1 ? '' : 's'} linked by SHA-256` : `Chain BROKEN at receipt ${v.brokenAt}: ${v.reason}`;
+    chain.className = `small ${v.ok ? 'muted' : 'tag tag-gated'}`;
+  });
   $('#gov-receipts').replaceChildren(
     govSection(
       'Action receipts',
-      'bound to the proposal you reviewed',
+      'hash-chained, bound to what you reviewed',
+      h('div', { class: 'gov-actions', style: 'justify-content:space-between' }, chain, dl),
       g.receipts.length
         ? h(
             'div',
@@ -224,6 +285,7 @@ function renderGovReceipts(g) {
                 h('div', { class: 'card-top' }, h('span', { class: `tag ${r.outcome === 'ok' ? 'tag-ro' : r.outcome === 'cancelled' ? '' : 'tag-gated'}` }, r.outcome), h('span', { class: 'card-title mono' }, r.tool), h('span', { class: 'card-actions card-id' }, timeOf(r.at))),
                 h('div', { class: 'card-id' }, `${r.receiptId} · ${r.destination || ''} · effect ${r.effect || '?'}`),
                 h('div', { class: 'card-id' }, `request ${r.requestId || '–'} · args ${r.argsDigest ? r.argsDigest.slice(0, 22) : '–'}${r.expectedStateVersion !== null ? ` · locked v${r.expectedStateVersion}` : ''}${r.resultStateVersion !== null ? ` → v${r.resultStateVersion}` : ''}`),
+                h('div', { class: 'card-id' }, `hash ${r.hash ? r.hash.slice(7, 23) : 'pending'} ← prev ${r.prevHash ? (r.prevHash === 'genesis' ? 'genesis' : r.prevHash.slice(7, 23)) : 'pending'}`),
                 r.errorCode ? h('div', { class: 'card-desc' }, `error ${r.errorCode}${r.lateOutcome ? ` · late reply: ${r.lateOutcome} (not retried)` : ''}`) : null
               )
             )
@@ -237,6 +299,7 @@ function renderGovernance({ includePrivate = false } = {}) {
   if (!runtime) return;
   const g = runtime.governance();
   renderGovPolicy(g);
+  if (includePrivate || !document.querySelector('#gov-rules .gov-sec')) renderGovRules(g);
   renderGovConsent(g);
   if (includePrivate || !document.querySelector('#gov-private .gov-sly')) renderGovPrivate(g);
   else renderGovForwards(g);

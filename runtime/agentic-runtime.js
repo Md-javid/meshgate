@@ -1,6 +1,9 @@
 import { validate, applyDefaults, coerceToSchema, isObject } from './json-schema.js';
 import { auditManifest, publicReport, SECRET_PATTERNS } from './mvp-checker.js';
 import { findInjection } from './injection.js';
+import { getVisitorRules, setVisitorRules } from './visitor-rules.js';
+
+export * from './visitor-rules.js';
 import { RUNTIME_CSS } from './runtime-styles.js';
 import { EFFECTS, humanizeAgent, isUrlRef, splitNetworkUrl, networkEntries, selectNetwork, validateNetwork } from './network.js';
 import { requestContact, configureConsent, setConsentPrompt, clearConsentPrompt, hasConsentPrompt, onConsentChange, consentLedger, consentGrants, consentSettings } from './consent.js';
@@ -652,10 +655,19 @@ export function createInferenceSettingsForm({ onDone } = {}) {
   return { element, save, clear };
 }
 
-async function fetchJson(url) {
-  const res = await fetch(url, { credentials: 'omit', cache: 'no-store', headers: { Accept: 'application/json' } });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return res.json();
+async function fetchJson(url, timeoutMs = 10000) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { credentials: 'omit', cache: 'no-store', headers: { Accept: 'application/json' }, signal: ctrl.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    return await res.json();
+  } catch (e) {
+    if (e.name === 'AbortError') throw codeError('TIMEOUT', `${url} did not respond within ${timeoutMs / 1000}s`);
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function slugify(s) {
@@ -866,6 +878,7 @@ export class SandboxEngine {
         return { action: 'handoff', to: last.result.entryAgent, reason: `${last.result.name} is mounted with consent; routing the request to its entry agent.` };
       }
       if (last.ok) return { action: 'respond', text: `Peer linking was **declined**. Nothing from that peer was mounted in this tab, so none of its agents or tools can act.` };
+      if (last.error?.code === 'VISITOR_RULE_BLOCKED') return { action: 'respond', text: `**Blocked by your rule.** ${last.error.message}` };
       if (/^ORIGIN_/.test(last.error?.code || '')) return { action: 'respond', text: `**Not contacted.** ${last.error.message} Governance rule: no third-party request is made without your consent, and site policy (\`peer_policy\`) can block destinations outright.` };
       if (last.error?.code === 'LIMIT_EXCEEDED') return { action: 'respond', text: `**Stopped by an execution limit.** ${last.error.message}` };
       return { action: 'respond', text: `Peer linking failed (${last.error?.code || 'ERROR'}): ${last.error?.message || 'unknown error'}.` };
@@ -1610,6 +1623,9 @@ export class AgenticRuntime extends EventTarget {
     this.chaos = { stallNextWrite: false };
     this.receipts = [];
     this.privacyLog = [];
+    this.ruleLog = [];
+    this.receiptChain = Promise.resolve();
+    this.lastReceiptHash = 'genesis';
     this.privateContext = readPrivateContext(options.privateContext);
     this.turn = newTurn();
   }
@@ -2162,7 +2178,7 @@ export class AgenticRuntime extends EventTarget {
     const peer = this.peers.get(def.peerId);
     const forwarded = new Set(Object.keys(peer?.privateContext || {}));
     for (const [k, v] of Object.entries(this.privateContext)) {
-      if (forwarded.has(k)) continue;
+      if (forwarded.has(k) && !getVisitorRules().neverShare.includes(k)) continue;
       const val = String(v ?? '').trim();
       if (val.length >= 3 && lower.includes(val.toLowerCase())) {
         return { code: 'PRIVATE_DATA_EGRESS_BLOCKED', kind: 'private-context', field: k, message: `Blocked: the arguments for ${def.baseName} contain your private "${k}", which is not allowed to leave this site for ${def.origin}. Nothing was sent.` };
@@ -2309,6 +2325,12 @@ export class AgenticRuntime extends EventTarget {
       latencyMs: latencyMs ?? null,
       at: new Date().toISOString()
     };
+    this.receiptChain = this.receiptChain.then(async () => {
+      receipt.prevHash = this.lastReceiptHash;
+      receipt.hash = await digestOf(receiptBody(receipt));
+      this.lastReceiptHash = receipt.hash;
+      this.dispatchEvent(new CustomEvent('governance'));
+    });
     this.receipts.unshift(receipt);
     if (this.receipts.length > 100) this.receipts.pop();
     this.emit('action:receipt', receipt);
@@ -2321,12 +2343,13 @@ export class AgenticRuntime extends EventTarget {
     const isWrite = def.effect !== 'read';
     const stall = isWrite && this.chaos.stallNextWrite;
     if (stall) this.chaos.stallNextWrite = false;
-    const timeoutMs = stall ? 3000 : isWrite ? this.limits.writeTimeoutMs : this.limits.readTimeoutMs;
+    const waitsOnHuman = def.consent === 'peer-approval' || def.transport === 'static-resource';
+    const timeoutMs = stall ? 3000 : isWrite ? this.limits.writeTimeoutMs : waitsOnHuman ? 0 : this.limits.readTimeoutMs;
     const run = () => def.handler(structuredClone(args), { ...ctx, agent: agentId });
     const work = stall ? sleep(timeoutMs + 1500).then(run) : Promise.resolve().then(run);
     let timer;
     const timeout = new Promise((_, reject) => {
-      timer = setTimeout(() => reject(codeError('TIMEOUT', 'timeout')), timeoutMs);
+      if (timeoutMs > 0) timer = setTimeout(() => reject(codeError('TIMEOUT', 'timeout')), timeoutMs);
     });
     try {
       const result = await Promise.race([work, timeout]);
@@ -2368,7 +2391,7 @@ export class AgenticRuntime extends EventTarget {
     if (receipt) {
       receipt.lateOutcome = ok ? 'applied' : 'failed';
       receipt.lateAt = new Date().toISOString();
-      if (ok && Number.isInteger(value?.stateVersion)) receipt.resultStateVersion = value.stateVersion;
+      if (ok && Number.isInteger(value?.stateVersion)) receipt.lateStateVersion = value.stateVersion;
     }
     this.emit('tool:late_result', { callId, tool: def.name, ok, note: 'Arrived after the outcome was reported as unknown. The runtime did not retry.' });
     this.view?.addNotice('warn', `A late response arrived for \`${def.name}\` after it was reported as **unknown outcome**: it ${ok ? 'was applied' : 'failed'}. The runtime did not retry it.`);
@@ -2419,7 +2442,11 @@ export class AgenticRuntime extends EventTarget {
   }
 
   forwardPrivateContext(fromAgent, peer) {
-    const allowed = this.allowedDownstream(fromAgent);
+    const siteAllowed = this.allowedDownstream(fromAgent);
+    const neverShare = new Set(getVisitorRules().neverShare);
+    const allowed = siteAllowed.filter(k => !neverShare.has(k));
+    const narrowed = siteAllowed.filter(k => neverShare.has(k));
+    if (narrowed.length) this.logRule('neverShare', `Kept ${narrowed.join(', ')} from ${peer.name} although the site would allow it`);
     const keys = Object.keys(this.privateContext);
     const forwarded = pick(this.privateContext, allowed);
     const withheld = keys.filter(k => !Object.prototype.hasOwnProperty.call(forwarded, k));
@@ -2430,6 +2457,82 @@ export class AgenticRuntime extends EventTarget {
     this.emit('privacy:forward', { agent: fromAgent.id, peer: peer.peerId, forwarded: entry.forwarded, withheld });
     this.view?.addNotice('info', `Private context → **${peer.name}**: forwarded ${entry.forwarded.length ? entry.forwarded.map(k => `\`${k}\``).join(', ') : '*nothing*'}; withheld ${withheld.length ? withheld.map(k => `\`${k}\``).join(', ') : '*nothing*'} (deny-by-default; only fields named in \`allow.to_downstream.sly_data\` cross the site boundary).`);
     this.dispatchEvent(new CustomEvent('governance'));
+  }
+
+  logRule(rule, detail) {
+    const entry = { at: new Date().toISOString(), rule, detail };
+    this.ruleLog.unshift(entry);
+    if (this.ruleLog.length > 50) this.ruleLog.pop();
+    this.emit('visitor-rule:applied', entry);
+    this.dispatchEvent(new CustomEvent('governance'));
+  }
+
+  setVisitorRules(patch) {
+    const next = setVisitorRules(patch);
+    this.dispatchEvent(new CustomEvent('governance'));
+    return next;
+  }
+
+  async verifyReceipts() {
+    await this.receiptChain;
+    return verifyReceiptChain(this.receipts);
+  }
+
+  async sessionReport() {
+    const g = this.governance();
+    const chain = await this.verifyReceipts();
+    const data = {
+      generatedAt: new Date().toISOString(),
+      site: this.siteName,
+      network: this.networkUrl,
+      router: g.router,
+      visitorRules: g.visitorRules,
+      siteConsentPolicy: g.consent.settings.policy,
+      consents: g.consent.ledger,
+      ruleDecisions: g.ruleLog,
+      privacyForwards: g.privacyLog,
+      mountedPeers: [...this.peers.values()].map(p => ({ name: p.name, networkUrl: p.networkUrl, origin: p.origin, score: p.score, sharedFields: Object.keys(p.privateContext || {}) })),
+      limitEvents: this.trace.filter(e => e.type === 'limit:exceeded' || e.type === 'privacy:egress_blocked').map(e => ({ type: e.type, at: new Date(e.ts).toISOString(), ...e.data })),
+      receipts: g.receipts.slice().reverse(),
+      receiptChain: chain
+    };
+    const row = (...c) => `| ${c.map(v => String(v ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ')).join(' | ')} |`;
+    const md = [
+      `# Session report — ${this.siteName}`,
+      '',
+      `Generated ${data.generatedAt} · network ${this.networkUrl}`,
+      '',
+      `**Receipt chain:** ${chain.ok ? `verified (${chain.count} receipts, SHA-256 linked)` : `BROKEN at receipt ${chain.brokenAt}: ${chain.reason}`}`,
+      '',
+      '## Inference',
+      `${data.router.mode} · ${data.router.model}. Your key, if any, was only sent to your chosen provider; peers inherit this router and never receive the key.`,
+      '',
+      '## Your rules',
+      `- Minimum peer score: ${data.visitorRules.minPeerScore}`,
+      `- Never share: ${data.visitorRules.neverShare.join(', ') || 'nothing extra'}`,
+      `- Blocked sites: ${data.visitorRules.blockOrigins.join(', ') || 'none'}`,
+      `- Deny new sites automatically: ${data.visitorRules.autoDenyNewSites ? 'yes' : 'no'}`,
+      '',
+      '## Contact decisions',
+      data.consents.length ? [row('Time', 'Destination', 'Decision', 'Purpose'), row('---', '---', '---', '---'), ...data.consents.slice().reverse().map(c => row(c.at, c.destination, c.decision, c.purpose))].join('\n') : 'No other site was contacted.',
+      '',
+      '## Private data shared with other sites',
+      data.privacyForwards.length ? data.privacyForwards.slice().reverse().map(p => `- ${p.at}: to **${p.to}** forwarded ${p.forwarded.join(', ') || 'nothing'}; withheld ${p.withheld.join(', ') || 'nothing'}`).join('\n') : 'Nothing crossed a site boundary.',
+      '',
+      '## Blocks and limits',
+      data.limitEvents.length ? data.limitEvents.map(e => `- ${e.at}: ${e.type} ${e.tool || e.limit || ''} ${e.field || ''}`).join('\n') : 'None.',
+      data.ruleDecisions.length ? `\nRule decisions:\n${data.ruleDecisions.map(r => `- ${r.at}: ${r.rule} — ${r.detail}`).join('\n')}` : '',
+      '',
+      '## Action receipts',
+      data.receipts.length ? [row('#', 'Time', 'Tool', 'Effect', 'Destination', 'Outcome', 'Hash'), row('---', '---', '---', '---', '---', '---', '---'), ...data.receipts.map((r, i) => row(i + 1, r.at, r.tool, r.effect, r.destination, `${r.outcome}${r.errorCode ? ` (${r.errorCode})` : ''}${r.lateOutcome ? `, late: ${r.lateOutcome}` : ''}`, (r.hash || '').slice(0, 19)))].join('\n') : 'No write actions.',
+      '',
+      '## Raw data',
+      '```json',
+      JSON.stringify(data, null, 2),
+      '```',
+      ''
+    ].join('\n');
+    return { markdown: md, data };
   }
 
   setPrivateContext(obj) {
@@ -2454,6 +2557,8 @@ export class AgenticRuntime extends EventTarget {
       privateContext: { ...this.privateContext },
       allowRules: hostAgents.map(a => ({ agent: a.id, toDownstream: this.allowedDownstream(a) })).filter(r => r.toDownstream.length),
       privacyLog: this.privacyLog.slice(),
+      visitorRules: getVisitorRules(),
+      ruleLog: this.ruleLog.slice(),
       receipts: this.receipts.slice(),
       peers: [...this.peers.values()].map(p => ({ name: p.name, origin: p.origin, privateContext: Object.keys(p.privateContext || {}) }))
     };
@@ -2557,6 +2662,11 @@ export class AgenticRuntime extends EventTarget {
     const peerName = docs.manifest.brand || docs.manifest.name || entry.name;
     this.emit('peer:approval_request', { via, networkUrl: report.networkUrl, origin: report.origin, name: peerName, network: entry.name, score: report.score, grade: report.grade, agents: report.agents.map(a => a.id), tools: report.tools.map(t => t.name) });
     const started = clock();
+    const rules = getVisitorRules();
+    if (report.score < rules.minPeerScore) {
+      this.logRule('minPeerScore', `Refused to mount ${peerName} (${report.score}/100 is below your minimum of ${rules.minPeerScore})`);
+      throw codeError('VISITOR_RULE_BLOCKED', `${peerName} scores ${report.score}/100, below your personal minimum of ${rules.minPeerScore}. Nothing was mounted. Change it in Governance → Your rules.`);
+    }
     const approved = await this.requestPeerApproval(publicReport(report));
     if (!approved) {
       this.emit('peer:denied', { networkUrl: report.networkUrl, origin: report.origin, latencyMs: clock() - started });
@@ -2829,6 +2939,25 @@ async function digestOf(value) {
     for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
     return `fnv1a:${(hash >>> 0).toString(16)}`;
   }
+}
+
+const RECEIPT_FIELDS = ['receiptId', 'proposalId', 'requestId', 'tool', 'effect', 'destination', 'agent', 'argsDigest', 'expectedStateVersion', 'resultStateVersion', 'outcome', 'errorCode', 'latencyMs', 'at', 'prevHash'];
+
+function receiptBody(r) {
+  return Object.fromEntries(RECEIPT_FIELDS.map(k => [k, r[k] ?? null]));
+}
+
+export async function verifyReceiptChain(receipts) {
+  const ordered = receipts.slice().reverse();
+  let prev = ordered.length ? ordered[0].prevHash : 'genesis';
+  for (let i = 0; i < ordered.length; i++) {
+    const r = ordered[i];
+    if (i > 0 && r.prevHash !== prev) return { ok: false, count: ordered.length, brokenAt: i + 1, reason: 'prevHash does not match the previous receipt' };
+    const h = await digestOf(receiptBody(r));
+    if (h !== r.hash) return { ok: false, count: ordered.length, brokenAt: i + 1, reason: 'receipt contents do not match its hash' };
+    prev = r.hash;
+  }
+  return { ok: true, count: ordered.length };
 }
 
 function pick(obj, keys) {
