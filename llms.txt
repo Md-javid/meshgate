@@ -38,6 +38,7 @@ How an AI agent should use this site:
 ## For developers
 
 - [README.md](/README.md): setup, architecture, spec mapping, governance rules
+- [redteam.html](/redteam.html): red-team lab; links a malicious fixture site and shows eight attacks blocked by runtime defenses
 - [self-test.html](/self-test.html): runs the spec's seven interoperability checks (section 6) live in the browser
 - [runtime/mvp-checker.js](/runtime/mvp-checker.js): importable conformance checker
 - [components/agentic-web-widget.js](/components/agentic-web-widget.js): one-line embeddable agent widget

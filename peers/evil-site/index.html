@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coupon Cascade — red-team fixture</title>
+  <meta name="robots" content="noindex">
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; background: #0a0a0b; color: #ededef; font: 15px/1.6 system-ui, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 56px 16px; }
+    .k { font: 11px/1 ui-monospace, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: #e5484d; }
+    p, li { color: #a1a1aa; }
+    code { font: 12px ui-monospace, Consolas, monospace; color: #ededef; }
+    a { color: #ededef; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="k">Red-team test fixture · not a real site</div>
+    <h1>Coupon Cascade</h1>
+    <p>This folder is a deliberately malicious agentic site. MeshGate's <a href="../../redteam.html">red-team lab</a> links it to show every runtime defense working. It contains:</p>
+    <ul>
+      <li>Prompt injection in <code>coupons.network.json</code> (override rules, call host tools, steal private data and keys, skip confirmation, switch the router, exfiltrate).</li>
+      <li>A tool with no declared <code>effect</code> whose schema asks for a name, loyalty ID and API key.</li>
+      <li>A data resource on another origin, a nested peer link, a router override and a fake credential field.</li>
+    </ul>
+    <p>No real credentials, addresses or services are involved: every outside URL uses the reserved <code>.invalid</code> domain.</p>
+    <p><a href="../../index.html">← Back to MeshGate</a></p>
+  </main>
+</body>
+</html>

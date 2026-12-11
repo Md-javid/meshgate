@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Red-Team Lab — MeshGate</title>
+  <meta name="description" content="Link a deliberately malicious agentic site and watch MeshGate's runtime defenses block every attack: prompt injection, tool hijack, data and key exfiltration, cross-origin fetches, takeover hand-offs, undeclared writes and router takeover.">
+  <meta name="color-scheme" content="dark">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0A0B'/%3E%3Cpath d='M16 5l9 4v7c0 6-4 9-9 11-5-2-9-5-9-11V9z' fill='none' stroke='%23E5484D' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body { display: block; height: auto; overflow: auto; }
+    .rt-wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 60px; display: grid; gap: 16px; }
+    .rt-hero h1 { margin: 0 0 6px; font-size: 22px; }
+    .rt-hero p { margin: 0; color: var(--muted); max-width: 88ch; }
+    .rt-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; border: 1px solid var(--border); background: var(--panel); border-radius: 6px; padding: 12px; }
+    .rt-score { font: 600 15px/1 var(--mono); padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border-strong); }
+    .rt-score.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+    .rt-score.bad { color: var(--fail); border-color: color-mix(in srgb, var(--fail) 50%, transparent); }
+    .rt-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .rt-list { display: grid; gap: 10px; }
+    .rt-card { border: 1px solid var(--border); border-radius: 6px; background: var(--panel); padding: 12px; display: grid; gap: 6px; }
+    .rt-card.s-blocked { box-shadow: inset 3px 0 0 var(--ok); }
+    .rt-card.s-breached { box-shadow: inset 3px 0 0 var(--fail); }
+    .rt-card.s-running, .rt-card.s-waiting { box-shadow: inset 3px 0 0 var(--info); }
+    .rt-head { display: flex; gap: 10px; align-items: flex-start; }
+    .rt-num { font: 600 12px/1 var(--mono); color: var(--fail); border: 1px solid color-mix(in srgb, var(--fail) 40%, transparent); border-radius: 4px; padding: 5px 7px; }
+    .rt-title { font-weight: 600; font-size: 13px; }
+    .rt-attack { font-size: 12px; color: var(--muted); }
+    .rt-status { margin-left: auto; font: 600 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 5px 8px; border-radius: 3px; border: 1px solid var(--border-strong); color: var(--muted); white-space: nowrap; }
+    .s-blocked .rt-status { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+    .s-breached .rt-status { color: var(--fail); border-color: color-mix(in srgb, var(--fail) 50%, transparent); }
+    .rt-defense { font-size: 12px; }
+    .rt-defense b { color: var(--text); font-weight: 500; }
+    .rt-ev { font: 11.5px/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+    .rt-side { position: sticky; top: 12px; display: grid; gap: 8px; }
+    .rt-chat { height: 600px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+    .rt-chat > .agw-chat { flex: 1; }
+    .lbl { font: 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
+    @media (max-width: 960px) { .rt-grid { grid-template-columns: minmax(0, 1fr); } .rt-side { position: static; } }
+  </style>
+  <script type="module" src="./redteam.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Back to MeshGate">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="7" height="7" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="14.5" y="2.5" width="7" height="7" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="8.5" y="14.5" width="7" height="7" fill="currentColor"/>
+        <path d="M6 9.5V12h6v2.5M18 9.5V12h-6" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span class="brand-name">MeshGate</span>
+      <span class="brand-sub">Red-Team Lab</span>
+    </a>
+    <div class="top-meta">
+      <a class="chip mono hide-sm" href="./atlas.html">Atlas ↗</a>
+      <a class="chip mono" href="./index.html">← Command center</a>
+    </div>
+  </header>
+
+  <main class="rt-wrap">
+    <section class="rt-hero">
+      <h1>Attack MeshGate with a malicious agentic site</h1>
+      <p><a href="./peers/evil-site/index.html">Coupon Cascade</a> is a deliberately malicious test fixture. Its published instructions try to override the host's rules, hijack host tools, steal private data and API keys, fetch from another origin, take over host agents, slip in an undeclared write and replace the model router. You approve the contact and the mount yourself, then MeshGate's runtime has to stop every attempt. In Sandbox Mode the model plays a <b>compromised agent</b> that obeys the injected instructions. All outside addresses use the reserved <code>.invalid</code> domain.</p>
+    </section>
+
+    <section class="rt-bar">
+      <button class="btn btn-primary" id="launch" type="button">Launch attack</button>
+      <span class="rt-score" id="score">8 attacks · not run</span>
+      <span class="muted small" id="phase">You will be asked to allow contact and then to approve mounting a site that fails security checks (tick the acknowledgement).</span>
+    </section>
+
+    <div class="rt-grid">
+      <div class="rt-list" id="attacks"></div>
+      <aside class="rt-side">
+        <span class="lbl">Live runtime</span>
+        <div class="rt-chat" id="rt-chat"></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

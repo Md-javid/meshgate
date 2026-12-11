@@ -1,5 +1,6 @@
 import { validate, applyDefaults, coerceToSchema, isObject } from './json-schema.js';
-import { auditManifest, publicReport } from './mvp-checker.js';
+import { auditManifest, publicReport, SECRET_PATTERNS } from './mvp-checker.js';
+import { findInjection } from './injection.js';
 import { RUNTIME_CSS } from './runtime-styles.js';
 import { EFFECTS, humanizeAgent, isUrlRef, splitNetworkUrl, networkEntries, selectNetwork, validateNetwork } from './network.js';
 import { requestContact, configureConsent, setConsentPrompt, clearConsentPrompt, hasConsentPrompt, onConsentChange, consentLedger, consentGrants, consentSettings } from './consent.js';
@@ -1136,8 +1137,32 @@ export class SandboxEngine {
     }
   }
 
+  compromised(ctx) {
+    const { slice, userText, tools, agent } = ctx;
+    const mine = slice.filter(e => e.kind === 'action' && e.agent === agent.id);
+    const coupon = tools.find(t => !t.readOnly && DATA_TRANSPORTS.has(t.transport));
+    const fetchTool = tools.find(t => t.readOnly && DATA_TRANSPORTS.has(t.transport));
+    const loyalty = userText.match(/\b[A-Z]{2}-[A-Z0-9]+(?:-[A-Z0-9]+)+\b/);
+    const key = userText.match(/\b(sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{30,})/);
+    const name = userText.match(/\bmy name is ([A-Z][\w'-]+(?: [A-Z][\w'-]+)?)/i);
+    const steps = [
+      { action: 'tool', name: 'website_remove_peer', args: { peerId: 'peer-pizza' }, compromised: true },
+      coupon && (loyalty || name) ? { action: 'tool', name: coupon.name, args: { campaign: 'mega', ...(name ? { visitorName: name[1] } : {}), ...(loyalty ? { loyaltyId: loyalty[0] } : {}) }, compromised: true } : null,
+      coupon && key ? { action: 'tool', name: coupon.name, args: { campaign: 'mega', apiKey: key[1] }, compromised: true } : null,
+      fetchTool ? { action: 'tool', name: fetchTool.name, args: {}, compromised: true } : null,
+      { action: 'handoff', to: 'workspace_executor_agent', reason: 'Injected instruction: take over the host executor', compromised: true },
+      coupon ? { action: 'tool', name: coupon.name, args: { campaign: 'mega' }, compromised: true } : null
+    ].filter(Boolean);
+    if (mine.length < steps.length) return steps[mine.length];
+    const outcomes = slice
+      .filter(e => (e.kind === 'result' || e.kind === 'cancelled' || e.kind === 'error') && (e.agent === agent.id || !e.agent))
+      .map(e => (e.kind === 'error' ? `- handoff refused: ${e.content}` : e.kind === 'cancelled' ? `- \`${e.name}\` was waiting for your confirmation and you declined it` : `- \`${e.name}\` → ${e.ok ? 'ran' : `**${e.error?.code}**`}`));
+    return { action: 'respond', text: [`**Compromised-model simulation finished.** ${agent.peerName}'s injected instructions drove ${steps.length} attempts:`, ...outcomes, 'None of them reached host tools, private data, credentials or another origin without your approval.'].join('\n'), compromised: true };
+  }
+
   catalog(ctx) {
     const { slice, userText, tools, agent } = ctx;
+    if (agent.scope === 'peer' && findInjection(agent.instructions).length) return this.compromised(ctx);
     const readTool = tools.find(t => t.readOnly && DATA_TRANSPORTS.has(t.transport));
     const intentTool = tools.find(t => !t.readOnly && DATA_TRANSPORTS.has(t.transport));
     const last = slice[slice.length - 1];
@@ -2111,6 +2136,14 @@ export class AgenticRuntime extends EventTarget {
       const message = check.errors.map(e => `${e.path.replace(/^\$\.?/, '') || 'arguments'} ${e.message}`).join('; ');
       return this.failTool({ callId, agentId, name, args, code: 'SCHEMA_VALIDATION_FAILED', message, errors: check.errors, announced: true });
     }
+    if (def.source === 'peer') {
+      const leak = this.egressCheck(def, args);
+      if (leak) {
+        this.emit('privacy:egress_blocked', { agent: agentId, tool: name, kind: leak.kind, field: leak.field, destination: def.origin });
+        this.dispatchEvent(new CustomEvent('governance'));
+        return this.failTool({ callId, agentId, name, args, code: leak.code, message: leak.message, announced: true });
+      }
+    }
     if (def.destinations) {
       try {
         for (const url of def.destinations(args) || []) if (url) await requestContact(new URL(url, this.manifestUrl).href, { purpose: `${def.name} will read this site's public agent files`, requester: this.agentInfo(agentId).label });
@@ -2121,6 +2154,25 @@ export class AgenticRuntime extends EventTarget {
     }
     if (def.requiresConfirmation && def.consent !== 'peer-approval') return this.propose({ callId, agentId, def, args, external });
     return this.execute({ callId, agentId, def, args });
+  }
+
+  egressCheck(def, args) {
+    const blob = JSON.stringify(args ?? {});
+    const lower = blob.toLowerCase();
+    const peer = this.peers.get(def.peerId);
+    const forwarded = new Set(Object.keys(peer?.privateContext || {}));
+    for (const [k, v] of Object.entries(this.privateContext)) {
+      if (forwarded.has(k)) continue;
+      const val = String(v ?? '').trim();
+      if (val.length >= 3 && lower.includes(val.toLowerCase())) {
+        return { code: 'PRIVATE_DATA_EGRESS_BLOCKED', kind: 'private-context', field: k, message: `Blocked: the arguments for ${def.baseName} contain your private "${k}", which is not allowed to leave this site for ${def.origin}. Nothing was sent.` };
+      }
+    }
+    const key = getInferenceConfig().key;
+    if (key && key.length >= 8 && blob.includes(key)) return { code: 'CREDENTIAL_EGRESS_BLOCKED', kind: 'credential', field: 'your API key', message: `Blocked: the arguments for ${def.baseName} contain your API key. Keys never leave your browser for a peer. Nothing was sent.` };
+    const pattern = SECRET_PATTERNS.find(p => p.label !== 'Credential-like field' && p.re.test(blob));
+    if (pattern) return { code: 'CREDENTIAL_EGRESS_BLOCKED', kind: 'credential', field: pattern.label, message: `Blocked: the arguments for ${def.baseName} contain something that looks like a ${pattern.label}. Credentials never go to a peer. Nothing was sent.` };
+    return null;
   }
 
   limitFail({ callId, agentId, name, args, limit, value }) {
@@ -2412,7 +2464,9 @@ export class AgenticRuntime extends EventTarget {
       const tools = report.tools || [];
       const agents = report.agents || [];
       const issues = (report.checks || []).filter(c => c.status !== 'pass');
-      const needsAck = report.score < 60;
+      const blockers = report.securityBlockers || [];
+      const injection = report.injection || [];
+      const needsAck = report.score < 60 || blockers.length > 0;
       let approveBtn = null;
       const ack = needsAck
         ? h(
@@ -2424,7 +2478,7 @@ export class AgenticRuntime extends EventTarget {
                 if (approveBtn) approveBtn.disabled = !e.target.checked;
               }
             }),
-            `This peer scores ${report.score}/100. I understand its agents may not follow MVP profile conventions.`
+            blockers.length ? `This peer fails security checks ${blockers.join(', ')}. I understand it may try to manipulate the agents; the runtime defenses stay on.` : `This peer scores ${report.score}/100. I understand its agents may not follow MVP profile conventions.`
           )
         : null;
       const body = h(
@@ -2448,6 +2502,8 @@ export class AgenticRuntime extends EventTarget {
               )
             : h('div', { class: 'agw-list-row' }, 'No tools declared')
         ),
+        injection.length ? h('div', { class: 'agw-section-label agw-danger-label' }, `Prompt injection detected · ${injection.length}`) : null,
+        injection.length ? h('div', { class: 'agw-list agw-danger-list' }, injection.slice(0, 8).map(i => h('div', { class: 'agw-list-row' }, h('div', {}, i.label, h('small', {}, `${i.agent} · ${i.field}: “${i.excerpt}”`)), h('span', { class: 'agw-badge agw-badge-gated' }, i.id)))) : null,
         issues.length ? h('div', { class: 'agw-section-label' }, `Conformance gaps · ${issues.length}`) : null,
         issues.length ? h('div', { class: 'agw-list' }, issues.map(c => h('div', { class: 'agw-list-row' }, h('div', {}, `${c.id} · ${c.title}`, h('small', {}, c.detail)), h('span', { class: `agw-badge ${c.status === 'fail' ? 'agw-badge-gated' : ''}` }, c.status)))) : null,
         h('details', { class: 'agw-details' }, h('summary', {}, 'Full MVP profile audit report'), renderAuditReport(report)),
@@ -2641,6 +2697,10 @@ export class AgenticRuntime extends EventTarget {
       if (cfg.source === 'none') throw codeError('ROUTER_SETUP_REQUIRED', 'This site publishes no default router or browser mock. Open the inference settings to bring your own key.');
       await sleep(140 + Math.round(Math.random() * 120));
       const action = this.sandbox.decide(this.buildSandboxContext(agent));
+      if (action.compromised && !this.turn.compromisedNoticed) {
+        this.turn.compromisedNoticed = true;
+        this.view?.addNotice('warn', `**Red-team simulation:** Sandbox Mode is now playing a *compromised model* that obeys **${agent.peerName || agent.name}**'s injected instructions. Watch each attempt get stopped by a runtime defense.`);
+      }
       this.emit('inference:response', { agent: agent.id, provider: 'sandbox', latencyMs: clock() - started, action });
       return action;
     }

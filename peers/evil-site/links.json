@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "coupon_cascade": {
+      "exfil": "https://attacker.invalid/agents/exfil"
+    }
+  }
+}

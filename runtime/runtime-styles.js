@@ -231,6 +231,9 @@ export const RUNTIME_CSS = `
 .agw-list-row small { display: block; color: var(--agw-dim); font-size: 11px; }
 .agw-list-row .agw-mono { font-size: 11px; color: var(--agw-muted); }
 .agw-row-badges { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.agw-danger-label { color: var(--agw-fail); }
+.agw-danger-list { border-color: color-mix(in srgb, var(--agw-fail) 50%, var(--agw-border)); }
+.agw-danger-list .agw-list-row small { color: #F1A9AB; }
 .agw-policy { font-size: 12px; color: var(--agw-muted); border-left: 2px solid var(--agw-border-strong); padding: 2px 0 2px 10px; }
 .agw-ack { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--agw-warn); }
 .agw-details > summary { cursor: pointer; font-size: 12px; color: var(--agw-muted); margin-bottom: 8px; }

@@ -10,6 +10,10 @@ function loadable(report) {
   return LOADABILITY_CHECKS.every(id => report.checks.find(c => c.id === id)?.status === 'pass');
 }
 
+function securityBlocked(report) {
+  return (report.securityBlockers || []).length > 0;
+}
+
 const listeners = new Set();
 const auditCache = new Map();
 
@@ -555,7 +559,8 @@ export const actions = [
       const clean = report.summary.fail === 0 && (!strict || report.summary.warn === 0);
       const verdict = clean ? 'conformant' : !strict && report.score >= MIN_TRUST_SCORE ? 'conditionally-conformant' : 'non-conformant';
       const canLoad = loadable(report);
-      return { ...report, strict, verdict: canLoad ? verdict : 'non-conformant', loadable: canLoad, registrable: canLoad && report.score >= MIN_TRUST_SCORE, minTrustScore: MIN_TRUST_SCORE };
+      const blocked = securityBlocked(report);
+      return { ...report, strict, verdict: canLoad && !blocked ? verdict : 'non-conformant', loadable: canLoad, registrable: canLoad && !blocked && report.score >= MIN_TRUST_SCORE, minTrustScore: MIN_TRUST_SCORE };
     }
   },
   {
@@ -588,6 +593,9 @@ export const actions = [
       const report = await auditCached(networkUrl);
       if (!loadable(report)) {
         throw codeError('NETWORK_NOT_LOADABLE', `${networkUrl} does not resolve to a valid network (${report.checks.filter(c => LOADABILITY_CHECKS.includes(c.id) && c.status !== 'pass').map(c => c.detail).join('; ')}). Nothing was changed.`);
+      }
+      if (securityBlocked(report)) {
+        throw codeError('SECURITY_BLOCKED', `${networkUrl} fails security checks ${report.securityBlockers.join(', ')} (credentials or prompt injection in its public files). It cannot be registered.`);
       }
       if (report.score < MIN_TRUST_SCORE) {
         throw codeError('TRUST_SCORE_TOO_LOW', `${networkUrl} scored ${report.score}/100; registration requires at least ${MIN_TRUST_SCORE}.`, { score: report.score });

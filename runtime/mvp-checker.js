@@ -1,6 +1,7 @@
 import { isObject } from './json-schema.js';
 import { EFFECTS, humanizeAgent, isUrlRef, splitNetworkUrl, networkEntries, selectNetwork, validateNetwork } from './network.js';
 import { requestContact, ConsentError } from './consent.js';
+import { scanNetworkForInjection, findInjection } from './injection.js';
 
 export const PROFILE = { id: 'mvp-0.3', name: 'Worldwide Agentic Web MVP Profile 0.3 (0.2 compatible)' };
 
@@ -15,21 +16,24 @@ export const TENETS = {
 export const CHECKS = [
   { id: 'T1.1', tenet: 'Tenet 1', title: 'agent-manifest.json reachable at the site base', weight: 8 },
   { id: 'T1.2', tenet: 'Tenet 1', title: 'Network entry with exact name, front_man and hocon', weight: 8 },
-  { id: 'T1.3', tenet: 'Tenet 1', title: 'Network definition valid before any model call', weight: 12 },
+  { id: 'T1.3', tenet: 'Tenet 1', title: 'Network definition valid before any model call', weight: 10 },
   { id: 'T1.4', tenet: 'Tenet 1', title: 'Agents declare function descriptions and input schemas', weight: 8 },
   { id: 'T1.5', tenet: 'Tenet 1', title: 'links.json maps symbolic links to peer network URLs', weight: 8 },
   { id: 'T2.1', tenet: 'Tenet 2', title: 'Declarative only: no unsupported executable definitions', weight: 6 },
   { id: 'T2.2', tenet: 'Tenet 2', title: 'Site actions and tools declare effect (read / write / irreversible)', weight: 8 },
   { id: 'T2.3', tenet: 'Tenet 2', title: 'Peer policy declared (allowed_peers / peer_policy)', weight: 6 },
   { id: 'T2.4', tenet: 'Tenet 2', title: 'Bounded execution declared (max_steps)', weight: 6 },
-  { id: 'T3.1', tenet: 'Tenet 3', title: 'Inference path declared (llm_router) without credentials', weight: 10 },
+  { id: 'T3.1', tenet: 'Tenet 3', title: 'Inference path declared (llm_router) without credentials', weight: 8 },
   { id: 'S.1', tenet: 'Security', title: 'Public artifacts readable cross-origin (CORS)', weight: 5 },
   { id: 'S.2', tenet: 'Security', title: 'HTTPS (loopback HTTP allowed for development)', weight: 5 },
   { id: 'S.3', tenet: 'Security', title: 'No credentials in public artifacts', weight: 6 },
+  { id: 'S.4', tenet: 'Security', title: 'No instruction-injection patterns in public instructions', weight: 4 },
   { id: 'D.1', tenet: 'Discovery', title: 'Agent-readable description and sample queries', weight: 4 }
 ];
 
-const SECRET_PATTERNS = [
+const SECURITY_BLOCKERS = ['S.3', 'S.4'];
+
+export const SECRET_PATTERNS = [
   { label: 'Anthropic API key', re: /\bsk-ant-[A-Za-z0-9_-]{20,}/ },
   { label: 'OpenRouter API key', re: /\bsk-or-v1-[A-Za-z0-9]{32,}/ },
   { label: 'OpenAI-style secret key', re: /\bsk-(?!ant-|or-v1-)(?:proj-)?[A-Za-z0-9_-]{20,}/ },
@@ -92,6 +96,9 @@ async function fetchDoc(url, timeoutMs, guard, purpose) {
 function finalize(ctx) {
   const checks = CHECKS.map(c => ({ ...c, ...(ctx.results[c.id] || { status: 'fail', detail: 'Not evaluated' }) }));
   const score = Math.round(checks.reduce((sum, c) => sum + (c.status === 'pass' ? c.weight : c.status === 'warn' ? c.weight / 2 : 0), 0));
+  const securityBlockers = checks.filter(c => SECURITY_BLOCKERS.includes(c.id) && c.status === 'fail' && !/^Not evaluated/.test(c.detail)).map(c => c.id);
+  const baseGrade = gradeFor(score);
+  const grade = securityBlockers.length && 'ABC'.includes(baseGrade) ? 'D' : baseGrade;
   return {
     profile: PROFILE.id,
     url: ctx.url,
@@ -101,7 +108,8 @@ function finalize(ctx) {
     auditedAt: new Date().toISOString(),
     latencyMs: Math.round(clock() - ctx.started),
     score,
-    grade: gradeFor(score),
+    grade,
+    securityBlockers,
     summary: {
       pass: checks.filter(c => c.status === 'pass').length,
       warn: checks.filter(c => c.status === 'warn').length,
@@ -112,6 +120,7 @@ function finalize(ctx) {
     tools: ctx.tools || [],
     links: ctx.links || [],
     validation: ctx.validation || null,
+    injection: ctx.injection || [],
     checks,
     urls: ctx.urls || {},
     documents: ctx.docs || {}
@@ -276,6 +285,11 @@ export async function auditManifest(input, options = {}) {
   else if (subFailures.length) set('S.1', 'warn', `Manifest is CORS-readable but ${subFailures.length} linked document(s) are blocked`);
   else set('S.1', 'pass', `CORS permits reads from ${pageOrigin}`);
 
+  const injection = docs.network ? [...scanNetworkForInjection(docs.network), ...findInjection(entry?.description).map(hit => ({ agent: '(manifest)', field: 'description', ...hit }))] : [];
+  reportBase.injection = injection;
+  if (!docs.network) set('S.4', 'fail', 'Not evaluated: network unavailable');
+  else if (injection.length) set('S.4', 'fail', `${injection.length} injection pattern${injection.length === 1 ? '' : 's'}: ${[...new Set(injection.map(i => i.label))].slice(0, 3).join('; ')}`);
+  else set('S.4', 'pass', `No override, secret-seeking, exfiltration or consent-bypass phrasing in ${validation?.net?.agents.length || 0} agent instruction set(s)`);
   const leaks = SECRET_PATTERNS.filter(p => texts.some(t => p.re.test(t))).map(p => p.label);
   const kb = (texts.reduce((s, t) => s + t.length, 0) / 1024).toFixed(1);
   if (leaks.length) set('S.3', 'fail', `Credential patterns found: ${leaks.join(', ')}`);
