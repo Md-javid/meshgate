@@ -150,9 +150,9 @@ async function test2() {
 
 async function test3() {
   const events = check3Events || (await runAndCapture('Show the current registry state'));
-  const handoff = events.find(e => e.type === 'agent:handoff');
+  const handoff = events.find(e => e.type === 'agent:delegate' || e.type === 'agent:handoff');
   const tool = events.find(e => e.type === 'tool:result' && e.data.ok);
-  note(3, handoff ? `Delegated from ${code(handoff.data.from)} to internal agent ${code(handoff.data.to)}.` : 'No internal agent was called.', Boolean(handoff));
+  note(3, handoff ? `${handoff.type === 'agent:delegate' ? 'Delegated' : 'Handed off'} from ${code(handoff.data.from)} to internal agent ${code(handoff.data.to)}${handoff.type === 'agent:delegate' ? ', and its answer was returned to the caller' : ''}.` : 'No internal agent was called.', Boolean(handoff));
   note(3, tool ? `Grounded capability: registered local site action ${code(tool.data.tool)} returned in ${tool.data.latencyMs}ms (effect read, validated against its JSON Schema).` : 'No site action ran.', Boolean(tool));
   return { status: handoff && tool ? 'pass' : 'fail' };
 }
@@ -200,7 +200,7 @@ async function test4() {
   note(4, `Exact-name rule: asking for ${code(`${target.networkName}_typo`)} on the same site failed with ${code(wrongResult)} instead of picking another network.`, wrongResult === 'PEER_NETWORK_NOT_FOUND');
   setInferenceConfig(savedCfg.provider === 'sandbox' ? { provider: 'sandbox' } : savedCfg);
   const events = await runAndCapture(`Ask ${peer.name} to introduce itself`);
-  const ran = events.find(e => e.type === 'agent:complete' && String(e.data.agent).startsWith('peer:') && e.data.outcome === 'responded');
+  const ran = events.find(e => e.type === 'agent:complete' && String(e.data.agent).startsWith('peer:') && ['responded', 'returned'].includes(e.data.outcome));
   note(4, ran ? `Ran locally in this browser: ${code(ran.data.agent)} answered through the caller's runtime.` : 'The peer did not answer.', Boolean(ran));
   return { status: ran ? (crossOrigin ? 'pass' : 'warn') : 'fail', extra: crossOrigin ? null : 'This peer shares the page origin. Choose the official Cognizant example (or another host) to show a true second origin.' };
 }

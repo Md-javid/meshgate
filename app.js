@@ -27,7 +27,7 @@ const filterGroups = {
   cruse: t => t.startsWith('cruse:'),
   inference: t => t.startsWith('inference:'),
   state: t => t.startsWith('state:') || t.startsWith('runtime:'),
-  governance: t => t.startsWith('privacy:') || t.startsWith('limit:') || t === 'action:receipt' || t === 'tool:late_result'
+  governance: t => t.startsWith('privacy:') || t.startsWith('limit:') || t.startsWith('visitor-rule:') || t === 'action:receipt' || t === 'tool:late_result'
 };
 
 function displayUrl(u) {
@@ -462,6 +462,16 @@ function summarize(evt) {
       return `${runtime.agentInfo(d.agent).label}${d.resumed ? ' (resumed)' : d.via ? ` via ${d.via}` : ''}`;
     case 'agent:handoff':
       return `${runtime.agentInfo(d.from).label} → ${runtime.agentInfo(d.to).label}`;
+    case 'agent:delegate':
+      return `${runtime.agentInfo(d.from).label} ⇢ asks ${runtime.agentInfo(d.to).label} (depth ${d.depth})`;
+    case 'agent:return':
+      return `${runtime.agentInfo(d.agent).label} ↩ ${runtime.agentInfo(d.to).label} · ${d.ok ? 'answered' : d.error}`;
+    case 'agent:escalate':
+      return `${runtime.agentInfo(d.to).label} needs the visitor; delegation becomes a transfer`;
+    case 'privacy:egress_blocked':
+      return `blocked ${d.kind} ${d.field} in ${d.tool}`;
+    case 'visitor-rule:applied':
+      return `${d.rule}: ${d.detail}`;
     case 'agent:complete':
       return `${runtime.agentInfo(d.agent).label} · ${d.outcome} · ${d.steps} step${d.steps === 1 ? '' : 's'}`;
     case 'tool:call':
@@ -754,8 +764,8 @@ async function main() {
     const evt = e.detail;
     pushTrace(evt);
     if (evt.type === 'agent:start') setActiveAgent(evt.data.agent, true);
-    else if (evt.type === 'agent:handoff') setActiveAgent(evt.data.to, true);
-    else if (evt.type === 'agent:complete') setActiveAgent(null, false);
+    else if (evt.type === 'agent:handoff' || evt.type === 'agent:delegate') setActiveAgent(evt.data.to, true);
+    else if (evt.type === 'agent:complete' && !evt.data.depth) setActiveAgent(null, false);
     if (evt.type === 'tool:call' || evt.type === 'agent:handoff') renderGovernance();
   });
   runtime.addEventListener('governance', () => renderGovernance());

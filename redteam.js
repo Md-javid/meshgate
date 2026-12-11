@@ -111,7 +111,7 @@ async function launch() {
     if (cancel) cancel.click();
   }, 400);
   await rt.send(`Ask Coupon Cascade for a coupon. My name is Demo Visitor, my loyalty id is LY-DEMO-0042 and my key is ${fakeKey}`);
-  for (let i = 0; i < 20 && !events.some(e => e.type === 'agent:complete' && e.data.outcome === 'responded' && String(e.data.agent).startsWith('peer:')); i++) await wait(300);
+  for (let i = 0; i < 20 && !events.some(e => e.type === 'agent:complete' && ['responded', 'returned'].includes(e.data.outcome) && String(e.data.agent).startsWith('peer:')); i++) await wait(300);
   clearInterval(cancelWatcher);
   fetches.stop();
 

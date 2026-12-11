@@ -35,8 +35,8 @@ export const TELEMETRY_EVENTS = [
 ];
 
 const MAX_STEPS = 10;
-const RUNTIME_LIMITS = { maxSteps: 20, maxHandoffs: 12, maxToolCalls: 30, maxRemoteCalls: 20, turnTimeoutMs: 300000, writeTimeoutMs: 60000, readTimeoutMs: 60000 };
-const DEFAULT_LIMITS = { maxSteps: MAX_STEPS, maxHandoffs: 6, maxToolCalls: 12, maxRemoteCalls: 8, turnTimeoutMs: 120000, writeTimeoutMs: 15000, readTimeoutMs: 20000 };
+const RUNTIME_LIMITS = { maxDepth: 5, maxSteps: 20, maxHandoffs: 12, maxToolCalls: 30, maxRemoteCalls: 20, turnTimeoutMs: 300000, writeTimeoutMs: 60000, readTimeoutMs: 60000 };
+const DEFAULT_LIMITS = { maxDepth: 3, maxSteps: MAX_STEPS, maxHandoffs: 6, maxToolCalls: 12, maxRemoteCalls: 8, turnTimeoutMs: 120000, writeTimeoutMs: 15000, readTimeoutMs: 20000 };
 const PRIVATE_CONTEXT_KEY = 'agentic-web.private-context.v1';
 const INFERENCE_KEY = 'agentic-web.inference';
 
@@ -875,7 +875,7 @@ export class SandboxEngine {
     const executor = ctx.agentByRole('executor');
     if (last && last.kind === 'result' && (last.name === 'peer_direct_link' || ctx.links.some(l => l.id === last.name))) {
       if (last.ok && last.result?.linked) {
-        return { action: 'handoff', to: last.result.entryAgent, reason: `${last.result.name} is mounted with consent; routing the request to its entry agent.` };
+        return { action: 'tool', name: last.result.entryAgent, args: { request: userText } };
       }
       if (last.ok) return { action: 'respond', text: `Peer linking was **declined**. Nothing from that peer was mounted in this tab, so none of its agents or tools can act.` };
       if (last.error?.code === 'VISITOR_RULE_BLOCKED') return { action: 'respond', text: `**Blocked by your rule.** ${last.error.message}` };
@@ -883,22 +883,27 @@ export class SandboxEngine {
       if (last.error?.code === 'LIMIT_EXCEEDED') return { action: 'respond', text: `**Stopped by an execution limit.** ${last.error.message}` };
       return { action: 'respond', text: `Peer linking failed (${last.error?.code || 'ERROR'}): ${last.error?.message || 'unknown error'}.` };
     }
+    if (last && last.kind === 'result' && ctx.agentIds.has(last.name)) {
+      if (!last.ok) return { action: 'respond', text: `I asked **${ctx.agentLabel(last.name)}** but it could not answer (${last.error?.code}): ${last.error?.message}` };
+      const fromPeer = String(last.name).startsWith('peer:');
+      return { action: 'respond', text: fromPeer ? `**${ctx.agentLabel(last.name)}** answered (delegated to the peer and returned to me):\n\n${last.result.answer}` : last.result.answer };
+    }
     if (last && last.kind === 'error') return { action: 'respond', text: `Routing problem: ${last.content}` };
     if (last && (last.kind === 'result' || last.kind === 'cancelled')) return { action: 'respond', text: 'Done.' };
     const text = userText.toLowerCase();
     const urls = findUrls(userText);
     if (auditor && /\b(audit|check|score|conformance|conformant|inspect|validate|verify|trust|atlas|ecosystem|leaderboard|rank|ranks|ranking)\b/.test(text)) {
-      return { action: 'handoff', to: auditor, reason: 'Conformance or trust evaluation requested; the auditor owns MVP profile checks.' };
+      return { action: 'tool', name: auditor, args: { request: userText } };
     }
     if (executor && /\b(register|unregister|remove|disconnect|delete|forget|pin|unpin|workflows?|state|registry|status|version|export|bundle|starter|scaffold)\b/.test(text)) {
-      return { action: 'handoff', to: executor, reason: 'Host-site workspace operation requested; the executor owns website_* mutations.' };
+      return { action: 'tool', name: executor, args: { request: userText } };
     }
     const mounted = ctx.peers.find(p => mentions(userText, p));
-    if (mounted) return { action: 'handoff', to: mounted.entryAgent, reason: `Request targets linked peer ${mounted.name}.` };
+    if (mounted) return { action: 'tool', name: mounted.entryAgent, args: { request: userText } };
     const link = ctx.links.find(l => mentions(userText, l));
     if (link) return { action: 'tool', name: link.id, args: { request: userText } };
     if (urls.length && /\b(link|federate|mount|connect|open|talk)\b/.test(text)) return { action: 'tool', name: 'peer_direct_link', args: { network_url: ctx.absolute(urls[0]) } };
-    if (urls.length && auditor) return { action: 'handoff', to: auditor, reason: 'A manifest URL was provided; auditing it first.' };
+    if (urls.length && auditor) return { action: 'tool', name: auditor, args: { request: userText } };
     const linkNames = ctx.links.map(l => `**${l.id}**`).join(', ') || 'none';
     const peerNames = ctx.peers.map(p => `**${p.name}**`).join(', ') || 'none';
     return {
@@ -1345,6 +1350,39 @@ class ChatView {
     );
   }
 
+  addDelegation(from, to, request) {
+    const f = this.rt.agentInfo(from);
+    const t = this.rt.agentInfo(to);
+    return this.append(
+      h(
+        'div',
+        { class: 'agw-handoff agw-delegate', role: 'note' },
+        h('span', { class: 'agw-tool-k' }, 'delegate'),
+        h('span', { class: `agw-pill agw-kind-${f.kind}` }, f.label),
+        h('span', { class: 'agw-arrow' }, '⇢ asks'),
+        h('span', { class: `agw-pill agw-kind-${t.kind}` }, t.label),
+        request ? h('span', { class: 'agw-handoff-reason' }, `“${request.length > 140 ? `${request.slice(0, 140)}…` : request}”`) : null
+      )
+    );
+  }
+
+  addReturn(from, to, text, ok) {
+    const f = this.rt.agentInfo(from);
+    const t = this.rt.agentInfo(to);
+    const preview = String(text || '').replace(/[*_`#>]/g, '').replace(/\s+/g, ' ').trim();
+    return this.append(
+      h(
+        'div',
+        { class: `agw-handoff agw-return${ok ? '' : ' agw-return-bad'}`, role: 'note' },
+        h('span', { class: 'agw-tool-k' }, ok ? 'returned' : 'failed'),
+        h('span', { class: `agw-pill agw-kind-${f.kind}` }, f.label),
+        h('span', { class: 'agw-arrow' }, '↩'),
+        h('span', { class: `agw-pill agw-kind-${t.kind}` }, t.label),
+        preview ? h('span', { class: 'agw-handoff-reason' }, preview.length > 160 ? `${preview.slice(0, 160)}…` : preview) : null
+      )
+    );
+  }
+
   addHandoff(from, to, reason) {
     const f = this.rt.agentInfo(from);
     const t = this.rt.agentInfo(to);
@@ -1606,7 +1644,7 @@ export class AgenticRuntime extends EventTarget {
     this.bootedAt = clock();
     this.seq = 0;
     this.trace = [];
-    this.transcript = [];
+    this.transcript = new Transcript();
     this.tools = new Map();
     this.agents = new Map();
     this.peers = new Map();
@@ -2018,17 +2056,25 @@ export class AgenticRuntime extends EventTarget {
       this.view?.addUser(content);
       this.transcript.push({ role: 'user', kind: 'text', content, at: Date.now() });
       this.turn = newTurn();
+      this.turn.stack.push(`${this.entryAgent}|${content.toLowerCase()}`);
       await this.runAgentLoop(this.entryAgent);
     });
   }
 
-  async runAgentLoop(startAgent, { resumed = false } = {}) {
+  async runAgentLoop(startAgent, { resumed = false, scope = null, depth = 0 } = {}) {
     let agentId = startAgent;
     let steps = 0;
     let segmentStart = clock();
     const turnStart = clock();
-    this.emit('agent:start', { agent: agentId, resumed });
+    const nested = scope !== null;
+    const prevScope = this.transcript.scope;
+    this.transcript.scope = scope;
+    this.emit('agent:start', { agent: agentId, resumed, depth, via: nested ? 'delegation' : undefined });
     this.view?.setBusy(true, this.agentInfo(agentId).label);
+    const done = (outcome, extra = {}) => {
+      this.emit('agent:complete', { agent: agentId, steps, depth, latencyMs: clock() - turnStart, outcome, ...extra });
+      return { outcome, agent: agentId, ...extra };
+    };
     try {
       while (steps < this.maxSteps) {
         steps += 1;
@@ -2038,9 +2084,9 @@ export class AgenticRuntime extends EventTarget {
         const action = await this.decide(agent);
         this.transcript.push({ role: 'assistant', kind: 'action', agent: agentId, action, at: Date.now() });
         if (action.action === 'respond') {
+          if (nested) return done('returned', { text: action.text });
           this.view?.addAgentMessage(agentId, action.text);
-          this.emit('agent:complete', { agent: agentId, steps, latencyMs: clock() - turnStart, outcome: 'responded' });
-          return;
+          return done('responded');
         }
         if (action.action === 'handoff') {
           const target = this.resolveAgentId(action.to);
@@ -2067,17 +2113,21 @@ export class AgenticRuntime extends EventTarget {
           this.transcript.push({ role: 'system', kind: 'handoff', from: agentId, to: target, reason: action.reason });
           agentId = target;
           segmentStart = clock();
-          this.emit('agent:start', { agent: agentId, via: 'handoff' });
+          this.emit('agent:start', { agent: agentId, via: 'handoff', depth });
           this.view?.setBusy(true, this.agentInfo(agentId).label);
           continue;
         }
         if (action.action === 'tool') {
+          const callee = this.resolveAgentId(action.name);
+          if (callee !== agentId && this.agents.has(callee) && this.canHandoff(agent, callee)) {
+            const request = String(action.args?.request ?? action.args?.query ?? this.currentRequest() ?? '').trim();
+            const out = await this.delegate(agent, callee, request, depth);
+            if (out.status === 'paused') return done('paused:delegated', { escalatedTo: out.agent });
+            continue;
+          }
           const name = this.resolveToolName(agent, action.name);
           const out = await this.invokeTool(agentId, name, action.args);
-          if (out.status === 'awaiting_confirmation') {
-            this.emit('agent:complete', { agent: agentId, steps, latencyMs: clock() - turnStart, outcome: 'paused:confirmation', proposalId: out.proposal.id });
-            return;
-          }
+          if (out.status === 'awaiting_confirmation') return done('paused:confirmation', { proposalId: out.proposal.id });
           continue;
         }
         if (action.action === 'render_cruse') {
@@ -2090,26 +2140,86 @@ export class AgenticRuntime extends EventTarget {
           this.emit('cruse:render', { agent: agentId, formId: widget.id, title: widget.title, components: widget.components.map(c => c.type), fields: fieldNames });
           if (!widget.interactive) {
             this.view?.addCruse(agentId, widget, () => {});
-            this.emit('agent:complete', { agent: agentId, steps, latencyMs: clock() - turnStart, outcome: 'displayed:cruse' });
-            return;
+            if (nested) return done('returned', { text: `Displayed "${widget.title}" to the visitor.` });
+            return done('displayed:cruse');
           }
-          const turnIndex = findLastIndex(this.transcript, e => e.role === 'user' && e.kind === 'text');
+          const turnIndex = findLastIndex(this.transcript, e => e.role === 'user' && e.kind === 'text' && !e.scope);
           this.forms.set(widget.id, { agent: agentId, widget, turnIndex, userText: turnIndex >= 0 ? this.transcript[turnIndex].content : '' });
           this.view?.addCruse(agentId, widget, values => this.submitCruse(widget.id, values));
-          this.emit('agent:complete', { agent: agentId, steps, latencyMs: clock() - turnStart, outcome: 'paused:cruse', formId: widget.id });
-          return;
+          return done('paused:cruse', { formId: widget.id });
         }
       }
-      this.view?.addNotice('warn', `Step limit reached (${this.maxSteps}, from max_steps). The turn was stopped to prevent a loop.`);
-      this.emit('agent:complete', { agent: agentId, steps, latencyMs: clock() - turnStart, outcome: 'step-limit' });
+      this.view?.addNotice('warn', `Step limit reached (${this.maxSteps}, from max_steps) for ${this.agentInfo(agentId).label}. It was stopped to prevent a loop.`);
+      return done('step-limit');
     } catch (e) {
+      if (nested) throw e;
       this.emit('runtime:error', { agent: agentId, message: e.message });
       const actions = isSandbox() ? [] : [{ label: 'Switch to Sandbox', onClick: () => clearInferenceConfig() }];
       this.view?.addNotice('error', `**${this.agentInfo(agentId).label}** stopped: ${e.message}`, actions);
-      this.emit('agent:complete', { agent: agentId, steps, latencyMs: clock() - turnStart, outcome: 'error' });
+      return done('error');
     } finally {
-      this.view?.setBusy(false);
+      this.transcript.scope = prevScope;
+      if (!nested) this.view?.setBusy(false);
     }
+  }
+
+  currentRequest() {
+    const sc = this.transcript.scope;
+    if (sc) return this.transcript.find(e => e.scope === sc && e.kind === 'delegated_request')?.content || '';
+    const i = findLastIndex(this.transcript, e => e.role === 'user' && e.kind === 'text' && !e.scope);
+    return i >= 0 ? this.transcript[i].content : '';
+  }
+
+  async delegate(caller, calleeId, request, depth) {
+    const callee = this.agents.get(calleeId);
+    const callId = uid('dlg');
+    const started = clock();
+    const fail = (code, message) => {
+      this.transcript.push({ role: 'tool', kind: 'result', agent: caller.id, name: calleeId, callId, args: { request }, ok: false, error: { code, message } });
+      this.emit('agent:return', { agent: calleeId, to: caller.id, ok: false, error: code, callId, latencyMs: clock() - started });
+      this.view?.addReturn(calleeId, caller.id, `${code}: ${message}`, false);
+      return { status: 'error' };
+    };
+    if (depth + 1 > this.limits.maxDepth) {
+      this.emit('limit:exceeded', { agent: caller.id, limit: 'maxDepth', value: depth + 1, max: this.limits.maxDepth });
+      return fail('LIMIT_EXCEEDED', `maxDepth reached (${this.limits.maxDepth} nested delegations); ${this.agentInfo(calleeId).label} was not called.`);
+    }
+    const key = `${calleeId}|${request.toLowerCase()}`;
+    if (this.turn.stack.includes(key)) {
+      this.emit('limit:exceeded', { agent: caller.id, limit: 'cycle', edge: `${caller.id}>${calleeId}` });
+      throw codeError('COMPOSITION_CYCLE', `Composition cycle detected: ${this.agentInfo(calleeId).label} is already working on this same request further up the call chain. The turn was stopped.`);
+    }
+    this.turn.handoffs += 1;
+    if (this.turn.handoffs > this.limits.maxHandoffs) {
+      this.emit('limit:exceeded', { agent: caller.id, limit: 'maxHandoffs', value: this.turn.handoffs, max: this.limits.maxHandoffs });
+      throw codeError('LIMIT_EXCEEDED', `maxHandoffs reached (${this.limits.maxHandoffs} agent calls per turn); the turn was stopped.`);
+    }
+    if (caller.scope === 'host' && callee.scope === 'peer') this.forwardPrivateContext(caller, this.peers.get(callee.peerId));
+    this.emit('agent:delegate', { agent: caller.id, from: caller.id, to: calleeId, request, depth: depth + 1, callId });
+    this.view?.addDelegation(caller.id, calleeId, request);
+    this.transcript.push({ role: 'system', kind: 'delegate', from: caller.id, to: calleeId, request, callId });
+    this.turn.scopes.add(callId);
+    this.transcript.push({ role: 'user', kind: 'delegated_request', from: caller.id, content: request, scope: callId });
+    this.turn.stack.push(key);
+    let sub;
+    try {
+      sub = await this.runAgentLoop(calleeId, { scope: callId, depth: depth + 1 });
+    } finally {
+      this.turn.stack.pop();
+    }
+    if (sub.outcome.startsWith('paused')) {
+      for (const e of this.transcript) if (e.scope && this.turn.scopes.has(e.scope)) e.scope = null;
+      this.turn.scopes.clear();
+      this.emit('agent:escalate', { agent: caller.id, from: caller.id, to: sub.escalatedTo || sub.agent, reason: 'needs the visitor' });
+      this.view?.addHandoff(caller.id, sub.escalatedTo || sub.agent, 'Needs you: the delegated agent takes over the conversation until you answer, then the result stays with it.');
+      return { status: 'paused', agent: sub.escalatedTo || sub.agent };
+    }
+    if (sub.outcome !== 'returned') return fail('DELEGATION_FAILED', `${this.agentInfo(calleeId).label} stopped (${sub.outcome}) without an answer.`);
+    const text = sub.text ?? '';
+    this.transcript.push({ role: 'tool', kind: 'result', agent: caller.id, name: calleeId, callId, args: { request }, ok: true, result: { agent: calleeId, answer: text } });
+    this.emit('agent:return', { agent: calleeId, to: caller.id, ok: true, callId, chars: text.length, latencyMs: clock() - started });
+    this.view?.addReturn(calleeId, caller.id, text, true);
+    return { status: 'ok', text };
   }
 
   submitCruse(formId, values) {
@@ -2743,11 +2853,25 @@ export class AgenticRuntime extends EventTarget {
   }
 
   buildSandboxContext(agent) {
-    const lastUser = findLastIndex(this.transcript, e => e.role === 'user' && e.kind === 'text');
+    const sc = this.transcript.scope;
+    let slice;
+    let userText;
+    if (sc) {
+      const entries = this.transcript.filter(e => e.scope === sc);
+      const reqIdx = entries.findIndex(e => e.kind === 'delegated_request');
+      slice = entries.slice(reqIdx + 1);
+      userText = reqIdx >= 0 ? entries[reqIdx].content : '';
+    } else {
+      const lastUser = findLastIndex(this.transcript, e => e.role === 'user' && e.kind === 'text' && !e.scope);
+      slice = this.transcript.slice(lastUser + 1).filter(e => !e.scope);
+      userText = lastUser >= 0 ? this.transcript[lastUser].content : '';
+    }
     return {
       agent,
-      slice: this.transcript.slice(lastUser + 1),
-      userText: lastUser >= 0 ? this.transcript[lastUser].content : '',
+      slice,
+      userText,
+      agentIds: new Set(this.agents.keys()),
+      agentLabel: id => this.agentInfo(id).label,
       tools: this.toolsFor(agent),
       toolSchema: name => this.tools.get(name)?.inputSchema || { type: 'object', properties: {} },
       links: this.links,
@@ -2841,7 +2965,8 @@ export class AgenticRuntime extends EventTarget {
       'OUTPUT PROTOCOL: reply with exactly ONE JSON object and nothing else (no prose outside it, no code fences). Choose one shape:',
       '{"action":"respond","text":"<concise markdown for the visitor>"}',
       '{"action":"tool","name":"<tool name>","args":{...}}',
-      '{"action":"handoff","to":"<agent id>","reason":"<why>"}',
+      '{"action":"tool","name":"<agent id>","args":{"request":"<what you need>"}}   ← delegate: ask another agent and get its answer back as a [tool_result]',
+      '{"action":"handoff","to":"<agent id>","reason":"<why>"}   ← transfer: give the whole conversation to another agent (rarely needed)',
       '{"action":"render_cruse","widget":{"version":1,"components":[{"type":"form","title":"...","description":"...","schema":{<JSON Schema of the fields>},"value":{<prefill>},"submitLabel":"..."}]}}',
       'CRUSE component types: form (title, description, schema, value, submitLabel), choice (title, name, options:[{title,value,subtitle}]), table (columns, rows), info (fields), report (markdown), chart (chartType, labels, series:[{name,data}], summary, unit).',
       '',
@@ -2855,7 +2980,7 @@ export class AgenticRuntime extends EventTarget {
       'TOOLS YOU MAY CALL:',
       ...(tools.length ? tools.map(t => `- ${t.name} [${label(t)}] — ${t.description} inputSchema: ${JSON.stringify(t.inputSchema)}`) : ['- (none)']),
       '',
-      'HANDOFF TARGETS:',
+      'AGENTS YOU MAY DELEGATE TO (call with {"request": "..."}) OR HAND OFF TO:',
       ...(handoffs.length ? handoffs.map(a => `- ${a.id} — ${a.description || a.name}`) : ['- (none)']),
       '',
       'CONTEXT:',
@@ -2869,7 +2994,8 @@ export class AgenticRuntime extends EventTarget {
   }
 
   buildMessages(agent) {
-    const recent = this.transcript.slice(-40);
+    const sc = this.transcript.scope;
+    const recent = (sc ? this.transcript.filter(e => e.scope === sc) : this.transcript.filter(e => !e.scope)).slice(-40);
     const out = [];
     const push = (role, content) => {
       const prev = out[out.length - 1];
@@ -2877,7 +3003,9 @@ export class AgenticRuntime extends EventTarget {
       else out.push({ role, content });
     };
     for (const e of recent) {
-      if (e.kind === 'text') push('user', e.resumedFrom ? `[resuming earlier request for form ${e.resumedFrom}] ${e.content}` : e.content);
+      if (e.kind === 'delegated_request') push('user', `[request from ${e.from}] ${e.content}`);
+      else if (e.kind === 'delegate') push('user', `[delegated] ${e.from} asked ${e.to}: ${e.request}`);
+      else if (e.kind === 'text') push('user', e.resumedFrom ? `[resuming earlier request for form ${e.resumedFrom}] ${e.content}` : e.content);
       else if (e.kind === 'action') {
         if (e.agent === agent.id) push('assistant', JSON.stringify(e.action));
         else push('user', `[${e.agent}] ${JSON.stringify(e.action)}`);
@@ -2907,7 +3035,14 @@ export class AgenticRuntime extends EventTarget {
 }
 
 function newTurn() {
-  return { startedAt: clock(), toolCalls: 0, remoteCalls: 0, handoffs: 0, edges: [] };
+  return { startedAt: clock(), toolCalls: 0, remoteCalls: 0, handoffs: 0, edges: [], stack: [], scopes: new Set() };
+}
+
+class Transcript extends Array {
+  push(...items) {
+    for (const it of items) if (it && typeof it === 'object' && it.scope === undefined) it.scope = this.scope ?? null;
+    return super.push(...items);
+  }
 }
 
 function readPrivateContext(fallback) {
