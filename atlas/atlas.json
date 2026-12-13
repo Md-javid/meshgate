@@ -1,88 +1,88 @@
 {
-  "generatedAt": "2026-12-12T18:04:59.682Z",
+  "generatedAt": "2026-12-13T17:33:30.588Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 114,
-    "audited": 114,
-    "loadable": 107,
+    "sites": 120,
+    "audited": 120,
+    "loadable": 113,
     "averageScore": 97,
-    "edges": 75,
-    "externalLinks": 55
+    "edges": 79,
+    "externalLinks": 56
   },
   "checkStats": {
     "D.1": {
-      "pass": 109,
+      "pass": 115,
       "warn": 3,
       "fail": 2
     },
     "S.1": {
-      "pass": 111,
+      "pass": 117,
       "warn": 2,
       "fail": 1
     },
     "S.2": {
-      "pass": 114,
+      "pass": 120,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 112,
+      "pass": 118,
       "warn": 0,
       "fail": 2
     },
     "S.4": {
-      "pass": 112,
+      "pass": 118,
       "warn": 0,
       "fail": 2
     },
     "T1.1": {
-      "pass": 112,
+      "pass": 118,
       "warn": 0,
       "fail": 2
     },
     "T1.2": {
-      "pass": 112,
+      "pass": 118,
       "warn": 0,
       "fail": 2
     },
     "T1.3": {
-      "pass": 107,
+      "pass": 113,
       "warn": 0,
       "fail": 7
     },
     "T1.4": {
-      "pass": 109,
-      "warn": 2,
+      "pass": 111,
+      "warn": 6,
       "fail": 3
     },
     "T1.5": {
-      "pass": 103,
+      "pass": 109,
       "warn": 7,
       "fail": 4
     },
     "T2.1": {
-      "pass": 111,
+      "pass": 117,
       "warn": 1,
       "fail": 2
     },
     "T2.2": {
-      "pass": 112,
+      "pass": 118,
       "warn": 0,
       "fail": 2
     },
     "T2.3": {
-      "pass": 111,
+      "pass": 117,
       "warn": 1,
       "fail": 2
     },
     "T2.4": {
-      "pass": 108,
+      "pass": 114,
       "warn": 4,
       "fail": 2
     },
     "T3.1": {
-      "pass": 111,
+      "pass": 117,
       "warn": 1,
       "fail": 2
     }
@@ -2911,7 +2911,7 @@
       },
       "agents": 1,
       "error": null,
-      "links": 0
+      "links": 1
     },
     {
       "slug": "metropass-experiences",
@@ -2949,7 +2949,7 @@
       },
       "agents": 1,
       "error": null,
-      "links": 0
+      "links": 1
     },
     {
       "slug": "arcadeguild",
@@ -3436,7 +3436,7 @@
     {
       "slug": "soi",
       "name": "Soi",
-      "description": "Hold a work-abroad contract up to the light before signing (first corridor: Vietnam to Japan). The page reads the contract in the tab, with names and document numbers replaced by tags, then asks two unofficial rules desks on other origins and the agency's own assistant, each after a consent card that shows the exact request. Code, not the model, compares fees, deposits, passports, hours and overtime with rules quoted word for word from public sources, refuses any number not written in the cited clause, and prints a \"Before you sign\" slip of questions in Vietnamese or English. A labelled scripted demo needs no AI key; bring your own key to read any contract. Ships Desk Kit, which turns a JSON file of sourced rules into a callable rules desk. Callable by peers: the desks share `find_rules` with every site. Open source: https://github.com/duongnq2798/soi-light-table",
+      "description": "Hold a work-abroad contract up to the light before signing (first corridor: Vietnam to Japan). The page reads the contract in the tab, with names and document numbers replaced by tags, then asks two unofficial rules desks on other origins and the agency's own assistant, each after a consent card that shows the exact request. Code, not the model, compares fees, deposits, passports, hours and overtime with rules quoted word for word from public sources, refuses any number not written in the cited clause, and prints a \"Before you sign\" slip of questions in Vietnamese or English. No AI key needed: a real model reads through the site's own reader within a daily allowance, with a labelled scripted demo when it runs out; bring your own key to use your own model. Ships Desk Kit, which turns a JSON file of sourced rules into a callable rules desk. Callable by peers: the desks share `find_rules` with every site. Open source: https://github.com/duongnq2798/soi-light-table",
       "team": "duongnq2798",
       "siteUrl": "https://soi-light-table.pages.dev/",
       "agentUrl": "https://soi-light-table.pages.dev/soi.network.json",
@@ -4721,6 +4721,258 @@
       "agents": 1,
       "error": null,
       "links": 1
+    },
+    {
+      "slug": "dramadesk",
+      "name": "DramaDesk",
+      "description": "A studio for creators of Indonesian short family dramas: pick a theme, structure a 7-second preview plus 12 scenes, write dialogue of at most 12 words a line, and export the outline as Markdown. Its deterministic Continuity Checker (plain code, no key needed) checks drafts against a locked character sheet and applies one-click fixes; the same checker ships as a standalone zero-dependency community component other sites can reuse. With a visitor-supplied key, its assistant can also ask the peer Character Sheet Desk site for the locked sheet, after a consent card. Open source (MIT): https://github.com/seed949/dramadesk",
+      "team": "",
+      "siteUrl": "https://seed949.github.io/dramadesk/",
+      "agentUrl": "https://seed949.github.io/dramadesk/dramadesk.network.json",
+      "networkUrl": "https://seed949.github.io/dramadesk/dramadesk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "shiftrelay",
+      "name": "ShiftRelay",
+      "description": "Turns a Jira board into a shift-handover brief: four buckets, and each item carries the rule that put it there and the reason in plain words. Runs on a real anonymous snapshot of Atlassian's public Jira and answers with no key. Callable by peers: a caller on a second domain asks it for the brief after a consent card.",
+      "team": "mohamed-sayedoda",
+      "siteUrl": "https://mohamed-oda245.github.io/shiftrelay/",
+      "agentUrl": "https://mohamed-oda245.github.io/shiftrelay/shiftrelay_handover.network.json",
+      "networkUrl": "https://mohamed-oda245.github.io/shiftrelay/shiftrelay_handover",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "jeonse-guard",
+      "name": "Jeonse Guard · 보증금 지킴이",
+      "description": "Checks a Korean jeonse or monthly-rent deposit before the tenant signs. Site code, not the model, works out the deposit-to-value ratio, what an auction would leave the tenant in won, small-tenant priority by the 2018/2021/2023 tiers, and HUG guarantee limits, and picks protective special terms (특약) in Korean and English. English and Korean views; a labelled scripted demo needs no AI key (`?demo`). Calls the Lease Law Desk and the Registry Reader after a consent card, and a drafter agent of its own. Callable by peers: its bridge shares `assess_lease` and `get_rule_tables` with every site. Open source (Apache-2.0): https://github.com/rocq8811910/jeonse-guard",
+      "team": "",
+      "siteUrl": "https://jeonse-guard.pages.dev/",
+      "agentUrl": "https://jeonse-guard.pages.dev/jeonse_guard.network.json",
+      "networkUrl": "https://jeonse-guard.pages.dev/jeonse_guard",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_checker_state, website_fill_checker, website_assess_lease, website_get_rule_tables, website_get_special_terms"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "lease-law-desk",
+      "name": "Lease Law Desk",
+      "description": "Plain-language guides to Korea's Housing Lease Protection Act (주택임대차보호법) for tenants, each linked to the official text on law.go.kr, and the small-tenant table by date. Callable by peers: shares `find_lease_law` and `get_small_tenant_table` with every site.",
+      "team": "",
+      "siteUrl": "https://lease-law-desk.pages.dev/",
+      "agentUrl": "https://lease-law-desk.pages.dev/korean_lease_law.network.json",
+      "networkUrl": "https://lease-law-desk.pages.dev/korean_lease_law",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_find_lease_law, website_get_small_tenant_table"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "registry-reader",
+      "name": "Registry Reader",
+      "description": "Reads a pasted Korean property registry (등기사항전부증명서) in the browser, drops names, resolves cancelled entries, and explains each 갑구 and 을구 entry for a tenant; sends the numbers to Jeonse Guard by link. Callable by peers: shares `explain_registry_entries`, which takes entry types, never names.",
+      "team": "",
+      "siteUrl": "https://registry-reader.pages.dev/",
+      "agentUrl": "https://registry-reader.pages.dev/registry_reader.network.json",
+      "networkUrl": "https://registry-reader.pages.dev/registry_reader",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_explain_registry_entries, website_read_pasted_registry, website_get_reader_state"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "openweb-trust-discovery-hub",
+      "name": "OpenWeb Trust & Discovery Hub",
+      "description": "Cross-protocol discovery, 3-layer deterministic trust verifier (HTTPS/CORS/schema, prompt-injection & BiDi scan, SHA-256 1-byte drift pinning, Web Crypto ECDSA P-256 attestation), and WWAW/A2A/NLWeb adapters (zero-key workbench + Otari BYOK). Ships `@openweb/trust-discovery` (`wrapConsent`, `wrapLinkResolver`, ``); callable by peers via its read-only action bridge (`get_portal_state`, `discover_agents`, `verify_agent_trust`, `translate_protocol_adapter`, `callerOrigins: [\"*\"]`). Open source (Apache-2.0): https://github.com/ruchir-mehta/openweb-trust-hub",
+      "team": "Ruchir Mehta",
+      "siteUrl": "https://openweb-trust-hub-493778987621.us-central1.run.app/",
+      "agentUrl": "https://openweb-trust-hub-493778987621.us-central1.run.app/openweb_trust_hub.network.json",
+      "networkUrl": "https://openweb-trust-hub-493778987621.us-central1.run.app/openweb_trust_hub",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_portal_state, website_discover_agents, website_verify_agent_trust, website_translate_protocol_adapter"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 6,
+      "error": null,
+      "links": 0
     }
   ],
   "edges": [
@@ -4851,6 +5103,14 @@
     {
       "from": "tripsteward-concierge",
       "to": "metropass-experiences"
+    },
+    {
+      "from": "cityglide-autonomous-fleet",
+      "to": "tripsteward-concierge"
+    },
+    {
+      "from": "metropass-experiences",
+      "to": "tripsteward-concierge"
     },
     {
       "from": "arcadeguild",
@@ -5023,6 +5283,14 @@
     {
       "from": "bandal-market",
       "to": "dalbit-express"
+    },
+    {
+      "from": "jeonse-guard",
+      "to": "lease-law-desk"
+    },
+    {
+      "from": "jeonse-guard",
+      "to": "registry-reader"
     }
   ]
 }
