@@ -1,88 +1,88 @@
 {
-  "generatedAt": "2026-12-13T17:33:30.588Z",
+  "generatedAt": "2026-12-14T19:05:10.996Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 120,
-    "audited": 120,
-    "loadable": 113,
+    "sites": 129,
+    "audited": 129,
+    "loadable": 122,
     "averageScore": 97,
-    "edges": 79,
-    "externalLinks": 56
+    "edges": 92,
+    "externalLinks": 60
   },
   "checkStats": {
     "D.1": {
-      "pass": 115,
+      "pass": 124,
       "warn": 3,
       "fail": 2
     },
     "S.1": {
-      "pass": 117,
+      "pass": 126,
       "warn": 2,
       "fail": 1
     },
     "S.2": {
-      "pass": 120,
+      "pass": 129,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 118,
+      "pass": 127,
       "warn": 0,
       "fail": 2
     },
     "S.4": {
-      "pass": 118,
+      "pass": 126,
       "warn": 0,
-      "fail": 2
+      "fail": 3
     },
     "T1.1": {
-      "pass": 118,
+      "pass": 127,
       "warn": 0,
       "fail": 2
     },
     "T1.2": {
-      "pass": 118,
+      "pass": 127,
       "warn": 0,
       "fail": 2
     },
     "T1.3": {
-      "pass": 113,
+      "pass": 122,
       "warn": 0,
       "fail": 7
     },
     "T1.4": {
-      "pass": 111,
-      "warn": 6,
+      "pass": 115,
+      "warn": 11,
       "fail": 3
     },
     "T1.5": {
-      "pass": 109,
+      "pass": 117,
       "warn": 7,
-      "fail": 4
+      "fail": 5
     },
     "T2.1": {
-      "pass": 117,
+      "pass": 126,
       "warn": 1,
       "fail": 2
     },
     "T2.2": {
-      "pass": 118,
+      "pass": 127,
       "warn": 0,
       "fail": 2
     },
     "T2.3": {
-      "pass": 117,
+      "pass": 126,
       "warn": 1,
       "fail": 2
     },
     "T2.4": {
-      "pass": 114,
+      "pass": 123,
       "warn": 4,
       "fail": 2
     },
     "T3.1": {
-      "pass": 117,
+      "pass": 126,
       "warn": 1,
       "fail": 2
     }
@@ -1108,12 +1108,12 @@
       "siteUrl": "https://akshit9162.github.io/rayo/",
       "agentUrl": "https://akshit9162.github.io/rayo/rayo.network.json",
       "networkUrl": "https://akshit9162.github.io/rayo/rayo",
-      "score": 90,
-      "grade": "A",
+      "score": 86,
+      "grade": "B",
       "loadable": false,
       "summary": {
-        "pass": 14,
-        "warn": 0,
+        "pass": 13,
+        "warn": 1,
         "fail": 1
       },
       "gaps": [
@@ -1121,13 +1121,18 @@
           "id": "T1.3",
           "status": "fail",
           "detail": "\"rayo_search\" references unknown agent, tool or link \"chosen_agent\""
+        },
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_search_agentic_web, website_get_network_report, website_get_index_info"
         }
       ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "fail",
-        "T1.4": "pass",
+        "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
@@ -1140,7 +1145,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 1,
+      "agents": 4,
       "error": null,
       "links": 0
     },
@@ -4973,6 +4978,383 @@
       "agents": 6,
       "error": null,
       "links": 0
+    },
+    {
+      "slug": "webin-agentic-intel-hub",
+      "name": "Webin Agentic Intel Hub",
+      "description": "Browser-native 3-agent Open Agentic Website (MVP 0.3) for deterministic offline `mcp.json` security & token-tax auditing, live 450+ AI model FinOps & OSV.dev CVEs, bilingual Korea KRX/KOSPI signals (Samsung `005930` & KOSCOM), and Web Crypto SHA-256 dossier sealing with 1-byte tamper verification. Includes Zero-Key Live Demo mode + official BYOK runtime (Otari/OpenRouter/OpenAI/Anthropic/Gemini) and cross-origin `Agent Atlas` delegation. Callable by peers: its read-only bridge (`callerOrigins: [\"*\"]`) shares 5 live intelligence actions with every site. Open source (Apache-2.0): https://github.com/webinstudio-plugins/webin-agentic-web-hub",
+      "team": "Webin Studio (`webinstudio-plugins`)",
+      "siteUrl": "https://webinstudio-plugins.github.io/webin-agentic-web-hub/",
+      "agentUrl": "https://webinstudio-plugins.github.io/webin-agentic-web-hub/webin_intel_hub.network.json",
+      "networkUrl": "https://webinstudio-plugins.github.io/webin-agentic-web-hub/webin_intel_hub",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_hub_state, website_save_audit_note, website_seal_audit_dossier, website_fetch_ai_mcp_intel, website_scan_mcp_config, website_fetch_kr_co"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 10,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "trido",
+      "name": "Trido",
+      "description": "A voice-first classroom smartboard, built with a teacher who has motor disabilities. The teacher says \"Prepare a photosynthesis lesson for grade 7\" and four agents plan the lesson for Indonesia's Kurikulum Merdeka and build it on the board: lesson cards, sourced notes, quizzes with explanations and classroom tools, with one undo per request. Runs in the teacher's browser on a publisher-funded default model or the teacher's own key. Asks VoiceLoom, after the teacher approves each call, to rewrite an explanation for speech. Callable by peers: its bridge shares a read-only search of its 46-entry teaching knowledge base with every site.",
+      "team": "Ardelyo",
+      "siteUrl": "https://trido.vercel.app/",
+      "agentUrl": "https://trido.vercel.app/trido_classroom.network.json",
+      "networkUrl": "https://trido.vercel.app/trido_classroom",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "steward",
+      "name": "Steward",
+      "description": "A home page that works for the visitor instead of a business. Keeps your household in your own browser, asks nine other agentic sites for you (recalls, food safety, flight rights), shows every message before it is sent and keeps a ledger. The recall check needs no AI model. Any site can call `get_steward_card`; places a Steward lists can ask it yes or no questions about allergies, diet or budget, which it answers with no clicks, within what the visitor allowed, holding back when unsure. Source (Apache-2.0): https://github.com/bangerzai/steward",
+      "team": "",
+      "siteUrl": "https://steward-home.pages.dev/",
+      "agentUrl": "https://steward-home.pages.dev/steward.network.json",
+      "networkUrl": "https://steward-home.pages.dev/steward",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_household_summary, website_add_household_entry, website_update_household_entry, website_delete_everything, website_compose_request, webs"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 16,
+      "error": null,
+      "links": 9
+    },
+    {
+      "slug": "saffron-table-demo-cafe",
+      "name": "Saffron Table (demo café)",
+      "description": "A demo café that asks the visitor's own Steward yes or no questions about its dishes instead of asking for their allergies, diet or budget. Open it from Steward and the answers come with no clicks. The check works with no AI model. Source: https://github.com/bangerzai/steward/tree/main/demo-cafe",
+      "team": "",
+      "siteUrl": "https://saffron-table-demo-87x.pages.dev/",
+      "agentUrl": "https://saffron-table-demo-87x.pages.dev/saffron_table.network.json",
+      "networkUrl": "https://saffron-table-demo-87x.pages.dev/saffron_table",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_menu, website_filter_dishes, website_add_to_cart, website_set_cart_quantities, website_place_demo_order"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 6,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "rera-saathi",
+      "name": "RERA Saathi",
+      "description": "Checks a Maharashtra (MahaRERA) project before you book: deterministic code computes completion extensions, overdue or near possession, registration age, penalty-on-record and status notes as evidence rows with sources — no score, no verdict. Paste any registry page and it is parsed locally in the tab; promoter questions are drafted from findings and the check can be sealed as a SHA-256 hash-chained receipt. Zero-key workbench plus a 2-agent BYOK assistant; after a consent card it asks the Clause Desk peer site (second origin) to explain agreement clauses, sending the topic only. Callable by peers: its bridge shares snapshot-only `search_projects` and `check_project` with every site (visitor-pasted projects are never shared). Ships an Android companion app (spec section 7 mobile extension), an A2A Agent Card, and Node-importable check-engine/receipt modules. Open source: https://github.com/vipulgote1999/rera-saathi",
+      "team": "vipulgote1999",
+      "siteUrl": "https://vipulgote1999.github.io/rera-saathi/",
+      "agentUrl": "https://vipulgote1999.github.io/rera-saathi/rera_saathi.network.json",
+      "networkUrl": "https://vipulgote1999.github.io/rera-saathi/rera_saathi",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_registry_state, website_search_projects, website_check_project, website_compare_projects, website_parse_and_add_project, website_get_are"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 17,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "momo-proof",
+      "name": "MoMo Proof",
+      "description": "Parses MTN Mobile Money statements (PDF/text) and MoMo Boost SMS locally in the browser with zero uploads, lets the borrower approve only a 10-field aggregate cash-flow summary, and negotiates a fictional demo loan against their weekly repayment cap. Callable by peers through its read-only action bridge. Open source (Apache-2.0): https://github.com/NanaWhan/momo-proof",
+      "team": "NanaWhan",
+      "siteUrl": "https://momo-proof-oaw.vercel.app/",
+      "agentUrl": "https://momo-proof-oaw.vercel.app/momo_proof.network.json",
+      "networkUrl": "https://momo-proof-oaw.vercel.app/momo_proof",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "demo-lender-fictional",
+      "name": "Demo Lender (Fictional)",
+      "description": "Fictional rule-table micro-lender that quotes deterministic GHS offers and bounded counter-offers (3 rounds max) using only an approved 10-field summary from MoMo Proof, ending in a non-binding DEMO_OFFER_ONLY letter. Callable by peers through its read-only action bridge. Open source (Apache-2.0): https://github.com/NanaWhan/momo-proof",
+      "team": "NanaWhan",
+      "siteUrl": "https://demo-lender-oaw.vercel.app/",
+      "agentUrl": "https://demo-lender-oaw.vercel.app/demo_lender.network.json",
+      "networkUrl": "https://demo-lender-oaw.vercel.app/demo_lender",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "hydrogrid-open-agentic-desk",
+      "name": "HydroGrid Open Agentic Desk",
+      "description": "Read-only synthetic disaster-exercise intelligence: browser-executed agent network with four grounded public actions, deterministic route comparisons and consent-gated evidence review on a separate origin. Visitor-owned model key required.",
+      "team": "MANU BHARADWAJ B N (Manu577228)",
+      "siteUrl": "https://hydrogrid-agentic-desk.vercel.app/",
+      "agentUrl": "https://hydrogrid-agentic-desk.vercel.app/hydrogrid.network.json",
+      "networkUrl": "https://hydrogrid-agentic-desk.vercel.app/hydrogrid",
+      "score": 88,
+      "grade": "D",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 0,
+        "fail": 2
+      },
+      "gaps": [
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "links.json: HTTP 404"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "1 injection pattern: Tries to skip confirmation or consent"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "fail",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "fail",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "accordweb",
+      "name": "AccordWeb",
+      "description": "Audits a site's Terms of Service against your privacy rules in the browser, loads the vendor's peer concession network (`peer/vendor_policy_desk`) locally after a consent card, redlines conflicting clauses, and signs a Web Crypto ECDSA P-256 + SHA-256 receipt behind a confirmation dialog. Runs zero-key locally or with visitor BYOK (Otari / OpenAI-compatible) and ships a standalone Shadow DOM `` widget (`accord-widget.js`) other sites can embed. Open source (MIT): https://github.com/ayodejierioluwa/accordweb",
+      "team": "`@ayodejierioluwa`",
+      "siteUrl": "https://ayodejierioluwa.github.io/accordweb/",
+      "agentUrl": "https://ayodejierioluwa.github.io/accordweb/accord_guardian.network.json",
+      "networkUrl": "https://ayodejierioluwa.github.io/accordweb/accord_guardian",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 1
     }
   ],
   "edges": [
@@ -5291,6 +5673,58 @@
     {
       "from": "jeonse-guard",
       "to": "registry-reader"
+    },
+    {
+      "from": "webin-agentic-intel-hub",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "trido",
+      "to": "voiceloom"
+    },
+    {
+      "from": "steward",
+      "to": "recalled"
+    },
+    {
+      "from": "steward",
+      "to": "recalldesk"
+    },
+    {
+      "from": "steward",
+      "to": "pantryguard-desk"
+    },
+    {
+      "from": "steward",
+      "to": "flightrights-desk"
+    },
+    {
+      "from": "steward",
+      "to": "counterparty-check"
+    },
+    {
+      "from": "steward",
+      "to": "quakeshield-desk"
+    },
+    {
+      "from": "steward",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "steward",
+      "to": "lingo-bridge"
+    },
+    {
+      "from": "steward",
+      "to": "plainly-agentic-edition"
+    },
+    {
+      "from": "momo-proof",
+      "to": "demo-lender-fictional"
+    },
+    {
+      "from": "demo-lender-fictional",
+      "to": "momo-proof"
     }
   ]
 }
