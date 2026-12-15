@@ -1,90 +1,90 @@
 {
-  "generatedAt": "2026-12-14T19:05:10.996Z",
+  "generatedAt": "2026-12-15T22:59:24.335Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 129,
-    "audited": 129,
-    "loadable": 122,
-    "averageScore": 97,
-    "edges": 92,
-    "externalLinks": 60
+    "sites": 166,
+    "audited": 166,
+    "loadable": 155,
+    "averageScore": 96,
+    "edges": 241,
+    "externalLinks": 71
   },
   "checkStats": {
     "D.1": {
-      "pass": 124,
-      "warn": 3,
-      "fail": 2
+      "pass": 158,
+      "warn": 4,
+      "fail": 4
     },
     "S.1": {
-      "pass": 126,
-      "warn": 2,
+      "pass": 161,
+      "warn": 4,
       "fail": 1
     },
     "S.2": {
-      "pass": 129,
+      "pass": 166,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 127,
+      "pass": 162,
       "warn": 0,
-      "fail": 2
+      "fail": 4
     },
     "S.4": {
-      "pass": 126,
+      "pass": 160,
       "warn": 0,
-      "fail": 3
+      "fail": 6
     },
     "T1.1": {
-      "pass": 127,
+      "pass": 162,
       "warn": 0,
-      "fail": 2
+      "fail": 4
     },
     "T1.2": {
-      "pass": 127,
+      "pass": 162,
       "warn": 0,
-      "fail": 2
+      "fail": 4
     },
     "T1.3": {
-      "pass": 122,
+      "pass": 155,
       "warn": 0,
-      "fail": 7
+      "fail": 11
     },
     "T1.4": {
-      "pass": 115,
-      "warn": 11,
-      "fail": 3
+      "pass": 123,
+      "warn": 35,
+      "fail": 8
     },
     "T1.5": {
-      "pass": 117,
+      "pass": 151,
       "warn": 7,
-      "fail": 5
+      "fail": 8
     },
     "T2.1": {
-      "pass": 126,
+      "pass": 161,
       "warn": 1,
-      "fail": 2
+      "fail": 4
     },
     "T2.2": {
-      "pass": 127,
+      "pass": 162,
       "warn": 0,
-      "fail": 2
+      "fail": 4
     },
     "T2.3": {
-      "pass": 126,
+      "pass": 161,
       "warn": 1,
-      "fail": 2
+      "fail": 4
     },
     "T2.4": {
-      "pass": 123,
+      "pass": 158,
       "warn": 4,
-      "fail": 2
+      "fail": 4
     },
     "T3.1": {
-      "pass": 126,
+      "pass": 161,
       "warn": 1,
-      "fail": 2
+      "fail": 4
     }
   },
   "sites": [
@@ -210,20 +210,26 @@
       "siteUrl": "https://montbaga.github.io/agent-customs/",
       "agentUrl": "https://montbaga.github.io/agent-customs/agent_customs.network.json",
       "networkUrl": "https://montbaga.github.io/agent-customs/agent_customs",
-      "score": 100,
+      "score": 96,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 15,
-        "warn": 0,
+        "pass": 14,
+        "warn": 1,
         "fail": 0
       },
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_state, website_inspect_agent_network, website_get_inspection_details, website_compare_networks, website_pin_network, website_unpin_"
+        }
+      ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
-        "T1.4": "pass",
+        "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
@@ -236,7 +242,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 2,
+      "agents": 8,
       "error": null,
       "links": 2
     },
@@ -5194,6 +5200,50 @@
       "links": 2
     },
     {
+      "slug": "agentcontract",
+      "name": "AgentContract",
+      "description": "Checks whether deadlines and prices change between two releases through live browser reads of synthetic ticket data. The no-key demo simulates tool selection, is limited to its paired demo sites, and exports comparison receipts.",
+      "team": "",
+      "siteUrl": "https://agentcontract-judge-79059d8.pages.dev/",
+      "agentUrl": "https://agentcontract-judge-79059d8.pages.dev/probe.network.json",
+      "networkUrl": "https://agentcontract-judge-79059d8.pages.dev/probe",
+      "score": 98,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "D.1",
+          "status": "warn",
+          "detail": "Has entry description, metadata.description; add the rest so agents can choose this network"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "warn"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 4
+    },
+    {
       "slug": "momo-proof",
       "name": "MoMo Proof",
       "description": "Parses MTN Mobile Money statements (PDF/text) and MoMo Boost SMS locally in the browser with zero uploads, lets the borrower approve only a 10-field aggregate cash-flow summary, and negotiates a fictional demo loan against their weekly repayment cap. Callable by peers through its read-only action bridge. Open source (Apache-2.0): https://github.com/NanaWhan/momo-proof",
@@ -5355,6 +5405,1693 @@
       "agents": 3,
       "error": null,
       "links": 1
+    },
+    {
+      "slug": "prazo-certo",
+      "name": "Prazo Certo",
+      "description": "When does a Brazilian court deadline end? Give the publication date, the number of business days and the state: code counts the days in the browser (business days, the CNJ recess from 20 December to 20 January, national and state holidays) and lists every skipped day with its reason; the model only explains. The calculator needs no AI key. Callable by peers: its bridge shares two reads (`compute_deadline`, `get_site_state`) with every site, public calendar rules only.",
+      "team": "Design Master Solutions",
+      "siteUrl": "https://prazo-certo.designmaster.workers.dev/",
+      "agentUrl": "https://prazo-certo.designmaster.workers.dev/prazo_certo.network.json",
+      "networkUrl": "https://prazo-certo.designmaster.workers.dev/prazo_certo",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_site_state, website_compute_deadline, website_explain_skipped_days"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "pinjam-aman",
+      "name": "Pinjam Aman",
+      "description": "Checks an Indonesian loan offer before you borrow: paste an SMS or WhatsApp offer and the agent fills in a report with scam signs and the true cost against OJK's legal caps, both computed by site code. Asks the Cek Izin Pindar registry about the lender's licence after a consent card, and hands people already harassed by illegal lenders to a victim support agent. Bahasa Indonesia or English. Callable by peers: its bridge shares two read actions.",
+      "team": "Pinjam Aman",
+      "siteUrl": "https://pinjam-aman.vercel.app/",
+      "agentUrl": "https://pinjam-aman.vercel.app/pinjam_aman.network.json",
+      "networkUrl": "https://pinjam-aman.vercel.app/pinjam_aman",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_fill_check_form, website_scan_offer_message, website_calculate_loan_cost, website_get_page_state, website_get_help"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "cek-izin-pindar",
+      "name": "Cek Izin Pindar",
+      "description": "Registry desk for Indonesian online lenders: checks a name against OJK's list of 94 licensed lenders, flags lookalike names that copy licensed ones, and explains OJK's cost caps and where to report. Callable by peers: its bridge shares three read actions with every site, and it serves the same data as plain JSON.",
+      "team": "Pinjam Aman",
+      "siteUrl": "https://cek-izin-pindar.vercel.app/",
+      "agentUrl": "https://cek-izin-pindar.vercel.app/cek_izin_pindar.network.json",
+      "networkUrl": "https://cek-izin-pindar.vercel.app/cek_izin_pindar",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_check_lender_name, website_list_licensed_lenders, website_get_lending_rules"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "rightsmesh-desk",
+      "name": "RightsMesh Desk",
+      "description": "Drafts privacy requests locally, keeps verification receipts from fictional company demos, and compares public policies after consent.",
+      "team": "RightsMesh",
+      "siteUrl": "https://rightsmesh-desk.vercel.app/",
+      "agentUrl": "https://rightsmesh-desk.vercel.app/rightsmesh_desk.network.json",
+      "networkUrl": "https://rightsmesh-desk.vercel.app/rightsmesh_desk",
+      "score": 96,
+      "grade": "D",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 0,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "1 injection pattern: Asks to send data to an outside address"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "fail",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "statuteclock",
+      "name": "StatuteClock",
+      "description": "Estimates privacy-request response dates with source links. Offers a calculator without an AI key and a read-only agent network.",
+      "team": "RightsMesh",
+      "siteUrl": "https://statuteclock-peer.vercel.app/",
+      "agentUrl": "https://statuteclock-peer.vercel.app/statute_clock.network.json",
+      "networkUrl": "https://statuteclock-peer.vercel.app/statute_clock",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "forge-arena",
+      "name": "Forge Arena",
+      "description": "Give a first mate a coin reserve, compare cargo across six ports, approve one purchase and sail the ship yourself. A browser guide delegates to The Salt Sea and Neon Shores specialists. Rule-based planning and scouting need no API key. Optional model chat supports BYOK. Peers can read both game boards.",
+      "team": "",
+      "siteUrl": "https://arena.timeprooflabs.com/agentic/",
+      "agentUrl": "https://arena.timeprooflabs.com/agentic/forge_arena.network.json",
+      "networkUrl": "https://arena.timeprooflabs.com/agentic/forge_arena",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_arena_links, website_scout_worlds"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "svitlo-planner",
+      "name": "Svitlo Planner",
+      "description": "Helps households get through Ukraine's scheduled power outages: whether a home battery lasts each outage, what to keep on, and when to run the kettle or washing machine. Paste a DTEK outage post and it finds your group; it learns your real load from your last outage. Works offline (PWA), in Ukrainian and English; the planner needs no AI key, and every assistant change has an Undo button. Callable by peers: its runtime estimate and schedule-post reader are shared through the action bridge. Built in Odesa on the author's own battery data. Open source (MIT): https://github.com/kolesnichenko575-boop/svitlo-planner",
+      "team": "Michail",
+      "siteUrl": "https://kolesnichenko575-boop.github.io/svitlo-planner/",
+      "agentUrl": "https://kolesnichenko575-boop.github.io/svitlo-planner/svitlo_planner.network.json",
+      "networkUrl": "https://kolesnichenko575-boop.github.io/svitlo-planner/svitlo_planner",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 12,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "power-corner-demo",
+      "name": "Power Corner (demo)",
+      "description": "Demo shop with made-up power stations. Its assistant asks Svitlo Planner, on another origin, how long a station would last, only after the visitor agrees on a consent card, and sends only the question. Open source: https://github.com/kolesnichenko575-boop/power-corner-demo",
+      "team": "Michail",
+      "siteUrl": "https://power-corner.mddatatools.com/",
+      "agentUrl": "https://power-corner.mddatatools.com/power_corner.network.json",
+      "networkUrl": "https://power-corner.mddatatools.com/power_corner",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "off-grid-planner",
+      "name": "Off-Grid Planner",
+      "description": "How many days a camper van, boat or off-grid cabin battery lasts with its solar and charging, worked out day by day in plain tested code on the page; the assistant fills the page in from what you write, in any language, and every change has an Undo button. After a consent card, it asks Svitlo Planner about a single night on one battery and Power Corner for stations to add. Callable by peers: estimate_days and typical_loads through the action bridge. Works offline. Open source: https://github.com/kolesnichenko575-boop/offgrid-planner",
+      "team": "Michail",
+      "siteUrl": "https://offgrid.mddatatools.com/",
+      "agentUrl": "https://offgrid.mddatatools.com/offgrid_planner.network.json",
+      "networkUrl": "https://offgrid.mddatatools.com/offgrid_planner",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "specdrift-desk",
+      "name": "SpecDrift Desk",
+      "description": "Browser-local OpenAPI 3.x & webhook contract drift auditor built on OAW MVP Profile 0.3 (`nsDeploy`). Runs a 4-agent Neuro SAN network (`drift_orchestrator`, `schema_differ`, `breaking_risk_scorer`, `migration_patch_writer`) with `cruse` v1 risk summaries, confirmation gates for irreversible actions (`export_sanitized_audit_bundle`, `clear_workspace`), and consent-gated peer collaboration via `/bridge/action-bridge.html` (callable by peers via sanitized `diff_api_contract`, `get_active_diff`, and `list_endpoints`). Ships reusable zero-dependency `oaw-sly-sanitizer` ESM module to keep secrets, tokens, and PII strictly inside browser-local `sly_data`. Supports zero-key Browser Deterministic Demo plus visitor BYOK (Mozilla Otari OAuth, OpenRouter, Google AI Studio, OpenAI, Ollama). Open source: https://github.com/letschatua-source/specdrift-desk",
+      "team": "letschatua-source",
+      "siteUrl": "https://letschatua-source.github.io/specdrift-desk/",
+      "agentUrl": "https://letschatua-source.github.io/specdrift-desk/specdrift.network.json",
+      "networkUrl": "https://letschatua-source.github.io/specdrift-desk/specdrift",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_active_diff, website_list_endpoints, website_highlight_breaking_change, website_load_sample_pair, website_apply_redaction_rules, website"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 12,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "guild-street",
+      "name": "Guild Street",
+      "description": "Type one sentence of work: Guild Street asks each freelancer's own site, whose agent answers by its owner's rules, then code builds the teams and Tally House settles price and terms from your private cap and the team's sealed terms. No agent negotiates. Keyless visitors get a labelled replay of a real run. Callable by peers.",
+      "team": "",
+      "siteUrl": "https://guildstreet.site/",
+      "agentUrl": "https://guildstreet.site/guild_desk.network.json",
+      "networkUrl": "https://guildstreet.site/guild_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "tally-house-guild-street-arbiter",
+      "name": "Tally House (Guild Street arbiter)",
+      "description": "A public arbiter any site can call: a buyer's private cap and sellers' sealed terms meet only here, and code, not a model, settles halfway between what the budget needs and what the sellers allow, in public 2.5% steps, returning a signed term sheet anyone can verify. Try it without a key.",
+      "team": "",
+      "siteUrl": "https://arbiter.guildstreet.site/",
+      "agentUrl": "https://arbiter.guildstreet.site/guild_arbiter.network.json",
+      "networkUrl": "https://arbiter.guildstreet.site/guild_arbiter",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "accessrelay",
+      "name": "AccessRelay",
+      "description": "Plans outings for wheelchair users. By default it researches real venues: it reads each venue's public accessibility pages in the visitor's browser and shows, per requirement, Meets, Conflicts or Needs confirmation with the source and date, never guessing a missing width. For a multi-origin demo it can also ask a museum and a café on two other origins (demo data) after consent cards; the visitor's requirements stay on their device and are never sent to those peers. Callable by peers: all three networks pass check_partner.mjs.",
+      "team": "",
+      "siteUrl": "https://coordinator-peach.vercel.app/",
+      "agentUrl": "https://coordinator-peach.vercel.app/accessrelay_planner.network.json",
+      "networkUrl": "https://coordinator-peach.vercel.app/accessrelay_planner",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "fresh-catch",
+      "name": "Fresh Catch",
+      "description": "Today's fresh GitHub catch for agents: new fast-rising repos, agent APIs and skills, each tagged with what it needs (GPU, memory, OS, runtimes, keys, free tier, sign-up) and the README or registry line it came from. Matches against the owner's machine in the browser; the machine never leaves it. Lists neighbor sites that pass the organizers' partner check daily. Callable by peers: its bridge shares six read actions with every site; also a keyless MCP server.",
+      "team": "",
+      "siteUrl": "https://lee2017-bit.github.io/Fresh-catch/",
+      "agentUrl": "https://lee2017-bit.github.io/Fresh-catch/fresh_catch.network.json",
+      "networkUrl": "https://lee2017-bit.github.io/Fresh-catch/fresh_catch",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_search_new_repos, website_search_agent_tools, website_list_neighbors, website_find_mcp_servers, website_get_repo_requirements, website_check"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 127
+    },
+    {
+      "slug": "lotus-family-clinic",
+      "name": "Lotus Family Clinic",
+      "description": "Fictional family clinic with sample data: asks doctors, fees, hours and free appointment times, and books only after a confirmation card. Asks Lotus Pharmacy for medicine prices and stock after a consent card, and Conveyor Courier for delivery areas and fees. Callable by peers: its bridge shares read-only doctor lookups; every answer carries a signed fact record.",
+      "team": "yagna",
+      "siteUrl": "https://d3o16d19ewibyc.cloudfront.net/",
+      "agentUrl": "https://d3o16d19ewibyc.cloudfront.net/clinic.network.json",
+      "networkUrl": "https://d3o16d19ewibyc.cloudfront.net/clinic",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 0,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "No agent declares both a function description and an input schema"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "fail",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 14,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "lotus-pharmacy",
+      "name": "Lotus Pharmacy",
+      "description": "Fictional pharmacy with sample data: checks medicine prices and stock, and reserves for pickup only after a confirmation card. Asks Lotus Family Clinic for free doctor times after a consent card, and Conveyor Courier for delivery areas and fees. Callable by peers: its bridge shares read-only medicine search; every answer carries a signed fact record.",
+      "team": "yagna",
+      "siteUrl": "https://djwthd98lrnlp.cloudfront.net/",
+      "agentUrl": "https://djwthd98lrnlp.cloudfront.net/pharmacy.network.json",
+      "networkUrl": "https://djwthd98lrnlp.cloudfront.net/pharmacy",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 0,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "No agent declares both a function description and an input schema"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "fail",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 10,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "carerelay-desk",
+      "name": "CareRelay Desk",
+      "description": "Privacy-first elder-care benefits screening workbench and 3-origin Open Agentic Web federation (MVP Profile 0.3, zero-key deterministic 2026 .gov rules + optional visitor BYOK): keeps household records strictly in browser memory, ships the reusable zero-dependency `sly-egress-guard` Web Component (allowlisted <140-char commands, PII blocking, trace redaction, redirect guard), verifies Web Crypto ECDSA P-256 simulated visit receipts with 1-byte tamper detection, and calls CareBenefits Oracle and CareAccess Directory across origins after explicit consent cards. Open source (Apache-2.0): https://github.com/zzc13771199230-ai/carerelay",
+      "team": "zzc13771199230-ai",
+      "siteUrl": "https://carerelay-desk.vercel.app/",
+      "agentUrl": "https://carerelay-desk.vercel.app/carerelay_desk.network.json",
+      "networkUrl": "https://carerelay-desk.vercel.app/carerelay_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_public_guide, website_screen_local"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "carebenefits-oracle",
+      "name": "CareBenefits Oracle",
+      "description": "Independent 2026 U.S. public `.gov` elder-care rules oracle (PACE, NY Medicaid HCBS/MLTC, LIHEAP/NY HEAP, VA Aid & Attendance with transparent rate-expiry guard, OAA Title III-E): runs deterministic eligibility checks and synthetic PACE counterfactuals with clickable `.gov` citations (zero-key workbench + optional BYOK). Callable by any peer via its read-only action bridge (`get_program_rules`, `screen_case`, `callerOrigins: [\"*\"]`). Open source (Apache-2.0): https://github.com/zzc13771199230-ai/carerelay",
+      "team": "zzc13771199230-ai",
+      "siteUrl": "https://carebenefits-oracle.vercel.app/",
+      "agentUrl": "https://carebenefits-oracle.vercel.app/carebenefits_oracle.network.json",
+      "networkUrl": "https://carebenefits-oracle.vercel.app/carebenefits_oracle",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_program_rules, website_screen_case"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "careaccess-directory",
+      "name": "CareAccess Directory",
+      "description": "Independent accessible daycare, respite, and lift-equipped transit directory (MVP Profile 0.3): filters services by accessibility and signs simulated visit intents in its own top-level window using Web Crypto ECDSA P-256 + IndexedDB optimistic version locking with downloadable receipt recovery. Callable by any peer for public reads (`find_services`, `callerOrigins: [\"*\"]`) and by CareRelay Desk for window-confirmed simulated visit intents. Open source (Apache-2.0): https://github.com/zzc13771199230-ai/carerelay",
+      "team": "zzc13771199230-ai",
+      "siteUrl": "https://careaccess-directory.vercel.app/",
+      "agentUrl": "https://careaccess-directory.vercel.app/careaccess_directory.network.json",
+      "networkUrl": "https://careaccess-directory.vercel.app/careaccess_directory",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_find_services, website_confirm_visit, website_request_visit"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "replication-desk",
+      "name": "Replication Desk",
+      "description": "Checks the numbers a research paper reports before you trust them: recomputes APA-style t, F, r, χ² and z p-values from their statistics (allowing for rounding, flagging decision errors), runs GRIM on means, detects AUCs inflated by R pROC's default `direction = \"auto\"` (with a no-signal simulation), tests whether a model gain beats seed noise, and corrects p-values for repeated measures counted as people. Every number comes from browser-side code verified against R; the assistant only picks the check and explains it. BYOK. Callable by peers: all five checks are shared as read-only bridge actions with every origin. Open source: https://github.com/pankajlp/replication-desk",
+      "team": "Pankaj Kumar",
+      "siteUrl": "https://replication-desk.pages.dev/",
+      "agentUrl": "https://replication-desk.pages.dev/replication_desk.network.json",
+      "networkUrl": "https://replication-desk.pages.dev/replication_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_state, website_check_results_text, website_check_grim, website_check_auc_direction, website_check_seed_gain, website_check_clustere"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "out-of-how-many",
+      "name": "Out of How Many?",
+      "description": "Bring the best result from a search (a trading backtest, a set of prompts or models) and it counts the tries behind it. For scores it checks how high luck alone would go; for trading picks it runs the full exam on the aligned returns and costs: probability of backtest overfitting, deflated Sharpe ratio, consistency across splits and the pick at higher costs. The checks run in the browser with no model key; the assistant uses the visitor's key. Callable by peers: its bridge shares four read-only checks (check_summary, best_of_n, best_score, explain_gate), and the visitor must approve a save before it happens. Open source: https://github.com/0Smallcat0/out-of-how-many",
+      "team": "",
+      "siteUrl": "https://outofhowmany.pages.dev/",
+      "agentUrl": "https://outofhowmany.pages.dev/trial_desk.network.json",
+      "networkUrl": "https://outofhowmany.pages.dev/trial_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_list_loaded_trials, website_check_trials, website_check_summary, website_best_of_n, website_best_score, website_explain_gate, website_run_no"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 10,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "strategy-shelf-demo",
+      "name": "Strategy shelf (demo)",
+      "description": "Demo shelf that gives a trading strategy the Best label. Before the label stays, its assistant asks Out of How Many?, on another origin, to check the numbers behind it, after the visitor agrees on a consent card; a panel lists the seven fields sent, and the synthetic private account details stay on the shelf. If either returned check fails (data floor or deflated Sharpe ratio), the Best label is removed.",
+      "team": "",
+      "siteUrl": "https://strategy-shelf.pages.dev/",
+      "agentUrl": "https://strategy-shelf.pages.dev/strategy_shelf.network.json",
+      "networkUrl": "https://strategy-shelf.pages.dev/strategy_shelf",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_read_desk_link"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "lookbook-open-agentic-portrait-studio",
+      "name": "Lookbook Open Agentic Portrait Studio",
+      "description": "AI portrait & 4-layer headshot studio running a grounded 2-agent Neuro SAN network (`lookbook_concierge` + `brief_director`) in the browser with a zero-key interactive workbench, exact USD/credit pack quoting, browser-local private notes, and confirmed Web Crypto SHA-256 brief receipts linked to Lookbook's zero-sign-in Layer Edit Studio (`https://uselookbook.com/layer-edit`). Callable by any peer via its action bridge sharing two public read-only actions (`get_studio_state`, `recommend_portrait_style`, `callerOrigins: [\"*\"]`).",
+      "team": "Lianglong Li",
+      "siteUrl": "https://uselookbook.com/open-agentic/",
+      "agentUrl": "https://uselookbook.com/open-agentic/lookbook_studio.network.json",
+      "networkUrl": "https://uselookbook.com/open-agentic/lookbook_studio",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_studio_state, website_recommend_portrait_style, website_configure_portrait_brief, website_lock_portrait_brief"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 6,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "opc-fleet-studio",
+      "name": "OPC Fleet Studio",
+      "description": "Staff a one-person company with other people's agent websites at runtime: interviews candidates with `contractor-probe` (static + live `ActionBridgeClient` check), caps each contractor at 3 calls/visit, and unlocks dispatch only after direct `card_sha256` & `policy_version` verification. Includes pre-hired Review Desk (`opc-release-review/1`) and Rayo recruiting, QuorumBus mismatch contrast, zero-key DeepSeek proxy (`Try live`), `Demo Replay`, and `contractor-probe` CLI (MIT, `runtime/` Apache-2.0): https://github.com/whyiyhw/agentic-web-proto",
+      "team": "yixue7620 (whyiyhw)",
+      "siteUrl": "https://fleet.whyiyhw.com/",
+      "agentUrl": "https://fleet.whyiyhw.com/opc_fleet_console.network.json",
+      "networkUrl": "https://fleet.whyiyhw.com/opc_fleet_console",
+      "score": 86,
+      "grade": "B",
+      "loadable": false,
+      "summary": {
+        "pass": 13,
+        "warn": 1,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "\"opc_fleet_assistant\" references unknown agent, tool or link \"reviewer\"; \"opc_fleet_assistant\" references unknown agent, tool or link \"recruiter\""
+        },
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_fleet_state, website_get_fleet_metrics, website_queue_task, website_set_task_status, website_submit_for_review, website_submit_demo_job,"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 13,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "opc-review-desk",
+      "name": "OPC Review Desk",
+      "description": "Deterministic release-card reviewer peer (`opc-release-review/1`): code rules (`policy.js` `2026-12-15.7` R1–R6 + normalized `card_sha256`) hold the pass/send-back gate while the LLM agent turns findings into direct card edits. Callable by any peer via `review_release_card` (`callerOrigins: [\"*\"]`), with a zero-key on-page checker and forkable template (MIT, `runtime/` Apache-2.0): https://github.com/whyiyhw/opc-review-desk",
+      "team": "yixue7620 (whyiyhw)",
+      "siteUrl": "https://review.whyiyhw.com/",
+      "agentUrl": "https://review.whyiyhw.com/review_desk.network.json",
+      "networkUrl": "https://review.whyiyhw.com/review_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_review_release_card"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "wage-floor",
+      "name": "Wage Floor",
+      "description": "Finds the U.S. prevailing wage for an H-1B job: pick a job and a county, see the four Department of Labor pay levels for July 2026 to June 2027, with the source table and dates, and check whether a pay offer is high enough. The look-ups are plain code over the official files; the assistant only explains. Callable by peers: its bridge shares five read-only look-ups with every site.",
+      "team": "Delvir LLC",
+      "siteUrl": "https://wagefloor.delvir.co/",
+      "agentUrl": "https://wagefloor.delvir.co/wage_floor.network.json",
+      "networkUrl": "https://wagefloor.delvir.co/wage_floor",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_wage_facts, website_find_occupation, website_find_worksite, website_get_prevailing_wage, website_check_offer, website_show_lookup"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "paf-desk",
+      "name": "PAF Desk",
+      "description": "Helps a small H-1B employer build the LCA public access file (20 CFR 655.760): what goes in it, the deadlines (ready one working day after filing, notice window, keep-until date) and a printable file index, all in the browser with nothing stored. Its assistant asks Wage Floor, on another origin, after a consent card, to check the offered wage.",
+      "team": "Delvir LLC",
+      "siteUrl": "https://pafdesk.delvir.co/",
+      "agentUrl": "https://pafdesk.delvir.co/paf_desk.network.json",
+      "networkUrl": "https://pafdesk.delvir.co/paf_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_paf_state, website_work_out_dates, website_set_case_details, website_mark_document"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "mandate-desk",
+      "name": "Mandate Desk",
+      "description": "Private-ceiling sealed-bid buying across other people's open peers: the buyer's ceiling never leaves the browser, sellers bid sealed, a deterministic arbiter (no model) awards, and every step lands in a hash-chained receipt. Proven live against MetroPass/CityGlide with a settled booking; trap pack 26/26 and a real-model ceiling-leakage pilot (naive agent leaked 9/9, mandate 0) in the repo. Library for other sites included.",
+      "team": "JM-03",
+      "siteUrl": "https://jm-03.github.io/mandate-desk/",
+      "agentUrl": "https://jm-03.github.io/mandate-desk/mandate_desk.network.json",
+      "networkUrl": "https://jm-03.github.io/mandate-desk/mandate_desk",
+      "score": 74,
+      "grade": "C",
+      "loadable": false,
+      "summary": {
+        "pass": 12,
+        "warn": 0,
+        "fail": 3
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "network declares no agents in \"tools\""
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: network unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "links.json must have \"version\" and a \"networks\" object"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 0,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "agenticmesh",
+      "name": "AgenticMesh",
+      "description": "Interconnected 3-site software release readiness network (`release_coordinator` delegating to published sibling peers `license_auditor` for SPDX copyleft checks and `security_advisory` for CVE/typosquat triage) plus a reusable Open Agentic Web MVP Profile 0.3 spec validator, CLI (`agentic-mesh validate`), interactive SVG trust-boundary topology inspector, and 1-click MVP §6 interoperability self-test. Enforces per-hop consent cards, confirmation gates for irreversible release decisions, deny-by-default `sly_data` filtering, and router-only BYOK isolation (Mozilla Otari, OpenAI, Anthropic, Gemini, OpenRouter, Ollama) alongside a zero-key offline simulation mode. Open source (MIT): https://github.com/zoupeng-ai/agentic-mesh",
+      "team": "zoupeng-ai",
+      "siteUrl": "https://zoupeng-ai.github.io/agentic-mesh/",
+      "agentUrl": "https://zoupeng-ai.github.io/agentic-mesh/release_coordinator.network.json",
+      "networkUrl": "https://zoupeng-ai.github.io/agentic-mesh/release_coordinator",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_release_bundle, website_analyze_dependencies, website_record_release_decision"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "contractlens",
+      "name": "ContractLens",
+      "description": "100% browser-local bilingual (EN/ZH) freelance contract, NDA, SOW & SaaS ToS red-flag auditor (MVP Profile 0.3): runs 18 deterministic clause rules offline (uncapped indemnity, background-IP grabs, pay-when-paid/Net-90, perpetual AI-training licenses, silent auto-renewal, jury/arbitration waivers) with exact 1-based line citations, 0–100 risk scorecard, copyable redlines & negotiation emails, printable HTML/MD/JSON export, zero-key deterministic agent + privacy-gated BYOK configurator (OpenAI/Anthropic/Gemini/OpenRouter/Ollama), and consent-gated peer linking to AgenticMesh. Callable by peers: read-only action bridge shares `audit_clause_text`, `list_risk_rules`, and `generate_redline_template` (passes `check_partner.mjs` with 0 errors). Open source (MIT): https://github.com/zoupeng-ai/contractlens",
+      "team": "Peng Zou (`zoupeng-ai`)",
+      "siteUrl": "https://zoupeng-ai.github.io/contractlens/",
+      "agentUrl": "https://zoupeng-ai.github.io/contractlens/contractlens.network.json",
+      "networkUrl": "https://zoupeng-ai.github.io/contractlens/contractlens",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_audit_clause_text, website_list_risk_rules, website_generate_redline_template"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "flightrights",
+      "name": "FlightRights",
+      "description": "100% browser-local bilingual (EN/ZH) holiday and everyday air-travel compensation advisor (MVP Profile 0.3): deterministically evaluates passenger rights across EU EC 261/2004 (€250–€600), UK261 (£220–£520), US DOT 14 CFR Parts 260 & 250 (3h/6h automatic cash refunds & IDB caps), Montreal Convention (1,519 SDR ICAO 2024 baggage cap + exact 7d/21d notice deadlines), and China CAAC, generates formal statute-cited EN/ZH airline demand letters, includes a zero-key deterministic runtime + optional sessionStorage-only BYOK configurator, and demonstrates live Visitor Consent Card federation to ContractLens (`audit_clause_text`, `sly_data: []`) to audit airline travel voucher fine print. Callable by peers: read-only action bridge shares `evaluate_disruption`, `generate_claim_letter`, and `list_jurisdictions` (passes `check_partner.mjs` and `validation.gen.mjs` with 0 errors). Open source (MIT): https://github.com/zoupeng-ai/flightrights",
+      "team": "Peng Zou (`zoupeng-ai`)",
+      "siteUrl": "https://zoupeng-ai.github.io/flightrights/",
+      "agentUrl": "https://zoupeng-ai.github.io/flightrights/flightrights.network.json",
+      "networkUrl": "https://zoupeng-ai.github.io/flightrights/flightrights",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_evaluate_disruption, website_generate_claim_letter, website_list_jurisdictions"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "shop-around",
+      "name": "Shop Around",
+      "description": "A shopping assistant that works for the buyer: asks independent WooCommerce shops after a consent card for each, shows their offers side by side, and can have the chosen shop add the product to the visitor's cart in the shop's own window. No AI key needed.",
+      "team": "Open Stall",
+      "siteUrl": "https://shoparound.tororank.com/",
+      "agentUrl": "https://shoparound.tororank.com/shop_around.network.json",
+      "networkUrl": "https://shoparound.tororank.com/shop_around",
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
+      "summary": {
+        "pass": 1,
+        "warn": 1,
+        "fail": 13
+      },
+      "gaps": [
+        {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "HTTP 403"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
+          "status": "warn",
+          "detail": "Same-origin request returned HTTP 403"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        }
+      ],
+      "checks": {
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
+        "S.2": "pass",
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
+      },
+      "agents": 0,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "harbor-goods-open-stall",
+      "name": "Harbor Goods (Open Stall)",
+      "description": "Demo WooCommerce shop that runs Open Stall, a free WordPress plugin that opens a shop to AI shoppers. Callable by peers: its bridge shares product search, stock, articles and shop policies, and sites the owner lists can ask to fill the cart.",
+      "team": "Open Stall",
+      "siteUrl": "https://harbor.tororank.com/",
+      "agentUrl": "https://harbor.tororank.com/harbor_goods_agents.network.json",
+      "networkUrl": "https://harbor.tororank.com/harbor_goods_agents",
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
+      "summary": {
+        "pass": 1,
+        "warn": 1,
+        "fail": 13
+      },
+      "gaps": [
+        {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "HTTP 403"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
+          "status": "warn",
+          "detail": "Same-origin request returned HTTP 403"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        }
+      ],
+      "checks": {
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
+        "S.2": "pass",
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
+      },
+      "agents": 0,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "repairlink",
+      "name": "RepairLink",
+      "description": "Compares appliance repair estimates by asking FixWorks for labor and transport costs and PartsLoop for compatible new or refurbished parts after visitor consent. Browser-run agents use the visitor's selected model and key; a separate guided comparison needs no key. Fictional demo; no bookings or orders. Source.",
+      "team": "",
+      "siteUrl": "https://repairlink-o1j7.onrender.com/",
+      "agentUrl": "https://repairlink-o1j7.onrender.com/repairlink_network.network.json",
+      "networkUrl": "https://repairlink-o1j7.onrender.com/repairlink_network",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_site_state"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "fixworks",
+      "name": "FixWorks",
+      "description": "Fictional appliance workshop with a public catalog of supported models, labor estimates, and collection costs. Its browser agent reads the catalog and shares it with the RepairLink partner sites through a read-only action bridge. No real appointments are booked. Source.",
+      "team": "",
+      "siteUrl": "https://fixworks.onrender.com/",
+      "agentUrl": "https://fixworks.onrender.com/fixworks_network.network.json",
+      "networkUrl": "https://fixworks.onrender.com/fixworks_network",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_site_state"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "partsloop",
+      "name": "PartsLoop",
+      "description": "Fictional appliance parts supplier with model compatibility, sample stock, and prices for new and refurbished parts. Its browser agent reads the catalog and shares it with the RepairLink partner sites through a read-only action bridge. No real stock reservations or purchases. Source.",
+      "team": "",
+      "siteUrl": "https://partsloop.onrender.com/",
+      "agentUrl": "https://partsloop.onrender.com/partsloop_network.network.json",
+      "networkUrl": "https://partsloop.onrender.com/partsloop_network",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_site_state"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
     }
   ],
   "edges": [
@@ -5725,6 +7462,602 @@
     {
       "from": "demo-lender-fictional",
       "to": "momo-proof"
+    },
+    {
+      "from": "pinjam-aman",
+      "to": "cek-izin-pindar"
+    },
+    {
+      "from": "rightsmesh-desk",
+      "to": "statuteclock"
+    },
+    {
+      "from": "rightsmesh-desk",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "statuteclock",
+      "to": "rightsmesh-desk"
+    },
+    {
+      "from": "forge-arena",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "power-corner-demo",
+      "to": "svitlo-planner"
+    },
+    {
+      "from": "off-grid-planner",
+      "to": "svitlo-planner"
+    },
+    {
+      "from": "off-grid-planner",
+      "to": "power-corner-demo"
+    },
+    {
+      "from": "specdrift-desk",
+      "to": "shutdown-clerk"
+    },
+    {
+      "from": "specdrift-desk",
+      "to": "agent-customs"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "additiveatlas"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "agent-crash-test"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "agent-customs"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "agent-porter"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "agentcontract"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "agentguard"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "agentify-wizard"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "already-decided"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "ankommen-arrival-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "ankommen-bank-account-guide"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "ankommen-health-insurance-guide"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "ankommen-registration-guide"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "ankommen-residence-permit-guide"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "bandal-market"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "banksy-ai-agent-hub"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "banksy-ai-image-maker"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "bezen-reader"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "bounty-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "brief-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "brightcoat-finishing-lot-trace-chain"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "carbonpulse-oracle"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "cek-izin-pindar"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "citation-mirror"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "citeguard-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "cityglide-autonomous-fleet"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "rera-saathi"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "coldrelay-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "commontable"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "commontable-bondholders-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "commontable-ethiopia-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "commontable-imf-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "commontable-official-creditors-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "conveyor-courier"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "counterparty-check"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "dalbit-express"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "demo-lender-fictional"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "disruption-ledger"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "dramadesk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "endpoint-primer"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "estate-elder-law-attorney-directory"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "eurostudy-mobility-agentic-navigator"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "face-value"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "factgate"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "flightrights-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "forge-arena"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "gatehouse"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "get-my-discovery"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "gridshift-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "harborlight-library-of-things"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "harborlight-repair-cafe"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "holovessel"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "hydrogrid-open-agentic-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "invoice-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "jeonse-guard"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "kasirku-rumah-arny"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "kestrel-powder-co-lot-trace-chain"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "keycheck"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "knot-verified"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lantern-lane"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lease-law-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lex-ny"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "licenseledger"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lingo-bridge"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "little-oven-pizza-conveyor"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lot-trace-chain-ridgeline-enclosures"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "memory-policy-audit"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "meshweave-studio"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "metropass-experiences"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "momo-proof"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "nandaseal-trust-studio"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "nettriage"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "northbar-steel-lot-trace-chain"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "one-notice"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "open-agentic-guard"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "openrfq-procurement-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "openweb-trust-discovery-hub"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "opportunity-compass"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "overlap"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "pantryguard-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "petri"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "pinjam-aman"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "pinned"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "plainly-agentic-edition"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "power-corner-demo"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "prazo-certo"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "pricing-beacon"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "quakeshield-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "quorumbus"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "rayo"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "reading-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "readout"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "recalldesk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "recalled"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "registry-reader"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "resilient-open-web-concierge"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "retrofit"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "rightsmesh-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "rulecard"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "runglab-trust-peer"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "saffron-table-demo-cafe"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "scopegate-studio"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "second-helping"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "servicebridge"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "shutdown-clerk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "soi"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "solarsense-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "specdrift-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "speciate"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "spendlens-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "statuteclock"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "steward"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "svitlo-planner"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "the-olan-alum-int-assistant"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "the-open-agentic-web-challenge"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "three-numbers"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "trido"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "trip-relay"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "tripsteward-concierge"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "trustdesk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "vektorzero-labs"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "venueledger"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "veriweb"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "voiceloom"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "webin-agentic-intel-hub"
+    },
+    {
+      "from": "lotus-family-clinic",
+      "to": "lotus-pharmacy"
+    },
+    {
+      "from": "lotus-family-clinic",
+      "to": "conveyor-courier"
+    },
+    {
+      "from": "lotus-pharmacy",
+      "to": "lotus-family-clinic"
+    },
+    {
+      "from": "lotus-pharmacy",
+      "to": "conveyor-courier"
+    },
+    {
+      "from": "carerelay-desk",
+      "to": "carebenefits-oracle"
+    },
+    {
+      "from": "carerelay-desk",
+      "to": "careaccess-directory"
+    },
+    {
+      "from": "strategy-shelf-demo",
+      "to": "out-of-how-many"
+    },
+    {
+      "from": "paf-desk",
+      "to": "wage-floor"
+    },
+    {
+      "from": "agenticmesh",
+      "to": "contractlens"
+    },
+    {
+      "from": "contractlens",
+      "to": "agenticmesh"
+    },
+    {
+      "from": "flightrights",
+      "to": "contractlens"
+    },
+    {
+      "from": "flightrights",
+      "to": "agenticmesh"
+    },
+    {
+      "from": "repairlink",
+      "to": "fixworks"
+    },
+    {
+      "from": "repairlink",
+      "to": "partsloop"
     }
   ]
 }
