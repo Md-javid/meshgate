@@ -1,11 +1,6 @@
 name: Deploy MeshGate to GitHub Pages
 
 on:
-  push:
-    branches: [main]
-  workflow_run:
-    workflows: ['Agentic Web Atlas']
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -19,7 +14,6 @@ concurrency:
 
 jobs:
   check-and-deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

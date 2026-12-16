@@ -233,7 +233,7 @@ Starter kit: ask MeshGate to *Export a starter bundle* and you get a zip that al
 
 ## Deploy
 
-- **GitHub Pages:** push to `main`. `.github/workflows/pages.yml` runs `node scripts/check.mjs`, then publishes the site. Enable *Settings → Pages → Source: GitHub Actions* once. Pages serves JSON with `Access-Control-Allow-Origin: *`.
+- **GitHub Pages:** deployment is manual. First enable *Settings → Pages → Source: GitHub Actions*, then run **Actions → Deploy MeshGate to GitHub Pages → Run workflow** (`gh workflow run pages.yml`). The workflow runs `node scripts/check.mjs`, then publishes. To redeploy automatically later, add a `push` trigger to `.github/workflows/pages.yml`. Pages serves JSON with `Access-Control-Allow-Origin: *`.
 - **Netlify:** drag the folder in. `_headers` sets CORS and content types.
 - **Vercel:** `vercel.json` sets CORS and disables clean URLs.
 - After deploying, update the relative `url` fields in `.well-known/agent-card.json` if you want absolute URLs. Then run `/self-test.html` on the live site; §6.1 turns from warn to pass over HTTPS.
