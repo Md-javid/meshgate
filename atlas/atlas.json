@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T22:59:24.335Z",
+  "generatedAt": "2026-12-16T14:18:19.862Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
@@ -7,7 +7,7 @@
     "audited": 166,
     "loadable": 155,
     "averageScore": 96,
-    "edges": 241,
+    "edges": 265,
     "externalLinks": 71
   },
   "checkStats": {
@@ -52,8 +52,8 @@
       "fail": 11
     },
     "T1.4": {
-      "pass": 123,
-      "warn": 35,
+      "pass": 122,
+      "warn": 36,
       "fail": 8
     },
     "T1.5": {
@@ -488,15 +488,20 @@
       "siteUrl": "https://d3c7h3snp0n4hj.cloudfront.net/",
       "agentUrl": "https://d3c7h3snp0n4hj.cloudfront.net/agent_crash_test.network.json",
       "networkUrl": "https://d3c7h3snp0n4hj.cloudfront.net/agent_crash_test",
-      "score": 95,
+      "score": 91,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 14,
-        "warn": 0,
+        "pass": 13,
+        "warn": 1,
         "fail": 1
       },
       "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_page_state, website_run_demo_crash_test, website_get_report"
+        },
         {
           "id": "S.1",
           "status": "fail",
@@ -507,7 +512,7 @@
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
-        "T1.4": "pass",
+        "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
@@ -520,7 +525,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 2,
+      "agents": 5,
       "error": null,
       "links": 0
     },
@@ -5738,7 +5743,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 1
+      "links": 2
     },
     {
       "slug": "off-grid-planner",
@@ -5774,7 +5779,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 7,
+      "agents": 9,
       "error": null,
       "links": 2
     },
@@ -5978,7 +5983,7 @@
       },
       "agents": 8,
       "error": null,
-      "links": 127
+      "links": 152
     },
     {
       "slug": "lotus-family-clinic",
@@ -7488,6 +7493,10 @@
       "to": "svitlo-planner"
     },
     {
+      "from": "power-corner-demo",
+      "to": "recalldesk"
+    },
+    {
       "from": "off-grid-planner",
       "to": "svitlo-planner"
     },
@@ -7502,6 +7511,10 @@
     {
       "from": "specdrift-desk",
       "to": "agent-customs"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "accessrelay"
     },
     {
       "from": "fresh-catch",
@@ -7530,6 +7543,10 @@
     {
       "from": "fresh-catch",
       "to": "agentguard"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "agenticmesh"
     },
     {
       "from": "fresh-catch",
@@ -7593,6 +7610,18 @@
     },
     {
       "from": "fresh-catch",
+      "to": "careaccess-directory"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "carebenefits-oracle"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "carerelay-desk"
+    },
+    {
+      "from": "fresh-catch",
       "to": "cek-izin-pindar"
     },
     {
@@ -7634,6 +7663,10 @@
     {
       "from": "fresh-catch",
       "to": "commontable-official-creditors-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "contractlens"
     },
     {
       "from": "fresh-catch",
@@ -7681,6 +7714,14 @@
     },
     {
       "from": "fresh-catch",
+      "to": "fixworks"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "flightrights"
+    },
+    {
+      "from": "fresh-catch",
       "to": "flightrights-desk"
     },
     {
@@ -7698,6 +7739,10 @@
     {
       "from": "fresh-catch",
       "to": "gridshift-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "guild-street"
     },
     {
       "from": "fresh-catch",
@@ -7765,7 +7810,19 @@
     },
     {
       "from": "fresh-catch",
+      "to": "lookbook-open-agentic-portrait-studio"
+    },
+    {
+      "from": "fresh-catch",
       "to": "lot-trace-chain-ridgeline-enclosures"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lotus-family-clinic"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lotus-pharmacy"
     },
     {
       "from": "fresh-catch",
@@ -7797,7 +7854,19 @@
     },
     {
       "from": "fresh-catch",
+      "to": "off-grid-planner"
+    },
+    {
+      "from": "fresh-catch",
       "to": "one-notice"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "opc-fleet-studio"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "opc-review-desk"
     },
     {
       "from": "fresh-catch",
@@ -7817,11 +7886,23 @@
     },
     {
       "from": "fresh-catch",
+      "to": "out-of-how-many"
+    },
+    {
+      "from": "fresh-catch",
       "to": "overlap"
     },
     {
       "from": "fresh-catch",
+      "to": "paf-desk"
+    },
+    {
+      "from": "fresh-catch",
       "to": "pantryguard-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "partsloop"
     },
     {
       "from": "fresh-catch",
@@ -7882,6 +7963,14 @@
     {
       "from": "fresh-catch",
       "to": "registry-reader"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "repairlink"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "replication-desk"
     },
     {
       "from": "fresh-catch",
@@ -7953,7 +8042,15 @@
     },
     {
       "from": "fresh-catch",
+      "to": "strategy-shelf-demo"
+    },
+    {
+      "from": "fresh-catch",
       "to": "svitlo-planner"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "tally-house-guild-street-arbiter"
     },
     {
       "from": "fresh-catch",
@@ -7998,6 +8095,10 @@
     {
       "from": "fresh-catch",
       "to": "voiceloom"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "wage-floor"
     },
     {
       "from": "fresh-catch",
