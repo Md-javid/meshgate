@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-16T14:18:19.862Z",
+  "generatedAt": "2026-12-17T09:43:55.052Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
     "sites": 166,
     "audited": 166,
-    "loadable": 155,
+    "loadable": 156,
     "averageScore": 96,
-    "edges": 265,
+    "edges": 266,
     "externalLinks": 71
   },
   "checkStats": {
@@ -47,19 +47,19 @@
       "fail": 4
     },
     "T1.3": {
-      "pass": 155,
+      "pass": 156,
       "warn": 0,
-      "fail": 11
+      "fail": 10
     },
     "T1.4": {
-      "pass": 122,
-      "warn": 36,
-      "fail": 8
+      "pass": 121,
+      "warn": 38,
+      "fail": 7
     },
     "T1.5": {
-      "pass": 151,
+      "pass": 152,
       "warn": 7,
-      "fail": 8
+      "fail": 7
     },
     "T2.1": {
       "pass": 161,
@@ -1131,12 +1131,12 @@
         {
           "id": "T1.3",
           "status": "fail",
-          "detail": "\"rayo_search\" references unknown agent, tool or link \"chosen_agent\""
+          "detail": "\"rayo_search\" references unknown agent, tool or link \"chosen_agent\"; \"compare_desk\" references unknown agent, tool or link \"site_1\"; \"compare_desk\" references u"
         },
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_search_agentic_web, website_get_network_report, website_get_index_info"
+          "detail": "Incomplete: website_search_agentic_web, website_get_network_report, website_get_index_info, website_line_up_sites"
         }
       ],
       "checks": {
@@ -1156,7 +1156,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 4,
+      "agents": 6,
       "error": null,
       "links": 0
     },
@@ -5256,20 +5256,26 @@
       "siteUrl": "https://momo-proof-oaw.vercel.app/",
       "agentUrl": "https://momo-proof-oaw.vercel.app/momo_proof.network.json",
       "networkUrl": "https://momo-proof-oaw.vercel.app/momo_proof",
-      "score": 100,
+      "score": 96,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 15,
-        "warn": 0,
+        "pass": 14,
+        "warn": 1,
         "fail": 0
       },
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_proof_state, website_get_approved_summary, website_evaluate_borrower_offer, website_accept_offer"
+        }
+      ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
-        "T1.4": "pass",
+        "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
@@ -5282,7 +5288,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 3,
+      "agents": 7,
       "error": null,
       "links": 1
     },
@@ -5294,20 +5300,26 @@
       "siteUrl": "https://demo-lender-oaw.vercel.app/",
       "agentUrl": "https://demo-lender-oaw.vercel.app/demo_lender.network.json",
       "networkUrl": "https://demo-lender-oaw.vercel.app/demo_lender",
-      "score": 100,
+      "score": 96,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 15,
-        "warn": 0,
+        "pass": 14,
+        "warn": 1,
         "fail": 0
       },
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_lender_rules, website_calculate_loan_offer, website_evaluate_counter_offer, website_issue_offer_letter"
+        }
+      ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
-        "T1.4": "pass",
+        "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
@@ -5320,18 +5332,18 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 2,
+      "agents": 6,
       "error": null,
       "links": 1
     },
     {
-      "slug": "hydrogrid-open-agentic-desk",
-      "name": "HydroGrid Open Agentic Desk",
+      "slug": "floodveya-open-agentic-desk",
+      "name": "FloodVeya Open Agentic Desk",
       "description": "Read-only synthetic disaster-exercise intelligence: browser-executed agent network with four grounded public actions, deterministic route comparisons and consent-gated evidence review on a separate origin. Visitor-owned model key required.",
       "team": "MANU BHARADWAJ B N (Manu577228)",
-      "siteUrl": "https://hydrogrid-agentic-desk.vercel.app/",
-      "agentUrl": "https://hydrogrid-agentic-desk.vercel.app/hydrogrid.network.json",
-      "networkUrl": "https://hydrogrid-agentic-desk.vercel.app/hydrogrid",
+      "siteUrl": "https://floodveya-agentic-desk.vercel.app/",
+      "agentUrl": "https://floodveya-agentic-desk.vercel.app/floodveya.network.json",
+      "networkUrl": "https://floodveya-agentic-desk.vercel.app/floodveya",
       "score": 88,
       "grade": "D",
       "loadable": true,
@@ -5983,7 +5995,7 @@
       },
       "agents": 8,
       "error": null,
-      "links": 152
+      "links": 151
     },
     {
       "slug": "lotus-family-clinic",
@@ -6570,37 +6582,21 @@
       "siteUrl": "https://jm-03.github.io/mandate-desk/",
       "agentUrl": "https://jm-03.github.io/mandate-desk/mandate_desk.network.json",
       "networkUrl": "https://jm-03.github.io/mandate-desk/mandate_desk",
-      "score": 74,
-      "grade": "C",
-      "loadable": false,
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
       "summary": {
-        "pass": 12,
+        "pass": 15,
         "warn": 0,
-        "fail": 3
+        "fail": 0
       },
-      "gaps": [
-        {
-          "id": "T1.3",
-          "status": "fail",
-          "detail": "network declares no agents in \"tools\""
-        },
-        {
-          "id": "T1.4",
-          "status": "fail",
-          "detail": "Not evaluated: network unavailable"
-        },
-        {
-          "id": "T1.5",
-          "status": "fail",
-          "detail": "links.json must have \"version\" and a \"networks\" object"
-        }
-      ],
+      "gaps": [],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "fail",
-        "T1.4": "fail",
-        "T1.5": "fail",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
@@ -6612,9 +6608,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 0,
+      "agents": 2,
       "error": null,
-      "links": 0
+      "links": 2
     },
     {
       "slug": "agenticmesh",
@@ -7726,6 +7722,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "floodveya-open-agentic-desk"
+    },
+    {
+      "from": "fresh-catch",
       "to": "forge-arena"
     },
     {
@@ -7758,10 +7758,6 @@
     },
     {
       "from": "fresh-catch",
-      "to": "hydrogrid-open-agentic-desk"
-    },
-    {
-      "from": "fresh-catch",
       "to": "invoice-desk"
     },
     {
@@ -7775,10 +7771,6 @@
     {
       "from": "fresh-catch",
       "to": "kestrel-powder-co-lot-trace-chain"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "keycheck"
     },
     {
       "from": "fresh-catch",
@@ -8135,6 +8127,14 @@
     {
       "from": "paf-desk",
       "to": "wage-floor"
+    },
+    {
+      "from": "mandate-desk",
+      "to": "metropass-experiences"
+    },
+    {
+      "from": "mandate-desk",
+      "to": "cityglide-autonomous-fleet"
     },
     {
       "from": "agenticmesh",
