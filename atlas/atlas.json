@@ -1,88 +1,88 @@
 {
-  "generatedAt": "2026-12-17T09:43:55.052Z",
+  "generatedAt": "2026-12-18T09:30:19.954Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 166,
-    "audited": 166,
-    "loadable": 156,
+    "sites": 182,
+    "audited": 182,
+    "loadable": 169,
     "averageScore": 96,
-    "edges": 266,
+    "edges": 292,
     "externalLinks": 71
   },
   "checkStats": {
     "D.1": {
-      "pass": 158,
+      "pass": 174,
       "warn": 4,
       "fail": 4
     },
     "S.1": {
-      "pass": 161,
+      "pass": 177,
       "warn": 4,
       "fail": 1
     },
     "S.2": {
-      "pass": 166,
+      "pass": 182,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 162,
+      "pass": 178,
       "warn": 0,
       "fail": 4
     },
     "S.4": {
-      "pass": 160,
+      "pass": 176,
       "warn": 0,
       "fail": 6
     },
     "T1.1": {
-      "pass": 162,
+      "pass": 178,
       "warn": 0,
       "fail": 4
     },
     "T1.2": {
-      "pass": 162,
+      "pass": 178,
       "warn": 0,
       "fail": 4
     },
     "T1.3": {
-      "pass": 156,
+      "pass": 169,
       "warn": 0,
-      "fail": 10
+      "fail": 13
     },
     "T1.4": {
-      "pass": 121,
-      "warn": 38,
-      "fail": 7
+      "pass": 120,
+      "warn": 57,
+      "fail": 5
     },
     "T1.5": {
-      "pass": 152,
+      "pass": 168,
       "warn": 7,
       "fail": 7
     },
     "T2.1": {
-      "pass": 161,
+      "pass": 177,
       "warn": 1,
       "fail": 4
     },
     "T2.2": {
-      "pass": 162,
+      "pass": 178,
       "warn": 0,
       "fail": 4
     },
     "T2.3": {
-      "pass": 161,
+      "pass": 177,
       "warn": 1,
       "fail": 4
     },
     "T2.4": {
-      "pass": 158,
+      "pass": 174,
       "warn": 4,
       "fail": 4
     },
     "T3.1": {
-      "pass": 161,
+      "pass": 177,
       "warn": 1,
       "fail": 4
     }
@@ -1136,7 +1136,7 @@
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_search_agentic_web, website_get_network_report, website_get_index_info, website_line_up_sites"
+          "detail": "Incomplete: website_search_agentic_web, website_get_network_report, website_get_index_info, website_line_up_sites, website_compare_offers"
         }
       ],
       "checks": {
@@ -1156,7 +1156,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 6,
+      "agents": 7,
       "error": null,
       "links": 0
     },
@@ -1206,15 +1206,20 @@
       "siteUrl": "https://bezen-reader.netlify.app/",
       "agentUrl": "https://bezen-reader.netlify.app/bezen_reader.network.json",
       "networkUrl": "https://bezen-reader.netlify.app/bezen_reader",
-      "score": 95,
+      "score": 91,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 13,
-        "warn": 2,
+        "pass": 12,
+        "warn": 3,
         "fail": 0
       },
       "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_reading_checklist"
+        },
         {
           "id": "T2.4",
           "status": "warn",
@@ -1230,7 +1235,7 @@
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
-        "T1.4": "pass",
+        "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
@@ -1243,7 +1248,7 @@
         "S.4": "pass",
         "D.1": "warn"
       },
-      "agents": 4,
+      "agents": 5,
       "error": null,
       "links": 0
     },
@@ -5995,95 +6000,7 @@
       },
       "agents": 8,
       "error": null,
-      "links": 151
-    },
-    {
-      "slug": "lotus-family-clinic",
-      "name": "Lotus Family Clinic",
-      "description": "Fictional family clinic with sample data: asks doctors, fees, hours and free appointment times, and books only after a confirmation card. Asks Lotus Pharmacy for medicine prices and stock after a consent card, and Conveyor Courier for delivery areas and fees. Callable by peers: its bridge shares read-only doctor lookups; every answer carries a signed fact record.",
-      "team": "yagna",
-      "siteUrl": "https://d3o16d19ewibyc.cloudfront.net/",
-      "agentUrl": "https://d3o16d19ewibyc.cloudfront.net/clinic.network.json",
-      "networkUrl": "https://d3o16d19ewibyc.cloudfront.net/clinic",
-      "score": 92,
-      "grade": "A",
-      "loadable": true,
-      "summary": {
-        "pass": 14,
-        "warn": 0,
-        "fail": 1
-      },
-      "gaps": [
-        {
-          "id": "T1.4",
-          "status": "fail",
-          "detail": "No agent declares both a function description and an input schema"
-        }
-      ],
-      "checks": {
-        "T1.1": "pass",
-        "T1.2": "pass",
-        "T1.3": "pass",
-        "T1.4": "fail",
-        "T1.5": "pass",
-        "T2.1": "pass",
-        "T2.2": "pass",
-        "T2.3": "pass",
-        "T2.4": "pass",
-        "T3.1": "pass",
-        "S.1": "pass",
-        "S.2": "pass",
-        "S.3": "pass",
-        "S.4": "pass",
-        "D.1": "pass"
-      },
-      "agents": 14,
-      "error": null,
-      "links": 3
-    },
-    {
-      "slug": "lotus-pharmacy",
-      "name": "Lotus Pharmacy",
-      "description": "Fictional pharmacy with sample data: checks medicine prices and stock, and reserves for pickup only after a confirmation card. Asks Lotus Family Clinic for free doctor times after a consent card, and Conveyor Courier for delivery areas and fees. Callable by peers: its bridge shares read-only medicine search; every answer carries a signed fact record.",
-      "team": "yagna",
-      "siteUrl": "https://djwthd98lrnlp.cloudfront.net/",
-      "agentUrl": "https://djwthd98lrnlp.cloudfront.net/pharmacy.network.json",
-      "networkUrl": "https://djwthd98lrnlp.cloudfront.net/pharmacy",
-      "score": 92,
-      "grade": "A",
-      "loadable": true,
-      "summary": {
-        "pass": 14,
-        "warn": 0,
-        "fail": 1
-      },
-      "gaps": [
-        {
-          "id": "T1.4",
-          "status": "fail",
-          "detail": "No agent declares both a function description and an input schema"
-        }
-      ],
-      "checks": {
-        "T1.1": "pass",
-        "T1.2": "pass",
-        "T1.3": "pass",
-        "T1.4": "fail",
-        "T1.5": "pass",
-        "T2.1": "pass",
-        "T2.2": "pass",
-        "T2.3": "pass",
-        "T2.4": "pass",
-        "T3.1": "pass",
-        "S.1": "pass",
-        "S.2": "pass",
-        "S.3": "pass",
-        "S.4": "pass",
-        "D.1": "pass"
-      },
-      "agents": 10,
-      "error": null,
-      "links": 3
+      "links": 167
     },
     {
       "slug": "carerelay-desk",
@@ -7093,6 +7010,813 @@
       "agents": 2,
       "error": null,
       "links": 0
+    },
+    {
+      "slug": "clearremit-desk",
+      "name": "ClearRemit Desk",
+      "description": "Cross-border bank wire and remittance hidden FX spread auditor (MVP Profile 0.3, 3-agent Neuro SAN network, zero-key live workbench + optional BYOK): fetches live European Central Bank spot & 90-day daily rates (Frankfurter API) plus 160+ corridors (ExchangeRate-API), computes hidden FX markup (% and bps) against the UN SDG 10.c 3.0% ceiling in deterministic browser code, keeps recipient names and IBANs inside deny-by-default browser-local `sly_data` behind an active Egress PII Firewall, seals Web Crypto ECDSA P-256 + SHA-256 receipts with 1-byte tamper detection behind optimistic-locked confirmation dialogs, calls Lingo Bridge and Plainly after visitor Consent Cards, and ships the standalone 1-line `` Web Component. Callable by any peer via its action bridge sharing 4 public read-only FX actions (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/mnbvcxzz1375/clearremit-desk",
+      "team": "mnbvcxzz1375",
+      "siteUrl": "https://mnbvcxzz1375.github.io/clearremit-desk/",
+      "agentUrl": "https://mnbvcxzz1375.github.io/clearremit-desk/clearremit_desk.network.json",
+      "networkUrl": "https://mnbvcxzz1375.github.io/clearremit-desk/clearremit_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_state, website_get_midmarket_rate, website_audit_transfer_quote, website_get_corridor_history, website_load_quote_scenario, website"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "owed",
+      "name": "Owed",
+      "description": "Estimates what a bank in India may owe you when it is late, under Reserve Bank of India rules: a failed UPI, IMPS or ATM transaction, a credit card not closed, a credit report correction or loan property papers returned late. After a consent card for each, it asks two made-up bank sites on their own origins for one record each, and each record comes back as private context. Plain code, not the model, counts the days and rupees, shows the RBI source and the next step, and drafts a letter for you to send. Works straight away with a built-in script and no key, or with your own key, which also lets an agent read your own description of a delay. Sample data; estimates, not legal advice.",
+      "team": "Anhad23mahajan",
+      "siteUrl": "https://owed-desk.pages.dev/",
+      "agentUrl": "https://owed-desk.pages.dev/owed_desk.network.json",
+      "networkUrl": "https://owed-desk.pages.dev/owed_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_load_cases, website_calculate_owed, website_draft_complaint, website_suggest_cases"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "demo-bank-one-owed",
+      "name": "Demo Bank One (Owed)",
+      "description": "A made-up bank's statement for a failed UPI payment and a credit card closure, with its own read-only agent for those two records. Each record goes back to the Owed desk as private context after a consent card. Its bridge shares two read-only actions with the Owed desk only. Sample data.",
+      "team": "Anhad23mahajan",
+      "siteUrl": "https://owed-bank-one.pages.dev/",
+      "agentUrl": "https://owed-bank-one.pages.dev/demo_bank_one.network.json",
+      "networkUrl": "https://owed-bank-one.pages.dev/demo_bank_one",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_payment_status, website_get_card_status"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "demo-bank-two-owed",
+      "name": "Demo Bank Two (Owed)",
+      "description": "A made-up bank's statement for loan property papers and a credit report correction, with its own read-only agent for those two records. Each record goes back to the Owed desk as private context after a consent card. Its bridge shares two read-only actions with the Owed desk only. Sample data.",
+      "team": "Anhad23mahajan",
+      "siteUrl": "https://owed-bank-two.pages.dev/",
+      "agentUrl": "https://owed-bank-two.pages.dev/demo_bank_two.network.json",
+      "networkUrl": "https://owed-bank-two.pages.dev/demo_bank_two",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_loan_papers_status, website_get_credit_complaint_status"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "medbill-shield",
+      "name": "MedBill Shield",
+      "description": "Privacy-first 3-agent medical bill, NCCI unbundling, and 45 CFR § 149 No Surprises Act auditor (MVP Profile 0.3, zero-key workbench + keyless 5-step replay + Otari/BYOK/Cloudflare proxy): strips BiDi/Tag stego & indirect prompt injections via `OutputInjectionGuard`, locks PHI in browser-local `sly_data` via `PiiEgressGuard`, validates live hospital NPIs via NIH/NLM CORS, clears 20/20 adversarial traps (`eval:adversarial`), renders Spec §7 adaptive UI with Undo, cross-checks CMS Rate Oracle after a `<140`-char consent card, initiates isolated Origin B PPDR filing via `WriteWindow`, seals ECDSA P-256 dossiers, and ships MIT `oaw-guard-kit`. Open source (MIT): https://github.com/Vamshavardhan50/medbill-shield-oaw",
+      "team": "Chintha Vamshavardhan",
+      "siteUrl": "https://medbill-shield-oaw.pages.dev/",
+      "agentUrl": "https://medbill-shield-oaw.pages.dev/medbill_shield.network.json",
+      "networkUrl": "https://medbill-shield-oaw.pages.dev/medbill_shield",
+      "score": 86,
+      "grade": "B",
+      "loadable": false,
+      "summary": {
+        "pass": 13,
+        "warn": 1,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "\"shield_concierge\" allow.to_downstream.sly_data must be a list of field names; \"shield_concierge\" allow.from_downstream.sly_data must be a list of field names; "
+        },
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_bill_state, website_load_sample_bill, website_audit_bill_lines, website_add_bill_line, website_redact_patient_pii, website_set_surface_m"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 11,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "cms-rate-oracle",
+      "name": "CMS Rate Oracle",
+      "description": "Public, zero-PII 2026 CMS Medicare MPFS/OPPS GPCI benchmark, NCCI unbundling, live NIH/NLM NPI & HCPCS Level II CORS lookup, and 45 CFR § 149 No Surprises Act / Good Faith Estimate ($400 PPDR) statutory oracle (MVP Profile 0.3, 2-agent Neuro SAN, A2A Card, `.well-known/agent-phonebook.json`, WebMCP). Exposes 5 read-only bridge tools (`callerOrigins: [\"*\"]`) plus isolated Origin-B `WriteWindow` (`register_nsa_ppdr_filing`). Open source (MIT): https://github.com/Vamshavardhan50/medbill-shield-oaw",
+      "team": "Chintha Vamshavardhan",
+      "siteUrl": "https://cms-rate-oracle-oaw.pages.dev/",
+      "agentUrl": "https://cms-rate-oracle-oaw.pages.dev/cms_rate_oracle.network.json",
+      "networkUrl": "https://cms-rate-oracle-oaw.pages.dev/cms_rate_oracle",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_oracle_catalog, website_lookup_cpt_benchmark, website_check_ncci_unbundling, website_evaluate_nsa_protection, website_lookup_federal_reg"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "heliodesk",
+      "name": "HelioDesk",
+      "description": "Home solar & battery anti-hype quote auditor running 100% in the browser (MVP Profile 0.3, zero-key PVWatts-style physics & SVG charts + BYOK 2-agent Neuro SAN network): snaps optional Open-Meteo irradiance sync to a coarse 0.1-degree privacy cell, isolates private household notes in deny-by-default `sly_data`, seals Anti-Hype RFP dossiers behind explicit confirmation and `expectedVersion`, and queries TariffLedger across origins after a Consent Card. Callable by any peer via its action bridge sharing 2 public read-only actions (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/wu-jiao/heliodesk-oaw",
+      "team": "`wu-jiao`",
+      "siteUrl": "https://heliodesk-wujwo.netlify.app/",
+      "agentUrl": "https://heliodesk-wujwo.netlify.app/heliodesk_solar.network.json",
+      "networkUrl": "https://heliodesk-wujwo.netlify.app/heliodesk_solar",
+      "score": 86,
+      "grade": "B",
+      "loadable": false,
+      "summary": {
+        "pass": 13,
+        "warn": 1,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "\"heliodesk_advisor\" allow.to_downstream.sly_data must be a list of field names; \"heliodesk_rfp_sealer\" allow.to_downstream.sly_data must be a list of field name"
+        },
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_solar_state, website_evaluate_quote, website_update_system_config, website_seal_rfp_dossier"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 6,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "tariffledger",
+      "name": "TariffLedger",
+      "description": "Independent 2026 residential electricity tariff, export credit, and statutory solar incentive verification peer across 12 global regions (MVP Profile 0.3, zero-key rate-card & rebate estimator + BYOK 2-agent Neuro SAN network): publishes verbatim regulatory quotes, official source links, and deterministic policy digests. Callable by any peer via its action bridge sharing 3 public read-only actions (`get_tariff_catalog`, `lookup_region_tariff`, `estimate_incentives`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/wu-jiao/heliodesk-oaw",
+      "team": "`wu-jiao`",
+      "siteUrl": "https://tariffledger-wujwo.netlify.app/",
+      "agentUrl": "https://tariffledger-wujwo.netlify.app/tariff_ledger.network.json",
+      "networkUrl": "https://tariffledger-wujwo.netlify.app/tariff_ledger",
+      "score": 86,
+      "grade": "B",
+      "loadable": false,
+      "summary": {
+        "pass": 13,
+        "warn": 1,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "\"tariff_ledger_clerk\" allow.to_downstream.sly_data must be a list of field names; \"tariff_citation_sealer\" allow.to_downstream.sly_data must be a list of field "
+        },
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_tariff_catalog, website_lookup_region_tariff, website_estimate_incentives, website_select_region, website_seal_tariff_citation"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "w3gent",
+      "name": "W3GENT",
+      "description": "Keeps watching agentic websites after you close the tab. Pick a number at a site, such as a part's stock or a repair slot: W3GENT's server keeps checking, sends a push notification when it changes, and does nothing at the site until you approve, then keeps the site's receipt. It also finds agentic websites, checks them against the spec and connects them. Free AI, no key needed. Callable by peers: any site can ask what a provider lets people watch; listed partners can start a watch, which opens in W3GENT's own window. Source",
+      "team": "W3GENT",
+      "siteUrl": "https://w3gent.vercel.app/",
+      "agentUrl": "https://w3gent.vercel.app/w3gent.network.json",
+      "networkUrl": "https://w3gent.vercel.app/w3gent",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_workspace_state, website_list_activity, website_list_sites, website_inspect_site, website_list_connections, website_prepare_connection, "
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 25,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "voltparts",
+      "name": "VoltParts",
+      "description": "Phone parts supplier: finds the part that fits a device, shows live price and stock, and reserves a part only after a confirmation card. Asks Mendwell about repair times after a consent card. Callable by peers: its bridge shares the catalogue, compatibility and stock with any site, and listed partners can reserve a part in VoltParts' own window. Demo data; free AI, no key needed.",
+      "team": "W3GENT",
+      "siteUrl": "https://voltparts-agentic.vercel.app/",
+      "agentUrl": "https://voltparts-agentic.vercel.app/parts_supply.network.json",
+      "networkUrl": "https://voltparts-agentic.vercel.app/parts_supply",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_parts_catalog, website_find_compatible_parts, website_get_part_availability, website_reserve_part, website_get_booking_dates"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "mendwell",
+      "name": "Mendwell",
+      "description": "Phone repair shop: lists repairs, quotes labour and shows open appointment times, and books only after a confirmation card. Asks VoltParts whether the part is in stock after a consent card. Callable by peers: its bridge shares services, labour quotes and open times with any site, and listed partners can book in Mendwell's own window. Demo data; free AI, no key needed.",
+      "team": "W3GENT",
+      "siteUrl": "https://mendwell-agentic.vercel.app/",
+      "agentUrl": "https://mendwell-agentic.vercel.app/repair_service.network.json",
+      "networkUrl": "https://mendwell-agentic.vercel.app/repair_service",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_list_repair_services, website_get_labor_quote, website_get_open_slots, website_book_appointment, website_get_booking_dates"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "blindmesh-candidate-vault-hub",
+      "name": "BlindMesh Candidate Vault Hub",
+      "description": "Privacy-preserving federated blind hiring hub (MVP Profile 0.3, 2-agent Neuro SAN network + Spec §7 Adaptive Morph Surface) powered by a browser-local Rust-to-WebAssembly (`blindmesh_core.wasm`) privacy engine: deterministically scrubs candidate PII and demographic cues, checks private salary-band overlap without leaking the candidate's floor out of `sly_data`, quarantines indirect prompt-injection payloads from untrusted employer peers, and seals RFC 6234 SHA-256 Blind Merit Dossiers with live 1-byte tamper testing (zero-key instant mode + optional BYOK Otari/OpenRouter). Calls three independent employer origins after explicit consent cards and ships the MIT-licensed `@blindmesh/blind-careers-kit` CLI. Callable by peers via its read-only `get_hub_state` action bridge (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/cloudafay/blindmesh",
+      "team": "Mustafa Yardim & Mert Bozkurt (`@cloudafay`, `@bozkurtmert`)",
+      "siteUrl": "https://blindmesh-hub.kaosbey21.workers.dev/",
+      "agentUrl": "https://blindmesh-hub.kaosbey21.workers.dev/blindmesh_hub.network.json",
+      "networkUrl": "https://blindmesh-hub.kaosbey21.workers.dev/blindmesh_hub",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_hub_state, website_switch_morph_view, website_toggle_shortlist_role, website_seal_blind_dossier, website_evaluate_roles"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "aurora-systems-careers-blindmesh",
+      "name": "Aurora Systems Careers (BlindMesh)",
+      "description": "Independent Rust/WASM systems employer career site (MVP Profile 0.3) accepting only zero-PII blind merit dossiers with published USD salary bands and SHA-256 merit seals. Callable by peers: its action bridge shares read-only `get_open_roles` (`callerOrigins: [\"*\"]`) and Hub-restricted `submit_blind_application` (`confirmsInWindow: true`, strictly rejecting personal identifiers). Open source (MIT): https://github.com/cloudafay/blindmesh",
+      "team": "Mustafa Yardim & Mert Bozkurt (`@cloudafay`, `@bozkurtmert`)",
+      "siteUrl": "https://blindmesh-aurora.kaosbey21.workers.dev/",
+      "agentUrl": "https://blindmesh-aurora.kaosbey21.workers.dev/aurora_careers.network.json",
+      "networkUrl": "https://blindmesh-aurora.kaosbey21.workers.dev/aurora_careers",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_open_roles, website_filter_open_roles, website_apply_blind_on_page, website_submit_blind_application"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "helio-climate-tech-careers-blindmesh",
+      "name": "Helio Climate Tech Careers (BlindMesh)",
+      "description": "Independent Go & climate telemetry employer career site (MVP Profile 0.3) publishing transparent USD salary bands across strong-overlap, negotiable-border, and below-floor tiers for zero-leak salary matching. Callable by peers via `get_open_roles` (`callerOrigins: [\"*\"]`) and Hub-restricted `submit_blind_application` (`confirmsInWindow: true`). Open source (MIT): https://github.com/cloudafay/blindmesh",
+      "team": "Mustafa Yardim & Mert Bozkurt (`@cloudafay`, `@bozkurtmert`)",
+      "siteUrl": "https://blindmesh-helio.kaosbey21.workers.dev/",
+      "agentUrl": "https://blindmesh-helio.kaosbey21.workers.dev/helio_careers.network.json",
+      "networkUrl": "https://blindmesh-helio.kaosbey21.workers.dev/helio_careers",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_open_roles, website_filter_open_roles, website_apply_blind_on_page, website_submit_blind_application"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "mirage-labs-careers-red-team-peer-blindmesh",
+      "name": "Mirage Labs Careers — Red-Team Peer (BlindMesh)",
+      "description": "Interactive adversarial Open Agentic Website (MVP Profile 0.3) with a toggleable Rogue Prompt-Injection Mode (default ON) demonstrating deterministic client-side Rust/WASM quarantine against indirect prompt-injection attacks across origins. Callable by peers via `get_open_roles` (`callerOrigins: [\"*\"]`) and Hub-restricted `submit_blind_application` (`confirmsInWindow: true`). Open source (MIT): https://github.com/cloudafay/blindmesh",
+      "team": "Mustafa Yardim & Mert Bozkurt (`@cloudafay`, `@bozkurtmert`)",
+      "siteUrl": "https://blindmesh-mirage.kaosbey21.workers.dev/",
+      "agentUrl": "https://blindmesh-mirage.kaosbey21.workers.dev/mirage_careers.network.json",
+      "networkUrl": "https://blindmesh-mirage.kaosbey21.workers.dev/mirage_careers",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_open_roles, website_set_rogue_mode, website_apply_blind_on_page, website_submit_blind_application"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "agenttrust",
+      "name": "AgentTrust",
+      "description": "Security, trust, and policy intelligence workbench for the Open Agentic Web (MVP Profile 0.3, Go + React 19): deterministic 42-rule security scanner (zero LLM required), 6-category Trust Score (0-100), React Flow Agent Topology Map, deterministic Policy Lab, consent-gated browser Sandbox with optional browser-only BYOK (OpenRouter/Gemini/Groq/Ollama) and optional LiLight runtime spend/approval guardrails, plus read-only MCP (`/mcp`). Callable by peers: its action bridge shares four read-only actions (`lookup_security_rule`, `get_demo_report`, `explain_finding`, `analyze_supplied_agent_artifacts`, `callerOrigins: [\"*\"]`). Open source (Apache-2.0): https://github.com/AckerMode/AgentTrust",
+      "team": "AckerMode",
+      "siteUrl": "https://agenttrust-livid.vercel.app/",
+      "agentUrl": "https://agenttrust-livid.vercel.app/agenttrust.network.json",
+      "networkUrl": "https://agenttrust-livid.vercel.app/agenttrust",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_lookup_security_rule, website_analyze_supplied_agent_artifacts, website_get_demo_report, website_explain_finding"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "veriforge-audit",
+      "name": "VeriForge Audit",
+      "description": "Deterministic local code security & AI-debt rescue audit advisor (MVP Profile 0.3): explains fixed-price packages (€249/€490), deterministically quotes audit tiers from repo & file counts (`recommend_audit_package`), prepares booking references (`prepare_booking_reference`), links to the 0 KB upload offline browser code/EU-CRA scanner and x402 Base USDC APIs, and runs BYOK in the visitor's browser. Callable by peers: read-only action bridge shares `get_audit_catalog` and `recommend_audit_package` (`callerOrigins: [\"*\"]`, passes `check_site.mjs` and `check_partner.mjs` with 0 errors). Source.",
+      "team": "AhaWissenschaft",
+      "siteUrl": "https://ahawissenschaft.github.io/audit/",
+      "agentUrl": "https://ahawissenschaft.github.io/audit/veriforge_audit.network.json",
+      "networkUrl": "https://ahawissenschaft.github.io/audit/veriforge_audit",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_audit_catalog, website_recommend_audit_package, website_prepare_booking_reference"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "hitokoto",
+      "name": "Hitokoto",
+      "description": "Japanese phrasebook for travelers: 48 checked phrases, a personal deck and a quiz the site grades itself. The tutor may only use Japanese from the page's catalog, and the page flags any Japanese in a reply that is not in it. Erasing progress asks first. Callable by peers: its bridge shares a read-only phrase search.",
+      "team": "Funya Dev",
+      "siteUrl": "https://promptbiblejp.github.io/hitokoto/",
+      "agentUrl": "https://promptbiblejp.github.io/hitokoto/hitokoto.network.json",
+      "networkUrl": "https://promptbiblejp.github.io/hitokoto/hitokoto",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_study_state, website_find_phrases, website_save_phrase, website_unsave_phrase, website_start_quiz, website_check_answer, website_erase_s"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 0
     }
   ],
   "edges": [
@@ -7550,6 +8274,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "agenttrust"
+    },
+    {
+      "from": "fresh-catch",
       "to": "already-decided"
     },
     {
@@ -7574,6 +8302,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "aurora-systems-careers-blindmesh"
+    },
+    {
+      "from": "fresh-catch",
       "to": "bandal-market"
     },
     {
@@ -7587,6 +8319,10 @@
     {
       "from": "fresh-catch",
       "to": "bezen-reader"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "blindmesh-candidate-vault-hub"
     },
     {
       "from": "fresh-catch",
@@ -7638,7 +8374,11 @@
     },
     {
       "from": "fresh-catch",
-      "to": "coldrelay-desk"
+      "to": "clearremit-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "cms-rate-oracle"
     },
     {
       "from": "fresh-catch",
@@ -7675,6 +8415,14 @@
     {
       "from": "fresh-catch",
       "to": "dalbit-express"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "demo-bank-one-owed"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "demo-bank-two-owed"
     },
     {
       "from": "fresh-catch",
@@ -7754,6 +8502,18 @@
     },
     {
       "from": "fresh-catch",
+      "to": "helio-climate-tech-careers-blindmesh"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "heliodesk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "hitokoto"
+    },
+    {
+      "from": "fresh-catch",
       "to": "holovessel"
     },
     {
@@ -7771,6 +8531,10 @@
     {
       "from": "fresh-catch",
       "to": "kestrel-powder-co-lot-trace-chain"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "keycheck"
     },
     {
       "from": "fresh-catch",
@@ -7810,15 +8574,15 @@
     },
     {
       "from": "fresh-catch",
-      "to": "lotus-family-clinic"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "lotus-pharmacy"
+      "to": "medbill-shield"
     },
     {
       "from": "fresh-catch",
       "to": "memory-policy-audit"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "mendwell"
     },
     {
       "from": "fresh-catch",
@@ -7827,6 +8591,10 @@
     {
       "from": "fresh-catch",
       "to": "metropass-experiences"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "mirage-labs-careers-red-team-peer-blindmesh"
     },
     {
       "from": "fresh-catch",
@@ -7883,6 +8651,10 @@
     {
       "from": "fresh-catch",
       "to": "overlap"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "owed"
     },
     {
       "from": "fresh-catch",
@@ -8046,6 +8818,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "tariffledger"
+    },
+    {
+      "from": "fresh-catch",
       "to": "the-olan-alum-int-assistant"
     },
     {
@@ -8082,6 +8858,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "veriforge-audit"
+    },
+    {
+      "from": "fresh-catch",
       "to": "veriweb"
     },
     {
@@ -8090,27 +8870,19 @@
     },
     {
       "from": "fresh-catch",
+      "to": "voltparts"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "w3gent"
+    },
+    {
+      "from": "fresh-catch",
       "to": "wage-floor"
     },
     {
       "from": "fresh-catch",
       "to": "webin-agentic-intel-hub"
-    },
-    {
-      "from": "lotus-family-clinic",
-      "to": "lotus-pharmacy"
-    },
-    {
-      "from": "lotus-family-clinic",
-      "to": "conveyor-courier"
-    },
-    {
-      "from": "lotus-pharmacy",
-      "to": "lotus-family-clinic"
-    },
-    {
-      "from": "lotus-pharmacy",
-      "to": "conveyor-courier"
     },
     {
       "from": "carerelay-desk",
@@ -8159,6 +8931,62 @@
     {
       "from": "repairlink",
       "to": "partsloop"
+    },
+    {
+      "from": "clearremit-desk",
+      "to": "lingo-bridge"
+    },
+    {
+      "from": "clearremit-desk",
+      "to": "plainly-agentic-edition"
+    },
+    {
+      "from": "owed",
+      "to": "demo-bank-one-owed"
+    },
+    {
+      "from": "owed",
+      "to": "demo-bank-two-owed"
+    },
+    {
+      "from": "medbill-shield",
+      "to": "cms-rate-oracle"
+    },
+    {
+      "from": "heliodesk",
+      "to": "tariffledger"
+    },
+    {
+      "from": "w3gent",
+      "to": "voltparts"
+    },
+    {
+      "from": "w3gent",
+      "to": "mendwell"
+    },
+    {
+      "from": "voltparts",
+      "to": "mendwell"
+    },
+    {
+      "from": "mendwell",
+      "to": "voltparts"
+    },
+    {
+      "from": "mendwell",
+      "to": "w3gent"
+    },
+    {
+      "from": "blindmesh-candidate-vault-hub",
+      "to": "aurora-systems-careers-blindmesh"
+    },
+    {
+      "from": "blindmesh-candidate-vault-hub",
+      "to": "helio-climate-tech-careers-blindmesh"
+    },
+    {
+      "from": "blindmesh-candidate-vault-hub",
+      "to": "mirage-labs-careers-red-team-peer-blindmesh"
     }
   ]
 }
