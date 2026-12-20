@@ -1,90 +1,90 @@
 {
-  "generatedAt": "2026-12-19T09:08:23.052Z",
+  "generatedAt": "2026-12-20T09:18:09.950Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 191,
-    "audited": 191,
-    "loadable": 179,
-    "averageScore": 96,
-    "edges": 301,
+    "sites": 202,
+    "audited": 202,
+    "loadable": 187,
+    "averageScore": 95,
+    "edges": 319,
     "externalLinks": 78
   },
   "checkStats": {
     "D.1": {
-      "pass": 184,
-      "warn": 4,
-      "fail": 3
+      "pass": 191,
+      "warn": 6,
+      "fail": 5
     },
     "S.1": {
-      "pass": 187,
-      "warn": 3,
+      "pass": 196,
+      "warn": 5,
       "fail": 1
     },
     "S.2": {
-      "pass": 191,
+      "pass": 202,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 188,
-      "warn": 0,
-      "fail": 3
-    },
-    "S.4": {
-      "pass": 186,
+      "pass": 197,
       "warn": 0,
       "fail": 5
     },
-    "T1.1": {
-      "pass": 188,
+    "S.4": {
+      "pass": 194,
       "warn": 0,
-      "fail": 3
+      "fail": 8
+    },
+    "T1.1": {
+      "pass": 197,
+      "warn": 0,
+      "fail": 5
     },
     "T1.2": {
-      "pass": 188,
+      "pass": 197,
       "warn": 0,
-      "fail": 3
+      "fail": 5
     },
     "T1.3": {
-      "pass": 179,
+      "pass": 187,
       "warn": 0,
-      "fail": 12
+      "fail": 15
     },
     "T1.4": {
-      "pass": 120,
-      "warn": 67,
-      "fail": 4
-    },
-    "T1.5": {
-      "pass": 177,
-      "warn": 7,
+      "pass": 121,
+      "warn": 74,
       "fail": 7
     },
-    "T2.1": {
+    "T1.5": {
       "pass": 187,
+      "warn": 7,
+      "fail": 8
+    },
+    "T2.1": {
+      "pass": 196,
       "warn": 1,
-      "fail": 3
+      "fail": 5
     },
     "T2.2": {
-      "pass": 188,
+      "pass": 197,
       "warn": 0,
-      "fail": 3
+      "fail": 5
     },
     "T2.3": {
-      "pass": 187,
+      "pass": 196,
       "warn": 1,
-      "fail": 3
+      "fail": 5
     },
     "T2.4": {
-      "pass": 184,
-      "warn": 4,
-      "fail": 3
+      "pass": 191,
+      "warn": 5,
+      "fail": 6
     },
     "T3.1": {
-      "pass": 187,
+      "pass": 196,
       "warn": 1,
-      "fail": 3
+      "fail": 5
     }
   },
   "sites": [
@@ -1206,24 +1206,19 @@
       "siteUrl": "https://bezen-reader.netlify.app/",
       "agentUrl": "https://bezen-reader.netlify.app/bezen_reader.network.json",
       "networkUrl": "https://bezen-reader.netlify.app/bezen_reader",
-      "score": 83,
-      "grade": "B",
+      "score": 91,
+      "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 11,
+        "pass": 12,
         "warn": 3,
-        "fail": 1
+        "fail": 0
       },
       "gaps": [
         {
           "id": "T1.4",
           "status": "warn",
           "detail": "Incomplete: website_get_reading_checklist"
-        },
-        {
-          "id": "T1.5",
-          "status": "fail",
-          "detail": "links.json: HTTP 500"
         },
         {
           "id": "T2.4",
@@ -1241,7 +1236,7 @@
         "T1.2": "pass",
         "T1.3": "pass",
         "T1.4": "warn",
-        "T1.5": "fail",
+        "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
@@ -3213,20 +3208,26 @@
       "siteUrl": "https://agent-porter-site.vercel.app/",
       "agentUrl": "https://agent-porter-site.vercel.app/agent_porter.network.json",
       "networkUrl": "https://agent-porter-site.vercel.app/agent_porter",
-      "score": 100,
+      "score": 96,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 15,
-        "warn": 0,
+        "pass": 14,
+        "warn": 1,
         "fail": 0
       },
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_porter_state, website_load_example, website_load_github_folder, website_set_input_files, website_undo_input_files, website_set_options, "
+        }
+      ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
-        "T1.4": "pass",
+        "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
@@ -3239,9 +3240,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 1,
+      "agents": 16,
       "error": null,
-      "links": 0
+      "links": 1
     },
     {
       "slug": "sva-open-agentic-web-node",
@@ -3315,35 +3316,106 @@
       "siteUrl": "https://webinstudio-plugins.github.io/recalldesk/",
       "agentUrl": "https://webinstudio-plugins.github.io/recalldesk/recall_desk.network.json",
       "networkUrl": "https://webinstudio-plugins.github.io/recalldesk/recall_desk",
-      "score": 100,
-      "grade": "A",
-      "loadable": true,
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
       "summary": {
-        "pass": 15,
-        "warn": 0,
-        "fail": 0
+        "pass": 1,
+        "warn": 1,
+        "fail": 13
       },
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "HTTP 404"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
+          "status": "warn",
+          "detail": "Same-origin request returned HTTP 404"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        }
+      ],
       "checks": {
-        "T1.1": "pass",
-        "T1.2": "pass",
-        "T1.3": "pass",
-        "T1.4": "pass",
-        "T1.5": "pass",
-        "T2.1": "pass",
-        "T2.2": "pass",
-        "T2.3": "pass",
-        "T2.4": "pass",
-        "T3.1": "pass",
-        "S.1": "pass",
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
         "S.2": "pass",
-        "S.3": "pass",
-        "S.4": "pass",
-        "D.1": "pass"
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
       },
-      "agents": 2,
+      "agents": 0,
       "error": null,
-      "links": 1
+      "links": 0
     },
     {
       "slug": "one-notice",
@@ -5008,41 +5080,106 @@
       "siteUrl": "https://webinstudio-plugins.github.io/webin-agentic-web-hub/",
       "agentUrl": "https://webinstudio-plugins.github.io/webin-agentic-web-hub/webin_intel_hub.network.json",
       "networkUrl": "https://webinstudio-plugins.github.io/webin-agentic-web-hub/webin_intel_hub",
-      "score": 96,
-      "grade": "A",
-      "loadable": true,
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
       "summary": {
-        "pass": 14,
+        "pass": 1,
         "warn": 1,
-        "fail": 0
+        "fail": 13
       },
       "gaps": [
         {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "HTTP 404"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
           "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
           "status": "warn",
-          "detail": "Incomplete: website_get_hub_state, website_save_audit_note, website_seal_audit_dossier, website_fetch_ai_mcp_intel, website_scan_mcp_config, website_fetch_kr_co"
+          "detail": "Same-origin request returned HTTP 404"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
         }
       ],
       "checks": {
-        "T1.1": "pass",
-        "T1.2": "pass",
-        "T1.3": "pass",
-        "T1.4": "warn",
-        "T1.5": "pass",
-        "T2.1": "pass",
-        "T2.2": "pass",
-        "T2.3": "pass",
-        "T2.4": "pass",
-        "T3.1": "pass",
-        "S.1": "pass",
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
         "S.2": "pass",
-        "S.3": "pass",
-        "S.4": "pass",
-        "D.1": "pass"
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
       },
-      "agents": 10,
+      "agents": 0,
       "error": null,
-      "links": 1
+      "links": 0
     },
     {
       "slug": "trido",
@@ -5607,7 +5744,7 @@
       },
       "agents": 1,
       "error": null,
-      "links": 4
+      "links": 3
     },
     {
       "slug": "statuteclock",
@@ -6005,7 +6142,7 @@
       },
       "agents": 8,
       "error": null,
-      "links": 172
+      "links": 184
     },
     {
       "slug": "carerelay-desk",
@@ -7613,39 +7750,59 @@
       "siteUrl": "https://ahawissenschaft.github.io/audit/",
       "agentUrl": "https://ahawissenschaft.github.io/audit/veriforge_audit.network.json",
       "networkUrl": "https://ahawissenschaft.github.io/audit/veriforge_audit",
-      "score": 96,
-      "grade": "A",
-      "loadable": true,
+      "score": 70,
+      "grade": "C",
+      "loadable": false,
       "summary": {
-        "pass": 14,
+        "pass": 10,
         "warn": 1,
-        "fail": 0
+        "fail": 4
       },
       "gaps": [
         {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Network definition: HTTP 404"
+        },
+        {
           "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: network unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: network unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: network unavailable"
+        },
+        {
+          "id": "D.1",
           "status": "warn",
-          "detail": "Incomplete: website_get_audit_catalog, website_recommend_audit_package, website_prepare_booking_reference"
+          "detail": "Has entry description, 4 sample queries; add the rest so agents can choose this network"
         }
       ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "pass",
-        "T1.4": "warn",
+        "T1.3": "fail",
+        "T1.4": "fail",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
-        "T2.4": "pass",
+        "T2.4": "fail",
         "T3.1": "pass",
         "S.1": "pass",
         "S.2": "pass",
         "S.3": "pass",
-        "S.4": "pass",
-        "D.1": "pass"
+        "S.4": "fail",
+        "D.1": "warn"
       },
-      "agents": 4,
+      "agents": 0,
       "error": null,
       "links": 0
     },
@@ -8153,6 +8310,482 @@
       "agents": 4,
       "error": null,
       "links": 0
+    },
+    {
+      "slug": "octopus-chaos-lab",
+      "name": "OCTOPUS Chaos Lab",
+      "description": "Biological homeostasis and chaos-engineering lab for the Open Agentic Web (5-agent Neuro SAN network, zero-key interactive workbench + optional BYOK): injects 6 deterministic faults (budget storm, silent policy flip, corrupt HALT oracle, VBAA prompt-injection escalation, receipt tamper, runaway loop) into 5 browser-local organs (`OctoHeart`, `OctoMetabolism`, `OctoHalt`, `VbaaFirewall`, `agent-receipts/1` WebCrypto SHA-256 chain), enforces a fail-closed HALT kill-switch and confirmation-gated recovery, and audits any public HTTPS agentic site against 8 homeostasis resilience checks. Callable by peers: its action bridge shares three read-only actions (`get_organism_state`, `verify_receipt_chain`, `probe_peer_site`, `callerOrigins: [\"*\"]`; passes `check_site.mjs --scripted-only` and `check_partner.mjs` with 0 errors). Open source (MIT): https://github.com/ari-OCTOPUS/octopus-chaos-lab",
+      "team": "`ari-OCTOPUS`",
+      "siteUrl": "https://ari-octopus.github.io/octopus-chaos-lab/",
+      "agentUrl": "https://ari-octopus.github.io/octopus-chaos-lab/octopus_chaos_lab.network.json",
+      "networkUrl": "https://ari-octopus.github.io/octopus-chaos-lab/octopus_chaos_lab",
+      "score": 91,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 12,
+        "warn": 3,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_organism_state, website_inject_chaos_fault, website_verify_receipt_chain, website_simulate_receipt_tamper, website_probe_peer_site, webs"
+        },
+        {
+          "id": "T2.4",
+          "status": "warn",
+          "detail": "No max_steps; the caller runtime limits apply"
+        },
+        {
+          "id": "D.1",
+          "status": "warn",
+          "detail": "Has entry description, 6 sample queries; add the rest so agents can choose this network"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "warn",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "warn"
+      },
+      "agents": 12,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "ask-the-sender",
+      "name": "Ask the Sender",
+      "description": "Paste a text that claims to be from a company. Code with no AI key compares it with the company's own published contacts and quotes the evidence; a note to AI in the message cannot move the verdict. Then it asks the company's own Sender Desk, loaded from the company's own domain after a consent card, by agent network or with no key through the desk's action bridge. Any peer can call `check_message` and `find_sender` (`callerOrigins: [\"*\"]`). Includes a Sender Desk kit, validator and nightly crawler. MIT: https://github.com/VladimirRadev/ask-the-sender",
+      "team": "Vladimir Radev (`VladimirRadev`)",
+      "siteUrl": "https://ask-the-sender.github.io/",
+      "agentUrl": "https://ask-the-sender.github.io/ask_the_sender.network.json",
+      "networkUrl": "https://ask-the-sender.github.io/ask_the_sender",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "marrow-point-parcel",
+      "name": "Marrow Point Parcel",
+      "description": "Fictional courier (synthetic data) with a Sender Desk built from the Ask the Sender kit. Any peer can call `get_sender_facts`, `check_contact` and `check_reference` (`callerOrigins: [\"*\"]`) to learn whether a link, number or tracking number is really the company's.",
+      "team": "Vladimir Radev (`VladimirRadev`)",
+      "siteUrl": "https://marrow-point-parcel.github.io/",
+      "agentUrl": "https://marrow-point-parcel.github.io/parcel_desk.network.json",
+      "networkUrl": "https://marrow-point-parcel.github.io/parcel_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "marrow-point-savings",
+      "name": "Marrow Point Savings",
+      "description": "Fictional bank (synthetic data) with a Sender Desk built from the Ask the Sender kit. Any peer can call `get_sender_facts`, `check_contact` and `check_notice` (`callerOrigins: [\"*\"]`) to learn whether a link, number or security notice code is really the bank's.",
+      "team": "Vladimir Radev (`VladimirRadev`)",
+      "siteUrl": "https://marrow-point-savings.github.io/",
+      "agentUrl": "https://marrow-point-savings.github.io/savings_desk.network.json",
+      "networkUrl": "https://marrow-point-savings.github.io/savings_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "somali-opportunity-network",
+      "name": "Somali Opportunity Network",
+      "description": "Finds verified scholarships, free online courses, technology programs and programming resources for students and young developers in Somalia. Every record has its official link, sources and verification date, and Somalia eligibility is stated only when a published source says so; otherwise it says \"not stated\". A concierge agent delegates to a researcher that searches, filters and compares the records with the site's read actions; saving to your list asks first. Asks Opportunity Compass for PhD and early-career calls, after a consent card.",
+      "team": "",
+      "siteUrl": "https://somali-opportunity-network.pages.dev/",
+      "agentUrl": "https://somali-opportunity-network.pages.dev/somali_opportunity_network.network.json",
+      "networkUrl": "https://somali-opportunity-network.pages.dev/somali_opportunity_network",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_partner_sites, website_save_opportunity, website_search_opportunities, website_filter_opportunities, website_get_opportunity_details, we"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "fairrelay-coordinator-hub",
+      "name": "FairRelay Coordinator Hub",
+      "description": "Privacy-preserving federated mutual-aid fair-allocation hub (MVP Profile 0.3, 3-agent Neuro SAN, zero-key interactive workbench + BYOK): live Open-Meteo hazard trigger on a 0.1° coarsened privacy cell, deterministic Nash Welfare / Leximin / Pareto solver quantitatively beating Greedy baselines, deny-by-default `sly_data` & BiDi/Unicode-tag injection quarantine, ECDSA P-256 hash-chained receipts with 1-byte tamper detection, and 3-origin consent-gated federation. Ships MIT zero-dep `@fairrelay/fair-alloc`. Open source (MIT): https://github.com/BOTPranav-01/fairrelay",
+      "team": "BOTPranav-01",
+      "siteUrl": "https://fairrelay-hub.pages.dev/",
+      "agentUrl": "https://fairrelay-hub.pages.dev/fairrelay_hub.network.json",
+      "networkUrl": "https://fairrelay-hub.pages.dev/fairrelay_hub",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_hub_state, website_set_scenario, website_set_strategy, website_inspect_privacy, website_seal_dispatch_plan"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "fairrelay-pareto-arbiter",
+      "name": "FairRelay Pareto Arbiter",
+      "description": "Independent public math oracle for the Open Agentic Web (MVP Profile 0.3): benchmarks Greedy, Utilitarian, Leximin, and Nash Welfare fair-allocation plans deterministically and checks reserve/cold-chain constraints. Callable by any site (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/BOTPranav-01/fairrelay",
+      "team": "BOTPranav-01",
+      "siteUrl": "https://fairrelay-arbiter.pages.dev/",
+      "agentUrl": "https://fairrelay-arbiter.pages.dev/fair_arbiter.network.json",
+      "networkUrl": "https://fairrelay-arbiter.pages.dev/fair_arbiter",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_arbiter_state, website_evaluate_fair_split"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "mercy-community-clinic-fairrelay",
+      "name": "Mercy Community Clinic (FairRelay)",
+      "description": "Autonomous health supply peer keeping outpatient insulin reserves strictly inside local `sly_data` while sharing public allocatable stock via its CORS Action Bridge (`callerOrigins: [\"*\"]`). Synthetic demo data. Open source (MIT): https://github.com/BOTPranav-01/fairrelay",
+      "team": "BOTPranav-01",
+      "siteUrl": "https://fairrelay-clinic.pages.dev/",
+      "agentUrl": "https://fairrelay-clinic.pages.dev/mercy_clinic.network.json",
+      "networkUrl": "https://fairrelay-clinic.pages.dev/mercy_clinic",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_clinic_status, website_hold_clinic_lot"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "harbor-aid-co-op-fairrelay",
+      "name": "Harbor Aid Co-op (FairRelay)",
+      "description": "Autonomous cold-chain depot peer with expiry-tracked inventory and a toggleable Rogue Prompt-Injection Trap (BiDi + Unicode tags + system override) for live red-team verification. Synthetic demo data. Open source (MIT): https://github.com/BOTPranav-01/fairrelay",
+      "team": "BOTPranav-01",
+      "siteUrl": "https://fairrelay-coop.pages.dev/",
+      "agentUrl": "https://fairrelay-coop.pages.dev/harbor_coop.network.json",
+      "networkUrl": "https://fairrelay-coop.pages.dev/harbor_coop",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_coop_catalog, website_hold_coop_lot"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "nijama",
+      "name": "Nijama? (நிஜமா?)",
+      "description": "Paste a job offer from WhatsApp or SMS, in Tamil, English or Tanglish, and Nijama says Do not pay, Be careful or Looks fine, and why. Fixed rules in the page decide, not a model, and each reason quotes the message. Phone numbers, emails, UPI IDs and links are hidden before the assistant sees the text. It compares the pay with open jobs on TNJobs, and says what to do next. No AI key needed for the check. Asks TNJobs Pay on a second origin after a consent card; callable by peers: its bridge shares `check_offer_text` with every site.",
+      "team": "mskumar-87",
+      "siteUrl": "https://nijama.tnjobs.site/",
+      "agentUrl": "https://nijama.tnjobs.site/nijama.network.json",
+      "networkUrl": "https://nijama.tnjobs.site/nijama",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_offer_check, website_check_offer_text, website_record_offer_facts"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "tnjobs-pay",
+      "name": "TNJobs Pay",
+      "description": "What jobs in Tamil Nadu really pay: the usual starting and top pay for a kind of work in a district, and a few open jobs, from the open jobs on TNJobs, read again every 30 minutes. Its assistant answers from those figures, in Tamil or English. Callable by peers: its bridge shares `salary_for_work` and `open_jobs` with every site; Nijama asks it after a consent card.",
+      "team": "mskumar-87",
+      "siteUrl": "https://pay.tnjobs.site/",
+      "agentUrl": "https://pay.tnjobs.site/tnjobs_pay.network.json",
+      "networkUrl": "https://pay.tnjobs.site/tnjobs_pay",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_salary_for_work, website_open_jobs"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
     }
   ],
   "edges": [
@@ -8313,8 +8946,8 @@
       "to": "commontable-imf-desk"
     },
     {
-      "from": "recalldesk",
-      "to": "agent-atlas"
+      "from": "agent-porter",
+      "to": "agent-customs"
     },
     {
       "from": "resilient-open-web-concierge",
@@ -8473,10 +9106,6 @@
       "to": "registry-reader"
     },
     {
-      "from": "webin-agentic-intel-hub",
-      "to": "agent-atlas"
-    },
-    {
       "from": "trido",
       "to": "voiceloom"
     },
@@ -8531,10 +9160,6 @@
     {
       "from": "rightsmesh-desk",
       "to": "statuteclock"
-    },
-    {
-      "from": "rightsmesh-desk",
-      "to": "agent-atlas"
     },
     {
       "from": "statuteclock",
@@ -8638,6 +9263,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "ask-the-sender"
+    },
+    {
+      "from": "fresh-catch",
       "to": "aurora-systems-careers-blindmesh"
     },
     {
@@ -8711,6 +9340,10 @@
     {
       "from": "fresh-catch",
       "to": "cms-rate-oracle"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "coastal-asal-supply-depot"
     },
     {
       "from": "fresh-catch",
@@ -8790,6 +9423,14 @@
     },
     {
       "from": "fresh-catch",
+      "to": "fairrelay-coordinator-hub"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "fairrelay-pareto-arbiter"
+    },
+    {
+      "from": "fresh-catch",
       "to": "fixworks"
     },
     {
@@ -8823,6 +9464,10 @@
     {
       "from": "fresh-catch",
       "to": "guild-street"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "harbor-aid-co-op-fairrelay"
     },
     {
       "from": "fresh-catch",
@@ -8910,6 +9555,14 @@
     },
     {
       "from": "fresh-catch",
+      "to": "marrow-point-parcel"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "marrow-point-savings"
+    },
+    {
+      "from": "fresh-catch",
       "to": "medbill-shield"
     },
     {
@@ -8923,6 +9576,10 @@
     {
       "from": "fresh-catch",
       "to": "mendwell"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "mercy-community-clinic-fairrelay"
     },
     {
       "from": "fresh-catch",
@@ -8942,6 +9599,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "mzigo-price-oracle"
+    },
+    {
+      "from": "fresh-catch",
       "to": "nandaseal-trust-studio"
     },
     {
@@ -8950,7 +9611,15 @@
     },
     {
       "from": "fresh-catch",
+      "to": "nijama"
+    },
+    {
+      "from": "fresh-catch",
       "to": "northbar-steel-lot-trace-chain"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "octopus-chaos-lab"
     },
     {
       "from": "fresh-catch",
@@ -9058,10 +9727,6 @@
     },
     {
       "from": "fresh-catch",
-      "to": "recalldesk"
-    },
-    {
-      "from": "fresh-catch",
       "to": "recalled"
     },
     {
@@ -9083,6 +9748,10 @@
     {
       "from": "fresh-catch",
       "to": "retrofit"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "rift-valley-grain-livestock-co-op"
     },
     {
       "from": "fresh-catch",
@@ -9134,7 +9803,15 @@
     },
     {
       "from": "fresh-catch",
+      "to": "sokorelay-procurement-desk"
+    },
+    {
+      "from": "fresh-catch",
       "to": "solarsense-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "somali-opportunity-network"
     },
     {
       "from": "fresh-catch",
@@ -9186,6 +9863,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "tnjobs-pay"
+    },
+    {
+      "from": "fresh-catch",
       "to": "trido"
     },
     {
@@ -9214,10 +9895,6 @@
     },
     {
       "from": "fresh-catch",
-      "to": "veriforge-audit"
-    },
-    {
-      "from": "fresh-catch",
       "to": "veriweb"
     },
     {
@@ -9235,10 +9912,6 @@
     {
       "from": "fresh-catch",
       "to": "wage-floor"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "webin-agentic-intel-hub"
     },
     {
       "from": "carerelay-desk",
@@ -9359,6 +10032,38 @@
     {
       "from": "sokorelay-procurement-desk",
       "to": "coastal-asal-supply-depot"
+    },
+    {
+      "from": "octopus-chaos-lab",
+      "to": "the-open-agentic-web-challenge"
+    },
+    {
+      "from": "ask-the-sender",
+      "to": "marrow-point-parcel"
+    },
+    {
+      "from": "ask-the-sender",
+      "to": "marrow-point-savings"
+    },
+    {
+      "from": "somali-opportunity-network",
+      "to": "opportunity-compass"
+    },
+    {
+      "from": "fairrelay-coordinator-hub",
+      "to": "fairrelay-pareto-arbiter"
+    },
+    {
+      "from": "fairrelay-coordinator-hub",
+      "to": "mercy-community-clinic-fairrelay"
+    },
+    {
+      "from": "fairrelay-coordinator-hub",
+      "to": "harbor-aid-co-op-fairrelay"
+    },
+    {
+      "from": "nijama",
+      "to": "tnjobs-pay"
     }
   ]
 }
