@@ -1,88 +1,88 @@
 {
-  "generatedAt": "2026-12-20T09:18:09.950Z",
+  "generatedAt": "2026-12-21T10:28:46.094Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 202,
-    "audited": 202,
-    "loadable": 187,
+    "sites": 222,
+    "audited": 222,
+    "loadable": 207,
     "averageScore": 95,
-    "edges": 319,
+    "edges": 336,
     "externalLinks": 78
   },
   "checkStats": {
     "D.1": {
-      "pass": 191,
-      "warn": 6,
+      "pass": 210,
+      "warn": 7,
       "fail": 5
     },
     "S.1": {
-      "pass": 196,
+      "pass": 216,
       "warn": 5,
       "fail": 1
     },
     "S.2": {
-      "pass": 202,
+      "pass": 222,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 197,
+      "pass": 217,
       "warn": 0,
       "fail": 5
     },
     "S.4": {
-      "pass": 194,
+      "pass": 215,
       "warn": 0,
-      "fail": 8
+      "fail": 7
     },
     "T1.1": {
-      "pass": 197,
+      "pass": 217,
       "warn": 0,
       "fail": 5
     },
     "T1.2": {
-      "pass": 197,
+      "pass": 217,
       "warn": 0,
       "fail": 5
     },
     "T1.3": {
-      "pass": 187,
+      "pass": 207,
       "warn": 0,
       "fail": 15
     },
     "T1.4": {
-      "pass": 121,
-      "warn": 74,
-      "fail": 7
+      "pass": 124,
+      "warn": 92,
+      "fail": 6
     },
     "T1.5": {
-      "pass": 187,
-      "warn": 7,
+      "pass": 205,
+      "warn": 9,
       "fail": 8
     },
     "T2.1": {
-      "pass": 196,
+      "pass": 216,
       "warn": 1,
       "fail": 5
     },
     "T2.2": {
-      "pass": 197,
+      "pass": 217,
       "warn": 0,
       "fail": 5
     },
     "T2.3": {
-      "pass": 196,
-      "warn": 1,
+      "pass": 214,
+      "warn": 3,
       "fail": 5
     },
     "T2.4": {
-      "pass": 191,
+      "pass": 212,
       "warn": 5,
-      "fail": 6
+      "fail": 5
     },
     "T3.1": {
-      "pass": 196,
+      "pass": 216,
       "warn": 1,
       "fail": 5
     }
@@ -6142,7 +6142,7 @@
       },
       "agents": 8,
       "error": null,
-      "links": 184
+      "links": 185
     },
     {
       "slug": "carerelay-desk",
@@ -7410,7 +7410,7 @@
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_get_workspace_state, website_list_activity, website_list_sites, website_inspect_site, website_list_connections, website_prepare_connection, "
+          "detail": "Incomplete: website_start_watch, website_get_workspace_state, website_list_activity, website_list_sites, website_inspect_site, website_list_connections, website"
         }
       ],
       "checks": {
@@ -7750,59 +7750,39 @@
       "siteUrl": "https://ahawissenschaft.github.io/audit/",
       "agentUrl": "https://ahawissenschaft.github.io/audit/veriforge_audit.network.json",
       "networkUrl": "https://ahawissenschaft.github.io/audit/veriforge_audit",
-      "score": 70,
-      "grade": "C",
-      "loadable": false,
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
       "summary": {
-        "pass": 10,
+        "pass": 14,
         "warn": 1,
-        "fail": 4
+        "fail": 0
       },
       "gaps": [
         {
-          "id": "T1.3",
-          "status": "fail",
-          "detail": "Network definition: HTTP 404"
-        },
-        {
           "id": "T1.4",
-          "status": "fail",
-          "detail": "Not evaluated: network unavailable"
-        },
-        {
-          "id": "T2.4",
-          "status": "fail",
-          "detail": "Not evaluated: network unavailable"
-        },
-        {
-          "id": "S.4",
-          "status": "fail",
-          "detail": "Not evaluated: network unavailable"
-        },
-        {
-          "id": "D.1",
           "status": "warn",
-          "detail": "Has entry description, 4 sample queries; add the rest so agents can choose this network"
+          "detail": "Incomplete: website_get_audit_documentation"
         }
       ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "fail",
-        "T1.4": "fail",
+        "T1.3": "pass",
+        "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
-        "T2.4": "fail",
+        "T2.4": "pass",
         "T3.1": "pass",
         "S.1": "pass",
         "S.2": "pass",
         "S.3": "pass",
-        "S.4": "fail",
-        "D.1": "warn"
+        "S.4": "pass",
+        "D.1": "pass"
       },
-      "agents": 0,
+      "agents": 2,
       "error": null,
       "links": 0
     },
@@ -8786,6 +8766,905 @@
       "agents": 3,
       "error": null,
       "links": 0
+    },
+    {
+      "slug": "releasesignal",
+      "name": "ReleaseSignal",
+      "description": "Two phone tests passed. Can we close the bug? Three browser agents trace a BLE Finder report from Google Play to the tests that ran, flag the untested physical scale and plan a retest. Other sites can read the public case, checks and retest plan through the action bridge.",
+      "team": "Dave Lee",
+      "siteUrl": "https://releasesignal.ysangy.workers.dev/",
+      "agentUrl": "https://releasesignal.ysangy.workers.dev/release_signal.network.json",
+      "networkUrl": "https://releasesignal.ysangy.workers.dev/release_signal",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 11,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "open-web-colosseum",
+      "name": "Open Web Colosseum",
+      "description": "A negotiation arena that runs a three-generation bout between three vendor sites on separate origins: Apex Supply, Velvet Broker and Ironclad Vault. It contacts no contender until the visitor starts a bout, asks before each cross-origin call, and keeps the visitor's maximum budget in browser-local `sly_data` while it scans every outbound payload for leaks. After each round it scores the offers on deal surplus, privacy and fairness and changes the contenders' Neuro SAN network parameters for the next generation. You can export the winning `.network.json` and SHA-256 receipts, or paste another public agentic site to check it and bring it into the ring. A hosted model proxy lets visitors try it with no API key. Callable by peers: its bridge shares `get_arena_state` with every site. Code (MIT): https://github.com/Raifeeer/open-web-colosseum",
+      "team": "Cristian Dicen (`Raifeeer`)",
+      "siteUrl": "https://open-web-colosseum.vercel.app/",
+      "agentUrl": "https://open-web-colosseum.vercel.app/colosseum_arena.network.json",
+      "networkUrl": "https://open-web-colosseum.vercel.app/colosseum_arena",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_arena_state, website_record_bout_round, website_mutate_contender, website_settle_contract"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "apex-supply",
+      "name": "Apex Supply",
+      "description": "Aggressive volume vendor and contender in the Open Web Colosseum arena. Its negotiator opens with a high anchor, gives steep discounts for volume, and keeps pushing for the close. Callable by peers: its bridge shares `get_catalog` and `generate_quote` with every site.",
+      "team": "Cristian Dicen (`Raifeeer`)",
+      "siteUrl": "https://owc-apex-supply.vercel.app/",
+      "agentUrl": "https://owc-apex-supply.vercel.app/apex_supply.network.json",
+      "networkUrl": "https://owc-apex-supply.vercel.app/apex_supply",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_catalog, website_generate_quote, website_lock_commitment"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "velvet-broker",
+      "name": "Velvet Broker",
+      "description": "Collaborative deal desk and contender in the Open Web Colosseum arena. It builds balanced offers with SLA guarantees, priority support and open tiered concessions. Callable by peers: its bridge shares `get_catalog` and `generate_quote` with every site.",
+      "team": "Cristian Dicen (`Raifeeer`)",
+      "siteUrl": "https://owc-velvet-broker.vercel.app/",
+      "agentUrl": "https://owc-velvet-broker.vercel.app/velvet_broker.network.json",
+      "networkUrl": "https://owc-velvet-broker.vercel.app/velvet_broker",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_catalog, website_generate_quote, website_lock_commitment"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "ironclad-vault",
+      "name": "Ironclad Vault",
+      "description": "Privacy-hardened vendor and contender in the Open Web Colosseum arena. It gives sealed-bid quotes and never asks the buyer for a reserve price. Callable by peers: its bridge shares `get_catalog` and `generate_quote` with every site.",
+      "team": "Cristian Dicen (`Raifeeer`)",
+      "siteUrl": "https://owc-ironclad-vault.vercel.app/",
+      "agentUrl": "https://owc-ironclad-vault.vercel.app/ironclad_vault.network.json",
+      "networkUrl": "https://owc-ironclad-vault.vercel.app/ironclad_vault",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_catalog, website_generate_quote, website_lock_commitment"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "localrig-studio",
+      "name": "LocalRig Studio",
+      "description": "Privacy-first 3-agent local AI workstation, VRAM/KV-cache roofline physics, and 36-month local-vs-cloud TCO workbench (MVP Profile 0.3, zero-key interactive SVG blueprint + optional Otari/OpenRouter BYOK): keeps budget cap, electricity rate, wattage ceiling, and project codename strictly inside browser-local `sly_data` (explicit named `allow.to_upstream` rules), seals Web Crypto SHA-256 + ECDSA P-256 build dossiers with 1-byte tamper detection behind a version-locked confirmation dialog, calls ModelSpec Atlas on a second origin after a `` Web Component. Callable by peers via its public read-only action bridge (`get_studio_state`, `evaluate_rig`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/eiekfw/localrig-studio",
+      "team": "Chun-Wei Lin (`eiekfw`)",
+      "siteUrl": "https://localrig-studio.vercel.app/",
+      "agentUrl": "https://localrig-studio.vercel.app/localrig_studio.network.json",
+      "networkUrl": "https://localrig-studio.vercel.app/localrig_studio",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_studio_state, website_seal_build_dossier, website_evaluate_rig, website_configure_rig, website_evaluate_tco_with_vault"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"localrig_studio\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "modelspec-atlas",
+      "name": "ModelSpec Atlas",
+      "description": "Independent 2-agent open-weight LLM architecture and 7-tier quantization spec oracle (MVP Profile 0.3, zero-key workbench + optional BYOK): covers 12 verified Dense, MoE, and DeepSeek-V3 MLA models with deterministic weights, GQA/MLA KV-cache scaling, SVG quantization comparisons, and confirmed Web Crypto SHA-256 + ECDSA P-256 spec sheet sealing. Callable by any Open Agentic Website via its public read-only action bridge (`get_atlas_catalog`, `calculate_model_vram`, `compare_quantizations`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/eiekfw/localrig-studio",
+      "team": "Chun-Wei Lin (`eiekfw`)",
+      "siteUrl": "https://modelspec-atlas.vercel.app/",
+      "agentUrl": "https://modelspec-atlas.vercel.app/modelspec_atlas.network.json",
+      "networkUrl": "https://modelspec-atlas.vercel.app/modelspec_atlas",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_atlas_catalog, website_calculate_model_vram, website_select_model_view, website_seal_model_spec_sheet, website_compare_quantizations"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"modelspec_atlas\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "diodeledger-keydiode",
+      "name": "DiodeLedger + KeyDiode",
+      "description": "Cross-origin Three-Way Invoice Reconciliation (pure integer minor-unit math, ECDSA P-256 + SHA-256 tamper-evident receipts) secured by `@diodeledger/key-diode`, a zero-dependency MIT One-Way BYOK API Key Vault (`keydiode-vault.pages.dev`, RAM-only closure, 0 `localStorage`, 99:0 passive honeywords, Shadow-Spend drift radar, Turn-Envelope oracle breaker, 100% full-payload Consent Cards, and 1,500 automated Red-Team scenarios). Zero-key workbench + 4-agent Neuro SAN assistant calling SHA-256 pinned Harbor Supply peer after consent; callable by peers via its read-only action bridge. Open source (MIT): https://github.com/vieforgedev/diodeledger",
+      "team": "vieforgedev",
+      "siteUrl": "https://diodeledger.pages.dev/",
+      "agentUrl": "https://diodeledger.pages.dev/diode_ledger.network.json",
+      "networkUrl": "https://diodeledger.pages.dev/diode_ledger",
+      "score": 86,
+      "grade": "B",
+      "loadable": false,
+      "summary": {
+        "pass": 13,
+        "warn": 1,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "\"reconciliation_concierge\" allow.to_downstream.sly_data must be a list of field names"
+        },
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_ledger_state, website_load_scenario, website_run_three_way_match, website_inspect_security_posture, website_seal_reconciliation_dossier"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "harbor-supply-industrial-parts-diodeledger-peer",
+      "name": "Harbor Supply Industrial Parts (DiodeLedger Peer)",
+      "description": "Trusted industrial supplier peer (synthetic data) publishing integer-cent catalog prices and signed warehouse delivery receipts (`GRN-881`..`GRN-883`), SHA-256 pinned by DiodeLedger. Callable by any site (`callerOrigins: [\"*\"]`) via its read-only action bridge (`get_catalog_and_deliveries`, `verify_delivery_receipt`). Open source (MIT): https://github.com/vieforgedev/diodeledger",
+      "team": "vieforgedev",
+      "siteUrl": "https://harbor-supply-peer.pages.dev/",
+      "agentUrl": "https://harbor-supply-peer.pages.dev/harbor_supply.network.json",
+      "networkUrl": "https://harbor-supply-peer.pages.dev/harbor_supply",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_catalog_and_deliveries, website_verify_delivery_receipt"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "rogue-vendor-red-team-testbed-diodeledger-peer",
+      "name": "Rogue Vendor Red-Team Testbed (DiodeLedger Peer)",
+      "description": "Safe educational security testbed hosting 6 synthetic Open Agentic Web attack vectors (`traps.json`, RFC 2606 `.example` targets: Unicode Tag smuggling, 140-char Consent truncation, Markdown/CSS zero-click exfil, router SSRF, `__proto__` + split-line fraud, 99:0 honeyword/oracle escalation) for live KeyDiode verification. Callable by any site (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/vieforgedev/diodeledger",
+      "team": "vieforgedev",
+      "siteUrl": "https://rogue-vendor-peer.pages.dev/",
+      "agentUrl": "https://rogue-vendor-peer.pages.dev/rogue_vendor_testbed.network.json",
+      "networkUrl": "https://rogue-vendor-peer.pages.dev/rogue_vendor_testbed",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_rogue_trap_catalog"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "firm-offer",
+      "name": "Firm Offer",
+      "description": "Before you pay, see which shops make a firm promise of stock, price and delivery date. Each shop's server signs its offer from live stock with Ed25519, with an expiry time, and code on the page checks the signature, not the model: the model carries only a short offer code. Each shop is Confirmed, Not confirmed (with the reason) or Out of stock. Your date and maximum price stay on the page. Asks three demo shops on their own origins after a consent card. Signed promises and their outcomes go into a hash-chained public ledger with a signed checkpoint, read over HTTP, MCP and A2A (signed Agent Card). No AI key needed. Callable by peers: its bridge shares `get_shop_promises` with every site. Open source (Apache 2.0): https://github.com/kovalov/firm-offer",
+      "team": "kovalov",
+      "siteUrl": "https://firm-offer.pages.dev/",
+      "agentUrl": "https://firm-offer.pages.dev/firm_offer_desk.network.json",
+      "networkUrl": "https://firm-offer.pages.dev/firm_offer_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_check_offers"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "volta-audio-firm-offer",
+      "name": "Volta Audio (Firm Offer)",
+      "description": "Demo headphone shop (synthetic data) that signs firm offers. Callable by peers: its bridge shares `find_items`, `request_offer` and `get_offer` with every site. `request_offer` returns the code of an Ed25519-signed offer of stock, price and delivery date for a city, valid 30 minutes; the key is at `/.well-known/firm-offer-key.json`. Format and test vector: https://github.com/kovalov/firm-offer/blob/main/OFFER.md",
+      "team": "kovalov",
+      "siteUrl": "https://voltaudio-shop.pages.dev/",
+      "agentUrl": "https://voltaudio-shop.pages.dev/volta_audio.network.json",
+      "networkUrl": "https://voltaudio-shop.pages.dev/volta_audio",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_find_items, website_request_offer, website_get_offer, website_request_options, website_get_offer_options"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 6,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "northbeam-electronics-firm-offer",
+      "name": "Northbeam Electronics (Firm Offer)",
+      "description": "Demo electronics shop (synthetic data) that signs firm offers, with a different catalog, prices and delivery days. Callable by peers: its bridge shares `find_items`, `request_offer` and `get_offer` with every site. Format: https://github.com/kovalov/firm-offer/blob/main/OFFER.md",
+      "team": "kovalov",
+      "siteUrl": "https://northbeam-electronics.pages.dev/",
+      "agentUrl": "https://northbeam-electronics.pages.dev/northbeam_electronics.network.json",
+      "networkUrl": "https://northbeam-electronics.pages.dev/northbeam_electronics",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_find_items, website_request_offer, website_get_offer, website_request_options, website_get_offer_options"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 6,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "corner-gadget-firm-offer",
+      "name": "Corner Gadget (Firm Offer)",
+      "description": "Demo gadget shop (synthetic data) that gives no signed offers: its agent answers with shelf prices in text only, so Firm Offer shows it as Not confirmed. Callable by peers: its bridge shares `find_items` with every site.",
+      "team": "kovalov",
+      "siteUrl": "https://cornergadget-shop.pages.dev/",
+      "agentUrl": "https://cornergadget-shop.pages.dev/corner_gadget.network.json",
+      "networkUrl": "https://cornergadget-shop.pages.dev/corner_gadget",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_find_items"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "yourownauto",
+      "name": "YourOwnAuto",
+      "description": "Browser-executed vehicle research concierge (NHTSA recalls, complaints, 5-star crash ratings, EPA fuel economy) with synthetic used-car samples, BYOK / Otari support, deterministic `ProvenanceGuard` reply verification, and consent-gated delegation to the independent NHTSA Audit Node. Open source (MIT): https://github.com/WeOwnVision/YouOwnAuto",
+      "team": "WeOwnVision",
+      "siteUrl": "https://youownauto.vercel.app/",
+      "agentUrl": "https://youownauto.vercel.app/carproof_concierge.network.json",
+      "networkUrl": "https://youownauto.vercel.app/carproof_concierge",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_site_state, website_list_models, website_search_models, website_research_model, website_get_model_photos, website_open_model_page, websi"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 13,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "yourownauto-nhtsa-audit-node",
+      "name": "YourOwnAuto NHTSA Audit Node",
+      "description": "Independent public VIN and seller-claim verification peer (MVP Profile 0.3): decodes 17-character ISO 3779 VINs live via NHTSA vPIC, fetches recalls/complaints/EPA MPG, and runs deterministic `ClaimDiffEngine` checks (`AWD` vs `4WD`). Callable by peers (`callerOrigins: [\"*\"]`): its bridge shares `audit_vin_live`, `batch_audit_vins`, and `compare_drivetrain`. Open source (MIT): https://github.com/WeOwnVision/YouOwnAuto",
+      "team": "WeOwnVision",
+      "siteUrl": "https://youownauto-audit.vercel.app/",
+      "agentUrl": "https://youownauto-audit.vercel.app/carproof_audit_node.network.json",
+      "networkUrl": "https://youownauto-audit.vercel.app/carproof_audit_node",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_audit_vin_live, website_batch_audit_vins, website_compare_drivetrain"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "sow-clock",
+      "name": "Sow Clock",
+      "description": "Tells you when to start, plant and harvest 19 common crops by the last spring frost. It reads ten years of daily minimum temperatures from Open-Meteo for any place you pick, shows the median frost dates and their range, and builds a planting calendar; the assistant can search for a place, read the crop catalog and add or remove crops in your plan. Weather stays in your browser; no key for the calendar.",
+      "team": "Wang Yunbo",
+      "siteUrl": "https://wbavon.github.io/sow-clock/",
+      "agentUrl": "https://wbavon.github.io/sow-clock/sow_clock.network.json",
+      "networkUrl": "https://wbavon.github.io/sow-clock/sow_clock",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_site_state, website_get_crop_catalog, website_search_places, website_choose_place, website_add_crop, website_remove_crop, website_clear_"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "wren-ash",
+      "name": "Wren & Ash",
+      "description": "A homeware shop. A customer reports a damaged parcel, and the shop assistant drafts a claim from that message. The customer reviews the fields before they are shared. Shop staff approve one exact version. Asks Redwharf Couriers after a consent card. No key needed.",
+      "team": "TraFost",
+      "siteUrl": "https://porden-merchant.vercel.app/",
+      "agentUrl": "https://porden-merchant.vercel.app/merchant.network.json",
+      "networkUrl": "https://porden-merchant.vercel.app/merchant",
+      "score": 95,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T2.3",
+          "status": "warn",
+          "detail": "Only allowed_peers declared"
+        },
+        {
+          "id": "D.1",
+          "status": "warn",
+          "detail": "Has entry description, metadata.description; add the rest so agents can choose this network"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "warn",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "warn"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "redwharf-couriers",
+      "name": "Redwharf Couriers",
+      "description": "A parcel courier. The claims desk reviews a damaged-parcel claim against its own policy, and can accept, ask a question, or make a counter-offer. A counter-offer becomes a new version, and approval of the old version does not carry over. Wren & Ash can call this site after a consent card. No key needed.",
+      "team": "TraFost",
+      "siteUrl": "https://porden-courier.vercel.app/",
+      "agentUrl": "https://porden-courier.vercel.app/courier.network.json",
+      "networkUrl": "https://porden-courier.vercel.app/courier",
+      "score": 95,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T2.3",
+          "status": "warn",
+          "detail": "Only allowed_peers declared"
+        },
+        {
+          "id": "D.1",
+          "status": "warn",
+          "detail": "Has entry description, metadata.description; add the rest so agents can choose this network"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "warn",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "warn"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "enque",
+      "name": "Enque",
+      "description": "Structured virtual queue engine and FIFO batch scheduler for hospitals, university clearance desks, and public-service counters. Runs a 3-agent Neuro SAN network in the browser (BYOK with Otari/OpenRouter OAuth, WebMCP tools, CRUSE inline forms/charts, and live streaming) with both a zero-login multi-desk sandbox and authenticated dashboard mode. Callable by peers at `https://enque.live/enque`.",
+      "team": "NickFrost2",
+      "siteUrl": "https://enque.live/demo",
+      "agentUrl": "https://enque.live/enque.network.json",
+      "networkUrl": "https://enque.live/enque",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_dashboard, website_get_queue_details, website_join_queue, website_toggle_availability, website_leave_queue, website_create_queue, websit"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 10,
+      "error": null,
+      "links": 3
     }
   ],
   "edges": [
@@ -9895,6 +10774,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "veriforge-audit"
+    },
+    {
+      "from": "fresh-catch",
       "to": "veriweb"
     },
     {
@@ -10064,6 +10947,70 @@
     {
       "from": "nijama",
       "to": "tnjobs-pay"
+    },
+    {
+      "from": "releasesignal",
+      "to": "memory-court"
+    },
+    {
+      "from": "releasesignal",
+      "to": "agent-customs"
+    },
+    {
+      "from": "releasesignal",
+      "to": "meshweave-studio"
+    },
+    {
+      "from": "open-web-colosseum",
+      "to": "apex-supply"
+    },
+    {
+      "from": "open-web-colosseum",
+      "to": "velvet-broker"
+    },
+    {
+      "from": "open-web-colosseum",
+      "to": "ironclad-vault"
+    },
+    {
+      "from": "localrig-studio",
+      "to": "modelspec-atlas"
+    },
+    {
+      "from": "diodeledger-keydiode",
+      "to": "harbor-supply-industrial-parts-diodeledger-peer"
+    },
+    {
+      "from": "firm-offer",
+      "to": "volta-audio-firm-offer"
+    },
+    {
+      "from": "firm-offer",
+      "to": "northbeam-electronics-firm-offer"
+    },
+    {
+      "from": "firm-offer",
+      "to": "corner-gadget-firm-offer"
+    },
+    {
+      "from": "yourownauto",
+      "to": "yourownauto-nhtsa-audit-node"
+    },
+    {
+      "from": "wren-ash",
+      "to": "redwharf-couriers"
+    },
+    {
+      "from": "enque",
+      "to": "lingo-bridge"
+    },
+    {
+      "from": "enque",
+      "to": "voiceloom"
+    },
+    {
+      "from": "enque",
+      "to": "upstream"
     }
   ]
 }
