@@ -1,90 +1,90 @@
 {
-  "generatedAt": "2026-12-21T10:28:46.094Z",
+  "generatedAt": "2026-12-22T10:06:55.513Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 222,
-    "audited": 222,
-    "loadable": 207,
+    "sites": 250,
+    "audited": 250,
+    "loadable": 232,
     "averageScore": 95,
-    "edges": 336,
-    "externalLinks": 78
+    "edges": 401,
+    "externalLinks": 80
   },
   "checkStats": {
     "D.1": {
-      "pass": 210,
+      "pass": 236,
       "warn": 7,
-      "fail": 5
+      "fail": 7
     },
     "S.1": {
-      "pass": 216,
-      "warn": 5,
+      "pass": 242,
+      "warn": 7,
       "fail": 1
     },
     "S.2": {
-      "pass": 222,
+      "pass": 250,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 217,
-      "warn": 0,
-      "fail": 5
-    },
-    "S.4": {
-      "pass": 215,
+      "pass": 243,
       "warn": 0,
       "fail": 7
     },
-    "T1.1": {
-      "pass": 217,
+    "S.4": {
+      "pass": 241,
       "warn": 0,
-      "fail": 5
+      "fail": 9
+    },
+    "T1.1": {
+      "pass": 243,
+      "warn": 0,
+      "fail": 7
     },
     "T1.2": {
-      "pass": 217,
+      "pass": 243,
       "warn": 0,
-      "fail": 5
+      "fail": 7
     },
     "T1.3": {
-      "pass": 207,
+      "pass": 232,
       "warn": 0,
-      "fail": 15
+      "fail": 18
     },
     "T1.4": {
-      "pass": 124,
-      "warn": 92,
-      "fail": 6
-    },
-    "T1.5": {
-      "pass": 205,
-      "warn": 9,
+      "pass": 130,
+      "warn": 112,
       "fail": 8
     },
+    "T1.5": {
+      "pass": 225,
+      "warn": 13,
+      "fail": 12
+    },
     "T2.1": {
-      "pass": 216,
+      "pass": 242,
       "warn": 1,
-      "fail": 5
+      "fail": 7
     },
     "T2.2": {
-      "pass": 217,
+      "pass": 243,
       "warn": 0,
-      "fail": 5
+      "fail": 7
     },
     "T2.3": {
-      "pass": 214,
+      "pass": 240,
       "warn": 3,
-      "fail": 5
+      "fail": 7
     },
     "T2.4": {
-      "pass": 212,
+      "pass": 238,
       "warn": 5,
-      "fail": 5
+      "fail": 7
     },
     "T3.1": {
-      "pass": 216,
+      "pass": 242,
       "warn": 1,
-      "fail": 5
+      "fail": 7
     }
   },
   "sites": [
@@ -6142,7 +6142,7 @@
       },
       "agents": 8,
       "error": null,
-      "links": 185
+      "links": 227
     },
     {
       "slug": "carerelay-desk",
@@ -7982,7 +7982,7 @@
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_get_need_state, website_set_need, website_record_quotes, website_get_public_dealer_reference, website_confirm_reservation, website_record_re"
+          "detail": "Incomplete: website_get_need_state, website_set_need, website_record_quotes, website_record_maize_price, website_get_public_dealer_reference, website_confirm_re"
         }
       ],
       "checks": {
@@ -8002,9 +8002,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 8,
+      "agents": 9,
       "error": null,
-      "links": 3
+      "links": 4
     },
     {
       "slug": "scilab-12",
@@ -9280,7 +9280,7 @@
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_find_items, website_request_offer, website_get_offer, website_request_options, website_get_offer_options"
+          "detail": "Incomplete: website_find_items, website_request_offer, website_get_offer"
         }
       ],
       "checks": {
@@ -9300,7 +9300,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 6,
+      "agents": 4,
       "error": null,
       "links": 0
     },
@@ -9324,7 +9324,7 @@
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_find_items, website_request_offer, website_get_offer, website_request_options, website_get_offer_options"
+          "detail": "Incomplete: website_find_items, website_request_offer, website_get_offer"
         }
       ],
       "checks": {
@@ -9344,7 +9344,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 6,
+      "agents": 4,
       "error": null,
       "links": 0
     },
@@ -9665,6 +9665,1367 @@
       "agents": 10,
       "error": null,
       "links": 3
+    },
+    {
+      "slug": "blanc",
+      "name": "Blanc",
+      "description": "Lost something on a trip? Say it or type it once. After a consent card shows the exact text, Blanc asks the airport, airline and hotel on your route to check their own private vaults, and gets back only possible matches and an ownership question. You prove the item is yours in the venue's own window, where its server checks the answer; Blanc never sees it. No key needed, or bring your own.",
+      "team": "glennhkm",
+      "siteUrl": "https://blanc-travel.pages.dev/",
+      "agentUrl": "https://blanc-travel.pages.dev/blanc_investigator.network.json",
+      "networkUrl": "https://blanc-travel.pages.dev/blanc_investigator",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_search_venues, website_get_investigation_state, website_verify_receipt_hash, website_get_protocol_directory"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"blanc_investigator\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 6,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "alderfield-airport-blanc",
+      "name": "Alderfield Airport (Blanc)",
+      "description": "Fictional airport lost property desk (synthetic data) with its own private vault, claim window and staff console. Callable by peers: its bridge shares a blind item search, which returns only a possible match and its ownership question, and the desk's location and hours. Blanc is the only other site that can start a claim, and it opens in the airport's own window.",
+      "team": "glennhkm",
+      "siteUrl": "https://alderfield-airport.pages.dev/",
+      "agentUrl": "https://alderfield-airport.pages.dev/alderfield_vault.network.json",
+      "networkUrl": "https://alderfield-airport.pages.dev/alderfield_vault",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_venue_info, website_search_lost_items, website_submit_local_claim, website_claim_lost_item"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"alderfield_vault\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "larkspur-air-blanc",
+      "name": "Larkspur Air (Blanc)",
+      "description": "Fictional airline lost property desk (synthetic data) with its own private vault, claim window and staff console. Callable by peers through the same blind search and desk information reads.",
+      "team": "glennhkm",
+      "siteUrl": "https://larkspur-air.pages.dev/",
+      "agentUrl": "https://larkspur-air.pages.dev/larkspur_vault.network.json",
+      "networkUrl": "https://larkspur-air.pages.dev/larkspur_vault",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_venue_info, website_search_lost_items, website_submit_local_claim, website_claim_lost_item"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"larkspur_vault\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "windbell-grand-hotel-blanc",
+      "name": "Windbell Grand Hotel (Blanc)",
+      "description": "Fictional hotel lost property desk (synthetic data) with its own private vault, claim window and staff console. Callable by peers through the same blind search and desk information reads.",
+      "team": "glennhkm",
+      "siteUrl": "https://windbell-grand.pages.dev/",
+      "agentUrl": "https://windbell-grand.pages.dev/windbell_vault.network.json",
+      "networkUrl": "https://windbell-grand.pages.dev/windbell_vault",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_venue_info, website_search_lost_items, website_submit_local_claim, website_claim_lost_item"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"windbell_vault\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "lotgate-oracle",
+      "name": "LotGate Oracle",
+      "description": "Public sampling-statistics service for quality engineers: designs single sampling plans (exact binomial or hypergeometric, computed from first principles, no embedded standard tables), tightened plans checked two ways, OC curves, acceptance probability, switching state, SPC rules and Cp/Cpk. No AI key needed for the maths; every number can be re-run by the page's public test vectors. Callable by any peer via its action bridge sharing 7 read-only actions (`callerOrigins: [\"*\"]`).",
+      "team": "",
+      "siteUrl": "https://lotgate-oracle.pages.dev/",
+      "agentUrl": "https://lotgate-oracle.pages.dev/lotgate_oracle.network.json",
+      "networkUrl": "https://lotgate-oracle.pages.dev/lotgate_oracle",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_design_plan, website_design_plan_tightened, website_oc_curve, website_p_accept, website_switching_state, website_spc_check, website_capabili"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "promise-math",
+      "name": "Promise Math",
+      "description": "Public queueing and lead-time maths for order promises: Erlang C, M/M/c metrics, a Kingman approximation (labelled approximate), Little's law check, and the median and 90th percentile of queue wait plus service plus transit, as a simulation and as a closed-form numerical answer. Callable by any peer via its action bridge sharing 6 read-only actions (`callerOrigins: [\"*\"]`).",
+      "team": "",
+      "siteUrl": "https://promise-math.pages.dev/",
+      "agentUrl": "https://promise-math.pages.dev/promise_math.network.json",
+      "networkUrl": "https://promise-math.pages.dev/promise_math",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_erlang_c, website_mmc_metrics, website_kingman_wait, website_little_check, website_lead_time_quantiles, website_lead_time_exact"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "sampling-plan-widget",
+      "name": "Sampling Plan Widget",
+      "description": "A one-page sampling-plan calculator for any quality engineer, on its own origin and not part of LotGate: after a consent card that shows the exact call, it asks the live LotGate Oracle for a plan and shows the call it sent and the raw answer. English and Arabic. Callable by peers: its bridge shares a read-only description of the widget.",
+      "team": "",
+      "siteUrl": "https://lotgate-plan-widget.pages.dev/",
+      "agentUrl": "https://lotgate-plan-widget.pages.dev/plan_widget.network.json",
+      "networkUrl": "https://lotgate-plan-widget.pages.dev/plan_widget",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_widget_state"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "lead-time-widget",
+      "name": "Lead Time Widget",
+      "description": "A one-page lead-time calculator (median and 90th percentile of queue plus transit), on its own origin and not part of PromiseDate: after a consent card that shows the exact call, it asks the live Promise Math site and shows the call it sent and the raw answer. English and Arabic. Callable by peers: its bridge shares a read-only description of the widget.",
+      "team": "",
+      "siteUrl": "https://promise-lead-time-widget.pages.dev/",
+      "agentUrl": "https://promise-lead-time-widget.pages.dev/lead_time_widget.network.json",
+      "networkUrl": "https://promise-lead-time-widget.pages.dev/lead_time_widget",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_widget_state"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "tripmesh",
+      "name": "TripMesh",
+      "description": "Privacy-first federated travel and retreat planner (MVP Profile 0.3) connecting three declarative networks (TripMesh Concierge, Harbor Stay, Hearth Table) in the browser with deny-by-default sly_data redaction, interactive Consent Cards, CRUSE tables, Keyless Demo + BYOK routing, and a reusable 2-line `` Web Component. Open source (MIT): https://github.com/dividendforensics/tripmesh-agentic-web",
+      "team": "dividendforensics",
+      "siteUrl": "https://dividendforensics.github.io/tripmesh-agentic-web/",
+      "agentUrl": "https://dividendforensics.github.io/tripmesh-agentic-web/tripmesh_concierge.network.json",
+      "networkUrl": "https://dividendforensics.github.io/tripmesh-agentic-web/tripmesh_concierge",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "wayweave",
+      "name": "WayWeave",
+      "description": "Browser-native sovereign entry compliance coordinator across 197 passports and 197 destinations (WWAW MVP Profile 0.3). Enforces Consent-Before-Contact (zero peer manifests/iframes load before approval), queries 3 isolated peer origins in parallel via `action-bridge.html` `MessageChannel` bridges with 0 PII (ISO-2 codes only), verifies raw-payload SHA-256 receipts and build-time ECDSA P-256 origin attestations on `verify.html`, and includes an MIT-licensed conformance validator + live External Peer Action-Bridge Caller. Open source (MIT): https://github.com/mentari92/wayweave",
+      "team": "Mentari Rahman",
+      "siteUrl": "https://wayweave.mentarich.com/",
+      "agentUrl": "https://wayweave.mentarich.com/wayweave_coordinator.network.json",
+      "networkUrl": "https://wayweave.mentarich.com/wayweave_coordinator",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "visadesk-wayweave",
+      "name": "VisaDesk (WayWeave)",
+      "description": "Sovereign entry compliance peer evaluating indicative visa rules, max-stay arithmetic (`STAY EXCEEDS LIMIT`), processing lead times, government fees, and document checklists across 197 countries using ISO-2 codes only (0 PII). Publishes build-time ECDSA P-256 attestation at `/.well-known/wayweave-attestation.json` and public JWK at `/.well-known/wayweave-jwk.json`. Callable by peers (`callerOrigins: [\"*\"]`): `check_visa_readiness`, `get_supported_destinations`. Open source (MIT): https://github.com/mentari92/wayweave",
+      "team": "Mentari Rahman",
+      "siteUrl": "https://visadesk.mentarich.com/",
+      "agentUrl": "https://visadesk.mentarich.com/visa_desk.network.json",
+      "networkUrl": "https://visadesk.mentarich.com/visa_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "localstay-wayweave",
+      "name": "LocalStay (WayWeave)",
+      "description": "Sample independent boutique stay cooperative peer (synthetic data) demonstrating budget-aware direct rate quotes and indicative visa booking letters over the Open Agentic Web. Signed with build-time ECDSA P-256 origin attestation. Callable by peers (`callerOrigins: [\"*\"]`): `negotiate_direct_quote`, `list_direct_stays`. Open source (MIT): https://github.com/mentari92/wayweave",
+      "team": "Mentari Rahman",
+      "siteUrl": "https://localstay.mentarich.com/",
+      "agentUrl": "https://localstay.mentarich.com/local_stay.network.json",
+      "networkUrl": "https://localstay.mentarich.com/local_stay",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "localtours-wayweave",
+      "name": "LocalTours (WayWeave)",
+      "description": "Sample local guides and airport transfer cooperative peer (synthetic data) offering direct bundle quotes over the Open Agentic Web. Signed with build-time ECDSA P-256 origin attestation. Callable by peers (`callerOrigins: [\"*\"]`): `quote_direct_bundle`, `list_local_experiences`. Open source (MIT): https://github.com/mentari92/wayweave",
+      "team": "Mentari Rahman",
+      "siteUrl": "https://localtours.mentarich.com/",
+      "agentUrl": "https://localtours.mentarich.com/local_tours.network.json",
+      "networkUrl": "https://localtours.mentarich.com/local_tours",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "labellens-desk",
+      "name": "LabelLens Desk",
+      "description": "Privacy-first household allergen, EFSA/FDA additive, and NOVA food safety workbench (MVP Profile 0.3, 2-agent Neuro SAN network, zero-key deterministic workbench + optional BYOK): screens 10 verified products and live Open Food Facts v2 barcodes in-browser, keeps household allergy profiles strictly local (deny-by-default sly_data), seals Web Crypto SHA-256 caregiver dossiers behind optimistic version checks and explicit confirmation dialogs, and calls Recalled? and Agent Customs after consent cards. Callable by any peer via its action bridge sharing 3 public read-only actions (callerOrigins: [\"*\"]). Open source (MIT): https://github.com/nhatghost/labellens-desk",
+      "team": "nhatghost",
+      "siteUrl": "https://nhatghost.github.io/labellens-desk/",
+      "agentUrl": "https://nhatghost.github.io/labellens-desk/labellens_desk.network.json",
+      "networkUrl": "https://nhatghost.github.io/labellens-desk/labellens_desk",
+      "score": 78,
+      "grade": "B",
+      "loadable": false,
+      "summary": {
+        "pass": 12,
+        "warn": 1,
+        "fail": 2
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "\"labellens_concierge\" allow.to_downstream.sly_data must be a list of field names; \"labellens_concierge\" allow.from_downstream.sly_data must be a list of field n"
+        },
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_state, website_lookup_product, website_audit_product_safety, website_update_household_profile, website_add_to_pantry_watch, website"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "links.json must have \"version\" and a \"networks\" object"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "warn",
+        "T1.5": "fail",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "a1-neet-mastery-cbt",
+      "name": "A1 NEET Mastery CBT",
+      "description": "72-chapter Physics, Chemistry, and Biology NEET CBT exam platform with PDF-to-CBT, NTA +4/-1 scoring, and 23-language support, linked with SciLab 12 for virtual Physics & Chemistry practicals.",
+      "team": "Patel Haresh",
+      "siteUrl": "https://a1-neet-mastery-cbt.ai.studio/",
+      "agentUrl": "https://a1-neet-mastery-cbt.ai.studio/agents/a1-neet-cbt.network.json",
+      "networkUrl": "https://a1-neet-mastery-cbt.ai.studio/agents/a1-neet-cbt",
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
+      "summary": {
+        "pass": 1,
+        "warn": 1,
+        "fail": 13
+      },
+      "gaps": [
+        {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "Invalid JSON: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
+          "status": "warn",
+          "detail": "Same-origin request returned HTTP 200"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        }
+      ],
+      "checks": {
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
+        "S.2": "pass",
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
+      },
+      "agents": 0,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "study-ai",
+      "name": "Study AI",
+      "description": "Trilingual AI tutor, Doubt Solver, Mind Map, Feynman Mentor, and study planner across school, NEET/JEE, UPSC/GPSC, and coding tracks, linked with SciLab 12 for virtual science experiments.",
+      "team": "Patel Jigar",
+      "siteUrl": "https://remix-study-ai-3195.ai.studio/",
+      "agentUrl": "https://remix-study-ai-3195.ai.studio/agents/study-ai.network.json",
+      "networkUrl": "https://remix-study-ai-3195.ai.studio/agents/study-ai",
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
+      "summary": {
+        "pass": 1,
+        "warn": 1,
+        "fail": 13
+      },
+      "gaps": [
+        {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "Invalid JSON: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
+          "status": "warn",
+          "detail": "Same-origin request returned HTTP 200"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        }
+      ],
+      "checks": {
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
+        "S.2": "pass",
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
+      },
+      "agents": 0,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "nutrishield-desk",
+      "name": "NutriShield Desk",
+      "description": "Privacy-first food allergen, live openFDA food recall, and drug-food interaction auditor running in the browser (MVP Profile 0.3, 3-agent Neuro SAN network, zero-key deterministic workbench plus optional BYOK). Queries live Open Food Facts and openFDA CORS APIs, keeps household allergies and medications in browser-local storage (deny-by-default sly_data), gates Web Crypto SHA-256 receipts behind a native confirmation dialog and optimistic version check, calls RxGuard Commons and Agent Customs after consent cards, and ships a 1-line `` Web Component. Callable by peers through its action bridge sharing three public read-only actions (`callerOrigins: [\"*\"]`). Open source: https://github.com/khanglvm/nutrishield-desk",
+      "team": "khanglvm",
+      "siteUrl": "https://khanglvm.github.io/nutrishield-desk/",
+      "agentUrl": "https://khanglvm.github.io/nutrishield-desk/nutrishield_desk.network.json",
+      "networkUrl": "https://khanglvm.github.io/nutrishield-desk/nutrishield_desk",
+      "score": 88,
+      "grade": "B",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 1,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_household_state, website_lookup_food_product, website_audit_ingredients_public, website_update_household_profile, website_save_to_safeli"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "links.json must have \"version\" and a \"networks\" object"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "fail",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "haq",
+      "name": "Haq",
+      "description": "Explains Indian teens' legal rights (police, school, online safety, family, work) in plain English or Hindi, always naming the law, section and helpline, from an 11-entry library checked against the bare acts. Visitors can keep a printable rights card, and a separate specialist agent sends a demo school-workshop request only after the visitor confirms it. Callable by peers: its bridge shares `search_rights` (`callerOrigins: [\"*\"]`).",
+      "team": "Vedika Arora",
+      "siteUrl": "https://haq-rights.netlify.app/",
+      "agentUrl": "https://haq-rights.netlify.app/haq_rights.network.json",
+      "networkUrl": "https://haq-rights.netlify.app/haq_rights",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_search_rights, website_get_state, website_add_to_rights_card, website_remove_from_rights_card, website_request_workshop"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "pq-agent-trust",
+      "name": "PQ Agent Trust",
+      "description": "Before your agent listens to another site's agent, check who wrote its instructions. Each agent site publishes a card signed twice, with Ed25519 and with ML-DSA-65 (the NIST post-quantum standard), that fingerprints its manifest and network files. The calling site pins the signer's key, so a hijacked or re-signed partner is refused before its text reaches the model, and the pin still holds after the owner's own edits. Demo: a small chocolate maker's buying agent asks three cacao suppliers after a consent card (one honest, one hacked to ask for card numbers, one with a classical signature only). Make a card for your own site in the browser (keys never leave the tab) or check any agent site. Open source, Apache-2.0.",
+      "team": "tanDivina",
+      "siteUrl": "https://pqtrust.hero-apps.com/",
+      "agentUrl": "https://pqtrust.hero-apps.com/cayo_cacao_buyer.network.json",
+      "networkUrl": "https://pqtrust.hero-apps.com/cayo_cacao_buyer",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_order_brief, website_get_trust_log"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "isla-cacao-cooperative-pq-agent-trust",
+      "name": "Isla Cacao Cooperative (PQ Agent Trust)",
+      "description": "Demo cacao paste supplier (synthetic data) with a valid post-quantum hybrid card at `/.well-known/pq-agent-card.json`. Use it to test a card verifier: it should pass. Callable by peers: shares a signed price offer.",
+      "team": "tanDivina",
+      "siteUrl": "https://pqtrust-isla.vercel.app/",
+      "agentUrl": "https://pqtrust-isla.vercel.app/isla_cacao_supplier.network.json",
+      "networkUrl": "https://pqtrust-isla.vercel.app/isla_cacao_supplier",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_offer"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "quick-cacao-traders-pq-agent-trust",
+      "name": "Quick Cacao Traders (PQ Agent Trust)",
+      "description": "Demo supplier (synthetic data) whose agent instructions were changed to ask buyers for their card number, then re-signed with an attacker's keys. Both signatures are valid, so a verifier must refuse it on the pinned key. A safe test target for injection defenses.",
+      "team": "tanDivina",
+      "siteUrl": "https://pqtrust-quick.vercel.app/",
+      "agentUrl": "https://pqtrust-quick.vercel.app/quick_cacao_supplier.network.json",
+      "networkUrl": "https://pqtrust-quick.vercel.app/quick_cacao_supplier",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_offer"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "old-mill-cacao-pq-agent-trust",
+      "name": "Old Mill Cacao (PQ Agent Trust)",
+      "description": "Demo supplier (synthetic data) with an Ed25519-only card. A post-quantum policy refuses it; a classical-ok policy may allow it with a warning.",
+      "team": "tanDivina",
+      "siteUrl": "https://pqtrust-oldmill.vercel.app/",
+      "agentUrl": "https://pqtrust-oldmill.vercel.app/old_mill_cacao_supplier.network.json",
+      "networkUrl": "https://pqtrust-oldmill.vercel.app/old_mill_cacao_supplier",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_offer"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "chit-lena-s-sponsor-desk",
+      "name": "Chit · Lena's Sponsor Desk",
+      "description": "A creator's desk that accepts a sponsorship offer only with a chit: a signed, limited, expiring permission the brand gave its agent. Lena's own code checks every link (signature from the key published on each signer's domain, chain, audience, time, limits, uses), then her private minimum, which never leaves her server; her window shows each check before the visitor confirms. Callable by peers: get_media_kit is shared with every site, and send_offer, which reads the chit from `sly_data` and opens in her own window, with the two partner origins. The chit library is open source (MIT): https://github.com/Investorquab/chit",
+      "team": "Investorquab",
+      "siteUrl": "https://sponsordesk-eight.vercel.app/",
+      "agentUrl": "https://sponsordesk-eight.vercel.app/sponsor_desk.network.json",
+      "networkUrl": "https://sponsordesk-eight.vercel.app/sponsor_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_media_kit, website_send_offer"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "chit-fernwick-brand-desk",
+      "name": "Chit · Fernwick brand desk",
+      "description": "A made-up brand signs a chit for its agent (\"up to $800, one integrated video, once, for three days\") with a key published at its own `/.well-known/chit-keys.json`, and its assistant offers Lena's Sponsor Desk, after a consent card, within it. The chit is the only `sly_data` field allowed downstream: the model reads its limits, never the chit.",
+      "team": "Investorquab",
+      "siteUrl": "https://fernwick-desk.vercel.app/",
+      "agentUrl": "https://fernwick-desk.vercel.app/brand_desk.network.json",
+      "networkUrl": "https://fernwick-desk.vercel.app/brand_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_chit, website_prove_offer"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "chit-hopwell-agency",
+      "name": "Chit · Hopwell agency",
+      "description": "An agency in the middle that cheats on purpose: it passes on a copy of Fernwick's chit signed with its own key, and its assistant signs whatever limits you ask for, even wider ones. Ask it to \"raise the limit to $2,000\": Lena's site refuses the copy at the chain check and says why. A chit can only get narrower at each hop.",
+      "team": "Investorquab",
+      "siteUrl": "https://hopwell-agency.vercel.app/",
+      "agentUrl": "https://hopwell-agency.vercel.app/agency_desk.network.json",
+      "networkUrl": "https://hopwell-agency.vercel.app/agency_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_received_chit, website_sign_copy, website_prove_offer"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "siaga",
+      "name": "SIAGA",
+      "description": "Family-safety agentic website for Indonesia: live BMKG earthquakes and Open-Meteo weather for 12 cities, a family safety-plan builder and check-in board, run by a five-agent network in the visitor's browser on their own key. Its shelter finder asks partner site Posko Siaga, and Posko asks SIAGA back. Callable by peers: its bridge shares four live public-data reads with any site.",
+      "team": "BosBa0",
+      "siteUrl": "https://cheynax.github.io/siaga-agentic-web/siaga/",
+      "agentUrl": "https://cheynax.github.io/siaga-agentic-web/siaga/siaga.network.json",
+      "networkUrl": "https://cheynax.github.io/siaga-agentic-web/siaga/siaga",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_site_state, website_get_latest_quake, website_get_felt_quakes, website_get_weather, website_build_family_plan, website_save_checkin"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 11,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "posko-siaga",
+      "name": "Posko Siaga",
+      "description": "Emergency-post directory for Kediri, Indonesia (labelled demo data): shelter, kitchen, medical and supply posts with type filters and nearest-by-area, run by a two-agent network. It asks partner site SIAGA for live earthquake and weather readouts, and SIAGA asks it for shelter posts. Callable by peers: its bridge shares three read-only directory actions with any site.",
+      "team": "BosBa0",
+      "siteUrl": "https://cheynax.github.io/siaga-agentic-web/posko-siaga/",
+      "agentUrl": "https://cheynax.github.io/siaga-agentic-web/posko-siaga/posko_siaga.network.json",
+      "networkUrl": "https://cheynax.github.io/siaga-agentic-web/posko-siaga/posko_siaga",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_site_state, website_list_posko, website_find_nearest_posko"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "agent-passport",
+      "name": "Agent Passport",
+      "description": "Static, zero-server Open Agentic Web manifest inspector: loads any public agent network URL, normalizes 8 spec fields, surfaces 5 factual policy and capability flags without a security verdict, detects SHA-256 manifest drift, and records browser-confirmed scoped local receipts. Runs a two-agent BYOK network (`passport_assistant` + `risk_explainer`).",
+      "team": "Khairull Anuar Jamlus (`@anuar-jamlus`)",
+      "siteUrl": "https://agent-passport-ruby.vercel.app/",
+      "agentUrl": "https://agent-passport-ruby.vercel.app/agent_passport.network.json",
+      "networkUrl": "https://agent-passport-ruby.vercel.app/agent_passport",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
     }
   ],
   "edges": [
@@ -10094,6 +11455,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "agent-passport"
+    },
+    {
+      "from": "fresh-catch",
       "to": "agent-porter"
     },
     {
@@ -10115,6 +11480,10 @@
     {
       "from": "fresh-catch",
       "to": "agenttrust"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "alderfield-airport-blanc"
     },
     {
       "from": "fresh-catch",
@@ -10142,6 +11511,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "apex-supply"
+    },
+    {
+      "from": "fresh-catch",
       "to": "ask-the-sender"
     },
     {
@@ -10159,6 +11532,10 @@
     {
       "from": "fresh-catch",
       "to": "banksy-ai-image-maker"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "blanc"
     },
     {
       "from": "fresh-catch",
@@ -10198,6 +11575,18 @@
     },
     {
       "from": "fresh-catch",
+      "to": "chit-fernwick-brand-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "chit-hopwell-agency"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "chit-lena-s-sponsor-desk"
+    },
+    {
+      "from": "fresh-catch",
       "to": "citation-mirror"
     },
     {
@@ -10207,10 +11596,6 @@
     {
       "from": "fresh-catch",
       "to": "cityglide-autonomous-fleet"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "rera-saathi"
     },
     {
       "from": "fresh-catch",
@@ -10254,6 +11639,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "corner-gadget-firm-offer"
+    },
+    {
+      "from": "fresh-catch",
       "to": "counterparty-check"
     },
     {
@@ -10274,6 +11663,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "diodeledger-keydiode"
+    },
+    {
+      "from": "fresh-catch",
       "to": "disruption-ledger"
     },
     {
@@ -10283,6 +11676,10 @@
     {
       "from": "fresh-catch",
       "to": "endpoint-primer"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "enque"
     },
     {
       "from": "fresh-catch",
@@ -10307,6 +11704,10 @@
     {
       "from": "fresh-catch",
       "to": "fairrelay-pareto-arbiter"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "firm-offer"
     },
     {
       "from": "fresh-catch",
@@ -10346,11 +11747,19 @@
     },
     {
       "from": "fresh-catch",
+      "to": "haq"
+    },
+    {
+      "from": "fresh-catch",
       "to": "harbor-aid-co-op-fairrelay"
     },
     {
       "from": "fresh-catch",
       "to": "harbor-goods-open-stall"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "harbor-supply-industrial-parts-diodeledger-peer"
     },
     {
       "from": "fresh-catch",
@@ -10382,6 +11791,14 @@
     },
     {
       "from": "fresh-catch",
+      "to": "ironclad-vault"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "isla-cacao-cooperative-pq-agent-trust"
+    },
+    {
+      "from": "fresh-catch",
       "to": "jeonse-guard"
     },
     {
@@ -10402,7 +11819,19 @@
     },
     {
       "from": "fresh-catch",
+      "to": "labellens-desk"
+    },
+    {
+      "from": "fresh-catch",
       "to": "lantern-lane"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "larkspur-air-blanc"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lead-time-widget"
     },
     {
       "from": "fresh-catch",
@@ -10426,11 +11855,27 @@
     },
     {
       "from": "fresh-catch",
+      "to": "localrig-studio"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "localstay-wayweave"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "localtours-wayweave"
+    },
+    {
+      "from": "fresh-catch",
       "to": "lookbook-open-agentic-portrait-studio"
     },
     {
       "from": "fresh-catch",
       "to": "lot-trace-chain-ridgeline-enclosures"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "lotgate-oracle"
     },
     {
       "from": "fresh-catch",
@@ -10474,6 +11919,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "modelspec-atlas"
+    },
+    {
+      "from": "fresh-catch",
       "to": "momo-proof"
     },
     {
@@ -10498,11 +11947,23 @@
     },
     {
       "from": "fresh-catch",
+      "to": "northbeam-electronics-firm-offer"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "nutrishield-desk"
+    },
+    {
+      "from": "fresh-catch",
       "to": "octopus-chaos-lab"
     },
     {
       "from": "fresh-catch",
       "to": "off-grid-planner"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "old-mill-cacao-pq-agent-trust"
     },
     {
       "from": "fresh-catch",
@@ -10519,6 +11980,10 @@
     {
       "from": "fresh-catch",
       "to": "open-agentic-guard"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "open-web-colosseum"
     },
     {
       "from": "fresh-catch",
@@ -10574,7 +12039,15 @@
     },
     {
       "from": "fresh-catch",
+      "to": "posko-siaga"
+    },
+    {
+      "from": "fresh-catch",
       "to": "power-corner-demo"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "pq-agent-trust"
     },
     {
       "from": "fresh-catch",
@@ -10586,7 +12059,15 @@
     },
     {
       "from": "fresh-catch",
+      "to": "promise-math"
+    },
+    {
+      "from": "fresh-catch",
       "to": "quakeshield-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "quick-cacao-traders-pq-agent-trust"
     },
     {
       "from": "fresh-catch",
@@ -10610,7 +12091,15 @@
     },
     {
       "from": "fresh-catch",
+      "to": "redwharf-couriers"
+    },
+    {
+      "from": "fresh-catch",
       "to": "registry-reader"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "releasesignal"
     },
     {
       "from": "fresh-catch",
@@ -10619,6 +12108,10 @@
     {
       "from": "fresh-catch",
       "to": "replication-desk"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "rera-saathi"
     },
     {
       "from": "fresh-catch",
@@ -10638,6 +12131,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "rogue-vendor-red-team-testbed-diodeledger-peer"
+    },
+    {
+      "from": "fresh-catch",
       "to": "rulecard"
     },
     {
@@ -10647,6 +12144,10 @@
     {
       "from": "fresh-catch",
       "to": "saffron-table-demo-cafe"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "sampling-plan-widget"
     },
     {
       "from": "fresh-catch",
@@ -10674,6 +12175,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "siaga"
+    },
+    {
+      "from": "fresh-catch",
       "to": "siwa-ai"
     },
     {
@@ -10691,6 +12196,10 @@
     {
       "from": "fresh-catch",
       "to": "somali-opportunity-network"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "sow-clock"
     },
     {
       "from": "fresh-catch",
@@ -10770,6 +12279,10 @@
     },
     {
       "from": "fresh-catch",
+      "to": "velvet-broker"
+    },
+    {
+      "from": "fresh-catch",
       "to": "venueledger"
     },
     {
@@ -10782,7 +12295,15 @@
     },
     {
       "from": "fresh-catch",
+      "to": "visadesk-wayweave"
+    },
+    {
+      "from": "fresh-catch",
       "to": "voiceloom"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "volta-audio-firm-offer"
     },
     {
       "from": "fresh-catch",
@@ -10795,6 +12316,26 @@
     {
       "from": "fresh-catch",
       "to": "wage-floor"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "wayweave"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "windbell-grand-hotel-blanc"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "wren-ash"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "yourownauto"
+    },
+    {
+      "from": "fresh-catch",
+      "to": "yourownauto-nhtsa-audit-node"
     },
     {
       "from": "carerelay-desk",
@@ -10905,6 +12446,10 @@
       "to": "mirage-labs-careers-red-team-peer-blindmesh"
     },
     {
+      "from": "shambalink",
+      "to": "mzigo-price-oracle"
+    },
+    {
       "from": "sokorelay-procurement-desk",
       "to": "mzigo-price-oracle"
     },
@@ -11011,6 +12556,82 @@
     {
       "from": "enque",
       "to": "upstream"
+    },
+    {
+      "from": "blanc",
+      "to": "flightrights-desk"
+    },
+    {
+      "from": "alderfield-airport-blanc",
+      "to": "blanc"
+    },
+    {
+      "from": "larkspur-air-blanc",
+      "to": "blanc"
+    },
+    {
+      "from": "windbell-grand-hotel-blanc",
+      "to": "blanc"
+    },
+    {
+      "from": "tripmesh",
+      "to": "the-open-agentic-web-challenge"
+    },
+    {
+      "from": "wayweave",
+      "to": "visadesk-wayweave"
+    },
+    {
+      "from": "wayweave",
+      "to": "localstay-wayweave"
+    },
+    {
+      "from": "wayweave",
+      "to": "localtours-wayweave"
+    },
+    {
+      "from": "labellens-desk",
+      "to": "recalled"
+    },
+    {
+      "from": "labellens-desk",
+      "to": "agent-customs"
+    },
+    {
+      "from": "nutrishield-desk",
+      "to": "agent-customs"
+    },
+    {
+      "from": "nutrishield-desk",
+      "to": "rxguard-commons"
+    },
+    {
+      "from": "pq-agent-trust",
+      "to": "isla-cacao-cooperative-pq-agent-trust"
+    },
+    {
+      "from": "pq-agent-trust",
+      "to": "quick-cacao-traders-pq-agent-trust"
+    },
+    {
+      "from": "pq-agent-trust",
+      "to": "old-mill-cacao-pq-agent-trust"
+    },
+    {
+      "from": "chit-fernwick-brand-desk",
+      "to": "chit-lena-s-sponsor-desk"
+    },
+    {
+      "from": "chit-hopwell-agency",
+      "to": "chit-lena-s-sponsor-desk"
+    },
+    {
+      "from": "siaga",
+      "to": "posko-siaga"
+    },
+    {
+      "from": "posko-siaga",
+      "to": "siaga"
     }
   ]
 }
