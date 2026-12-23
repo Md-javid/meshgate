@@ -1,90 +1,90 @@
 {
-  "generatedAt": "2026-12-22T10:06:55.513Z",
+  "generatedAt": "2026-12-23T09:55:12.636Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 250,
-    "audited": 250,
-    "loadable": 232,
+    "sites": 273,
+    "audited": 273,
+    "loadable": 259,
     "averageScore": 95,
-    "edges": 401,
-    "externalLinks": 80
+    "edges": 188,
+    "externalLinks": 85
   },
   "checkStats": {
     "D.1": {
-      "pass": 236,
+      "pass": 258,
       "warn": 7,
-      "fail": 7
+      "fail": 8
     },
     "S.1": {
-      "pass": 242,
-      "warn": 7,
+      "pass": 264,
+      "warn": 8,
       "fail": 1
     },
     "S.2": {
-      "pass": 250,
+      "pass": 273,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 243,
+      "pass": 265,
       "warn": 0,
-      "fail": 7
-    },
-    "S.4": {
-      "pass": 241,
-      "warn": 0,
-      "fail": 9
-    },
-    "T1.1": {
-      "pass": 243,
-      "warn": 0,
-      "fail": 7
-    },
-    "T1.2": {
-      "pass": 243,
-      "warn": 0,
-      "fail": 7
-    },
-    "T1.3": {
-      "pass": 232,
-      "warn": 0,
-      "fail": 18
-    },
-    "T1.4": {
-      "pass": 130,
-      "warn": 112,
       "fail": 8
     },
+    "S.4": {
+      "pass": 263,
+      "warn": 0,
+      "fail": 10
+    },
+    "T1.1": {
+      "pass": 265,
+      "warn": 0,
+      "fail": 8
+    },
+    "T1.2": {
+      "pass": 265,
+      "warn": 0,
+      "fail": 8
+    },
+    "T1.3": {
+      "pass": 259,
+      "warn": 0,
+      "fail": 14
+    },
+    "T1.4": {
+      "pass": 132,
+      "warn": 132,
+      "fail": 9
+    },
     "T1.5": {
-      "pass": 225,
-      "warn": 13,
-      "fail": 12
+      "pass": 244,
+      "warn": 16,
+      "fail": 13
     },
     "T2.1": {
-      "pass": 242,
+      "pass": 264,
       "warn": 1,
-      "fail": 7
+      "fail": 8
     },
     "T2.2": {
-      "pass": 243,
+      "pass": 265,
       "warn": 0,
-      "fail": 7
+      "fail": 8
     },
     "T2.3": {
-      "pass": 240,
+      "pass": 262,
       "warn": 3,
-      "fail": 7
+      "fail": 8
     },
     "T2.4": {
-      "pass": 238,
+      "pass": 260,
       "warn": 5,
-      "fail": 7
+      "fail": 8
     },
     "T3.1": {
-      "pass": 242,
+      "pass": 264,
       "warn": 1,
-      "fail": 7
+      "fail": 8
     }
   },
   "sites": [
@@ -4671,7 +4671,7 @@
     {
       "slug": "coldrelay-desk",
       "name": "ColdRelay Desk",
-      "description": "Four-origin Open Agentic Web (MVP Profile 0.3) Multi-Party, Multi-Issue Coalition Arbiter for medical cold-chain procurement (zero-key live workbench + optional Otari/BYOK assistant): grounds SKUs against live U.S. FDA Drug Shortages & NDC records (`api.fda.gov`), keeps clinic budget caps, shelf-life floors, weights, and patient cohort notes strictly local in `sly_data`, calls three distinct live peer origins after `<140`-char consent cards (`https://nordic-biovault.pages.dev/`, `https://meridian-pharmahub.pages.dev/`, `https://cryoroute-carrier.pages.dev/` — each sealing reserves server-side in a Cloudflare Pages edge Worker and exposing public read-only Streamable HTTP `/mcp`), solves 4D Pareto & 1:1 Nash bargaining split-lot coalitions behind four fail-closed gates plus a 1-click Rogue Peer Red-Team prompt-injection defense, seals WebCrypto SHA-256 + ECDSA P-256 receipts, and confirms each hold/dispatch in a window on that peer's own origin. Ships `@open-agentic/multi-arbiter` (zero-dependency TypeScript/ESM). Open source (MIT): https://github.com/armageden/coldrelay",
+      "description": "Four-origin Open Agentic Web (MVP Profile 0.3) medical cold-chain coalition workbench (zero-key live + optional BYOK assistant): grounds SKUs against live U.S. FDA Drug Shortages & NDC records (`api.fda.gov`) with a 1-click shortage-weights preset, keeps clinic budget, shelf-life floor, weights, and patient cohort note local in `sly_data`, contacts three distinct live peer origins after `<140`-char consent cards (`https://nordic-biovault.pages.dev/`, `https://meridian-pharmahub.pages.dev/`, `https://cryoroute-carrier.pages.dev/` — each exposing a public read-only stateless POST JSON-RPC `/mcp` endpoint and browser-enforced same-origin bridge reads), solves 4D Pareto & 1:1 buyer-vs-coalition Nash-style split-lot coalitions behind ten fail-closed gates (heuristic bounded search, plus a local simulated rogue-bid gate check), seals local WebCrypto SHA-256 + ephemeral ECDSA P-256 receipts with a 1-click `+1¢` tamper/restore test and floor-free JSON proof bundle export, supports edge-signed Ed25519 peer hold/dispatch attestations (`/.well-known/coldrelay-signing-key.json`), and confirms each hold/dispatch in a window on that peer's own origin. Includes zero-dependency MIT `@open-agentic/multi-arbiter` in-repo. Open source (MIT): https://github.com/armageden/coldrelay",
       "team": "farhantanvir277",
       "siteUrl": "https://coldrelay-desk.pages.dev/",
       "agentUrl": "https://coldrelay-desk.pages.dev/coldrelay_desk.network.json",
@@ -5902,7 +5902,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 2
+      "links": 1
     },
     {
       "slug": "off-grid-planner",
@@ -6142,7 +6142,7 @@
       },
       "agents": 8,
       "error": null,
-      "links": 227
+      "links": 2
     },
     {
       "slug": "carerelay-desk",
@@ -7207,20 +7207,15 @@
       "siteUrl": "https://medbill-shield-oaw.pages.dev/",
       "agentUrl": "https://medbill-shield-oaw.pages.dev/medbill_shield.network.json",
       "networkUrl": "https://medbill-shield-oaw.pages.dev/medbill_shield",
-      "score": 86,
-      "grade": "B",
-      "loadable": false,
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
       "summary": {
-        "pass": 13,
+        "pass": 14,
         "warn": 1,
-        "fail": 1
+        "fail": 0
       },
       "gaps": [
-        {
-          "id": "T1.3",
-          "status": "fail",
-          "detail": "\"shield_concierge\" allow.to_downstream.sly_data must be a list of field names; \"shield_concierge\" allow.from_downstream.sly_data must be a list of field names; "
-        },
         {
           "id": "T1.4",
           "status": "warn",
@@ -7230,7 +7225,7 @@
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "fail",
+        "T1.3": "pass",
         "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
@@ -7300,20 +7295,15 @@
       "siteUrl": "https://heliodesk-wujwo.netlify.app/",
       "agentUrl": "https://heliodesk-wujwo.netlify.app/heliodesk_solar.network.json",
       "networkUrl": "https://heliodesk-wujwo.netlify.app/heliodesk_solar",
-      "score": 86,
-      "grade": "B",
-      "loadable": false,
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
       "summary": {
-        "pass": 13,
+        "pass": 14,
         "warn": 1,
-        "fail": 1
+        "fail": 0
       },
       "gaps": [
-        {
-          "id": "T1.3",
-          "status": "fail",
-          "detail": "\"heliodesk_advisor\" allow.to_downstream.sly_data must be a list of field names; \"heliodesk_rfp_sealer\" allow.to_downstream.sly_data must be a list of field name"
-        },
         {
           "id": "T1.4",
           "status": "warn",
@@ -7323,7 +7313,7 @@
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "fail",
+        "T1.3": "pass",
         "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
@@ -7349,20 +7339,15 @@
       "siteUrl": "https://tariffledger-wujwo.netlify.app/",
       "agentUrl": "https://tariffledger-wujwo.netlify.app/tariff_ledger.network.json",
       "networkUrl": "https://tariffledger-wujwo.netlify.app/tariff_ledger",
-      "score": 86,
-      "grade": "B",
-      "loadable": false,
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
       "summary": {
-        "pass": 13,
+        "pass": 14,
         "warn": 1,
-        "fail": 1
+        "fail": 0
       },
       "gaps": [
-        {
-          "id": "T1.3",
-          "status": "fail",
-          "detail": "\"tariff_ledger_clerk\" allow.to_downstream.sly_data must be a list of field names; \"tariff_citation_sealer\" allow.to_downstream.sly_data must be a list of field "
-        },
         {
           "id": "T1.4",
           "status": "warn",
@@ -7372,7 +7357,7 @@
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "fail",
+        "T1.3": "pass",
         "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
@@ -7850,7 +7835,7 @@
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_get_court_state, website_read_case, website_open_case, website_set_replay, website_what_if, website_reset_what_ifs, website_show_page, websi"
+          "detail": "Incomplete: website_get_court_state, website_read_case, website_check_shared_source, website_open_case, website_set_replay, website_what_if, website_reset_what_"
         }
       ],
       "checks": {
@@ -7870,7 +7855,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 10,
+      "agents": 11,
       "error": null,
       "links": 2
     },
@@ -9087,20 +9072,15 @@
       "siteUrl": "https://diodeledger.pages.dev/",
       "agentUrl": "https://diodeledger.pages.dev/diode_ledger.network.json",
       "networkUrl": "https://diodeledger.pages.dev/diode_ledger",
-      "score": 86,
-      "grade": "B",
-      "loadable": false,
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
       "summary": {
-        "pass": 13,
+        "pass": 14,
         "warn": 1,
-        "fail": 1
+        "fail": 0
       },
       "gaps": [
-        {
-          "id": "T1.3",
-          "status": "fail",
-          "detail": "\"reconciliation_concierge\" allow.to_downstream.sly_data must be a list of field names"
-        },
         {
           "id": "T1.4",
           "status": "warn",
@@ -9110,7 +9090,7 @@
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "fail",
+        "T1.3": "pass",
         "T1.4": "warn",
         "T1.5": "pass",
         "T2.1": "pass",
@@ -10236,20 +10216,15 @@
       "siteUrl": "https://nhatghost.github.io/labellens-desk/",
       "agentUrl": "https://nhatghost.github.io/labellens-desk/labellens_desk.network.json",
       "networkUrl": "https://nhatghost.github.io/labellens-desk/labellens_desk",
-      "score": 78,
+      "score": 88,
       "grade": "B",
-      "loadable": false,
+      "loadable": true,
       "summary": {
-        "pass": 12,
+        "pass": 13,
         "warn": 1,
-        "fail": 2
+        "fail": 1
       },
       "gaps": [
-        {
-          "id": "T1.3",
-          "status": "fail",
-          "detail": "\"labellens_concierge\" allow.to_downstream.sly_data must be a list of field names; \"labellens_concierge\" allow.from_downstream.sly_data must be a list of field n"
-        },
         {
           "id": "T1.4",
           "status": "warn",
@@ -10264,7 +10239,7 @@
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "fail",
+        "T1.3": "pass",
         "T1.4": "warn",
         "T1.5": "fail",
         "T2.1": "pass",
@@ -11026,6 +11001,1086 @@
       "agents": 2,
       "error": null,
       "links": 0
+    },
+    {
+      "slug": "strategy-pre-study-desk",
+      "name": "Strategy Pre-Study Desk",
+      "description": "Arithmetic pre-study desk for trading strategy ideas: checks breakeven win rate, expectancy in R, profit factor and the chance a total is positive after N trades; saves named scenarios and freezes a read-only pre-study record behind a browser confirmation dialog and a version check. Two agents (desk_guide + prestudy_registrar) and four site actions; deterministic code produces every number and the model only explains.",
+      "team": "",
+      "siteUrl": "https://robin1987china.github.io/strategy-pre-study-desk/",
+      "agentUrl": "https://robin1987china.github.io/strategy-pre-study-desk/strategy_desk.network.json",
+      "networkUrl": "https://robin1987china.github.io/strategy-pre-study-desk/strategy_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_state, website_compute_study, website_save_scenario, website_freeze_study"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 6,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "glassbox",
+      "name": "Glassbox",
+      "description": "Browser-native DevTools, Stage 1 conformance checker (21 file rules S1-F1), and Section 3.2/5 security auditor (T1-T8) for the Open Agentic Web: 4-column interactive HTML+SVG swimlane topology map (including inline HTTPS MCP endpoints), copy-ready remediation patches, free-form side-by-side site comparison, JSON report export, SHA-256 attestations, and a zero-dependency 1-line `` Web Component (`/embed/glassbox-badge.js`). Works with zero API key or browser-direct BYOK for its 3-agent network; calls HarborHub after a consent card; callable by peers via its read-only action bridge (`inspect_site`, `run_conformance_audit`, `callerOrigins: [\"*\"]`) and A2A `/.well-known/agent-card.json`. Open source (MIT): https://github.com/kittenlabsxrm-web/glassbox",
+      "team": "kittenlabs-xrm",
+      "siteUrl": "https://glassbox.kittenlabs.dev/",
+      "agentUrl": "https://glassbox.kittenlabs.dev/glassbox_auditor.network.json",
+      "networkUrl": "https://glassbox.kittenlabs.dev/glassbox_auditor",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_inspect_site, website_crawl_federation, website_compare_sites, website_run_conformance_audit, website_publish_trust_attestation"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "harborhub-marine-registry",
+      "name": "HarborHub Marine Registry",
+      "description": "Clean 2-agent Open Agentic Website (MVP Profile 0.3) and federated berth registry companion to Glassbox: checks live slip availability and gates demo berth reservations behind an explicit human confirmation dialog (`effect: \"irreversible\"`). Callable by any peer via its read-only action bridge (`get_harbor_state`, `check_berth_availability`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/kittenlabsxrm-web/glassbox",
+      "team": "kittenlabs-xrm",
+      "siteUrl": "https://harbor-hub.kittenlabs.dev/",
+      "agentUrl": "https://harbor-hub.kittenlabs.dev/harbor_hub.network.json",
+      "networkUrl": "https://harbor-hub.kittenlabs.dev/harbor_hub",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_harbor_state, website_check_berth_availability, website_reserve_berth"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "altera-news",
+      "name": "Altera News",
+      "description": "Builds each news story from the press of rival countries: what is confirmed, what is disputed, and the strongest case on each side with the other side's reply, with a link on every point. Its agents check a claim against those stories, translate through partner site Lingo Bridge after Agent Customs checks it, and show how each answer was made. Callable by peers: its bridge shares eight read actions, claim check included, and a public MCP server.",
+      "team": "Alexandre Krispin (alexandre-k)",
+      "siteUrl": "https://news.packetwraith.site/",
+      "agentUrl": "https://news.packetwraith.site/agent/altera_news.network.json",
+      "networkUrl": "https://news.packetwraith.site/agent/altera_news",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_current_view, website_get_front_page, website_search_stories, website_check_claim, website_get_story, website_get_comments, website_get_"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 21,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "synthetic-panel",
+      "name": "Synthetic Panel",
+      "description": "Which headline will readers click? A small model that learned from 4,993 real headline tests compares 2 to 8 headlines for one article, in the visitor's browser and without a key. Its page reports where it helped four chatbots and where it didn't, and lets you rerun the test. Callable by peers: its bridge shares one read-only action, `second_opinion`.",
+      "team": "",
+      "siteUrl": "https://startupbros-com.github.io/synthetic-panel-agent/",
+      "agentUrl": "https://startupbros-com.github.io/synthetic-panel-agent/synthetic_panel.network.json",
+      "networkUrl": "https://startupbros-com.github.io/synthetic-panel-agent/synthetic_panel",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_headlines, website_second_opinion"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "story-desk",
+      "name": "Story Desk",
+      "description": "Paste a story and its headlines. The agent strikes any headline it finds the story contradicts, picks one, then asks Synthetic Panel, after a consent card, whether readers would click it. The panel gets the headlines, never the story.",
+      "team": "",
+      "siteUrl": "https://startupbros.github.io/agentic-web-caller-check/",
+      "agentUrl": "https://startupbros.github.io/agentic-web-caller-check/story_desk.network.json",
+      "networkUrl": "https://startupbros.github.io/agentic-web-caller-check/story_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_draft, website_commit_pick, website_use_headline"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "flight-rights-desk-second-opinion-lab",
+      "name": "Flight Rights Desk + Second Opinion Lab",
+      "description": "Computes what EU261, UK261, the US DOT refund rule and Canada APPR give a delayed, cancelled or bumped passenger, with a deterministic engine in the browser and the article behind every amount. Then asks other people's passenger-rights desks the same question through their action bridges, after a consent card that shows every field sent and with no AI key, and puts the answers side by side with the rule they turn on. Its lab sends known-answer cases to flight and food-allergen desks and shows which answers match the rule text. Callable by peers: its bridge shares `compute_entitlements`. Ships `second-opinion.js`, one reusable file for asking other sites with consent. Source (Apache-2.0): https://github.com/leesm9840/flight-rights-desk",
+      "team": "Seungmin Lee",
+      "siteUrl": "https://leesm9840.github.io/flight-rights-desk/",
+      "agentUrl": "https://leesm9840.github.io/flight-rights-desk/flight_rights_desk.network.json",
+      "networkUrl": "https://leesm9840.github.io/flight-rights-desk/flight_rights_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_info, website_find_airports, website_compute_entitlements, website_show_on_page, website_second_opinion, website_draft_claim_letter"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "finsecretary",
+      "name": "FinSecretary",
+      "description": "Private household secretary: keeps bills and documents in an encrypted vault in the browser, then asks separate supplier sites for prices after a consent card shows the exact message, only the kind of bill and an amount rounded to $5. Includes a live leak-attack test. The five partner sites are fictional demos. Works without an AI key; the chat uses the visitor's own. Callable by peers: its bridge shares a check for personal data in outgoing JSON.",
+      "team": "Amjad Urshad",
+      "siteUrl": "https://finsecretary.pages.dev/",
+      "agentUrl": "https://finsecretary.pages.dev/finsecretary.network.json",
+      "networkUrl": "https://finsecretary.pages.dev/finsecretary",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_household_overview, website_list_bills, website_get_budget, website_mark_bill_paid, website_open_page, website_inspect_outbound_json, we"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 18,
+      "error": null,
+      "links": 5
+    },
+    {
+      "slug": "sketch-desk",
+      "name": "Sketch Desk",
+      "description": "The whiteboard AI agents can draw on: describe a system and agents in your browser draw its architecture on a live board you can edit, review it for single points of failure and pin the findings to the boxes, then share it as a link that holds the whole diagram (no server). Callable by peers: its bridge shares render_diagram with every site, which turns nodes and arrows into a link that opens the diagram on Sketch Desk.",
+      "team": "Suraj Nandan",
+      "siteUrl": "https://sketch-desk.vercel.app/",
+      "agentUrl": "https://sketch-desk.vercel.app/sketch_desk.network.json",
+      "networkUrl": "https://sketch-desk.vercel.app/sketch_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_board, website_apply_board_changes, website_auto_layout, website_set_review_notes, website_get_share_link, website_render_diagram, websi"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 10,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "design-drill",
+      "name": "Design Drill",
+      "description": "System design interview practice: 8 questions, each with a checklist of what interviewers look for, and a coach that checks your notes against it. Asks Sketch Desk to draw your answer after a consent card, then decodes the returned link before pinning it to the question.",
+      "team": "Suraj Nandan",
+      "siteUrl": "https://design-drill-one.vercel.app/",
+      "agentUrl": "https://design-drill-one.vercel.app/design_drill.network.json",
+      "networkUrl": "https://design-drill-one.vercel.app/design_drill",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_drill_state, website_pick_question, website_pin_diagram"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "pranayoga-specialist",
+      "name": "PranaYoga Specialist",
+      "description": "Yoga, Pranayama (Nadi Shodhana, Sama Vritti 4-4-4-4), meditation soundscapes, on-device Self Alignment Mirror, and Class 12 exam-focus breathwork routines linked with SciLab 12.",
+      "team": "Patel Haresh",
+      "siteUrl": "https://pranayoga-specialist.ai.studio/",
+      "agentUrl": "https://pranayoga-specialist.ai.studio/agents/prana-yoga.network.json",
+      "networkUrl": "https://pranayoga-specialist.ai.studio/agents/prana-yoga",
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
+      "summary": {
+        "pass": 1,
+        "warn": 1,
+        "fail": 13
+      },
+      "gaps": [
+        {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "Invalid JSON: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
+          "status": "warn",
+          "detail": "Same-origin request returned HTTP 200"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        }
+      ],
+      "checks": {
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
+        "S.2": "pass",
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
+      },
+      "agents": 0,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "returnrights-desk",
+      "name": "ReturnRights Desk",
+      "description": "Deterministic consumer warranty, cooling-off withdrawal, repair-delay penalty, and payment-rail chargeback workbench across EU, UK, US, Ukraine, and Canada (3-agent Neuro SAN network in the visitor's browser, zero-key deterministic workbench + optional BYOK). Keeps personal order IDs, emails, and notes in a local-only vault outside AI tools, isolates irreversible Web Crypto SHA-256 claim-dossier sealing behind an explicit confirmation dialog with optimistic version checks and explicit `sly_data` fields, and calls Recalled? and FlightRights Desk across origins after Consent Cards. Callable by any peer via its action bridge sharing three public read-only statutory actions (`callerOrigins: [\"*\"]`). Open source: https://github.com/zheniaterehanew-ui/returnrights-desk",
+      "team": "Yevhen Tereshchenko (`@zheniaterehanew-ui`)",
+      "siteUrl": "https://zheniaterehanew-ui.github.io/returnrights-desk/",
+      "agentUrl": "https://zheniaterehanew-ui.github.io/returnrights-desk/returnrights_desk.network.json",
+      "networkUrl": "https://zheniaterehanew-ui.github.io/returnrights-desk/returnrights_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_state, website_evaluate_consumer_rights, website_check_dispute_rails, website_set_case_draft, website_add_evidence_item, website_se"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 10,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "signalcheckerhq-assistant",
+      "name": "SignalCheckerHQ Assistant",
+      "description": "Checks whether a crypto \"signal\" call really won: paste the call and the time it was posted, and two browser agents replay it hour by hour on real exchange prices, after fees and on margin at the posted leverage. Also answers leverage questions with data (liquidation price, position size, how much leverage a coin's real swings allowed). Read-only; refuses tips and predictions. Site-paid model, so no key is needed; bring your own key in the settings. Open source (Apache-2.0): https://github.com/signalcheckerhq/agentic-assistant",
+      "team": "Ilona Voitenco",
+      "siteUrl": "https://signalcheckerhq.org/assistant/?ref=agentic-web-list",
+      "agentUrl": "https://signalcheckerhq.org/assistant/signalcheckerhq_assistant.network.json",
+      "networkUrl": "https://signalcheckerhq.org/assistant/signalcheckerhq_assistant",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_check_signal_call, website_site_links, website_liquidation_price, website_position_size, website_leverage_survival, website_leverage_ceiling"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "claimlens",
+      "name": "ClaimLens",
+      "description": "Privacy-first medical claim denial and EOB auditor with a browser-local bidirectional PII airlock (`0 B` raw PII outbound, local `rehydrate()` appeal letters), bilingual EN/ZH indirect prompt injection quarantine, deterministic US/China payer-side math, 3-layer confirmed SHA-256 appeal receipts, and direct BYOK / Mozilla Otari support. Calls partner StatutoryRights Desk after a zero-PII consent card. Callable by peers: `get_airlock_capabilities` read bridge. Open-source MIT SDK (`@claimlens/pii-airlock` + ``): https://github.com/AshunFeiyu/claimlens",
+      "team": "AshunFeiyu",
+      "siteUrl": "https://claimlens-web.github.io/",
+      "agentUrl": "https://claimlens-web.github.io/claimlens.network.json",
+      "networkUrl": "https://claimlens-web.github.io/claimlens",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_audit_state, website_get_airlock_capabilities, website_load_synthetic_case, website_run_airlock_audit, website_inspect_redaction_diff, w"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"claimlens\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "statutoryrights-desk",
+      "name": "StatutoryRights Desk",
+      "description": "Stateless, zero-PII public statutory reference desk for US federal (ERISA, ACA, No Surprises Act, HIPAA) and China (NFRA `银保监办发〔2021〕7号`, PRC Insurance Law Arts. 16/17/23/24) health insurance appeal rights and deterministic deadline math, with primary `.gov`/`.gov.cn` links and a `RAW_PII_REJECTED` defense-in-depth guard. Callable by peers: its bridge shares `list_jurisdictions`, `lookup_statutory_rights`, and `check_appeal_deadline` with any site (`callerOrigins: [\"*\"]`). Open-source MIT: https://github.com/AshunFeiyu/claimlens",
+      "team": "AshunFeiyu",
+      "siteUrl": "https://statutory-rights-desk.github.io/",
+      "agentUrl": "https://statutory-rights-desk.github.io/statutory_rights.network.json",
+      "networkUrl": "https://statutory-rights-desk.github.io/statutory_rights",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_list_jurisdictions, website_lookup_statutory_rights, website_check_appeal_deadline"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"statutory_rights\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "radar-de-natalidad-agents",
+      "name": "Radar de natalidad agents",
+      "description": "Forecasts of first-grade pupils for the 136 towns of the Madrid region with a primary school, up to 2030/31, from open data. Agents may not give a number without its 80% interval and the method's measured past error; code checks every answer and sends a failed one back once. Callable by peers: its bridge shares seven reads with every site, with a read-only MCP server behind them.",
+      "team": "Antonio González Fernández",
+      "siteUrl": "https://radar-natalidad-agents.vercel.app/",
+      "agentUrl": "https://radar-natalidad-agents.vercel.app/radar_guide.network.json",
+      "networkUrl": "https://radar-natalidad-agents.vercel.app/radar_guide",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_find_forecast, website_get_region_outlook, website_rank_changes, website_count_classrooms, website_show_on_page, website_get_track_record, w"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 10,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "mi-cole-en-2030",
+      "name": "Mi cole en 2030",
+      "description": "School-planning sheet for one Madrid town. After a consent card it loads the Radar de natalidad agent network into its own page, on another origin, fills the sheet, and code checks every figure against the Radar's open API.",
+      "team": "Antonio González Fernández",
+      "siteUrl": "https://mi-cole-2030.vercel.app/",
+      "agentUrl": "https://mi-cole-2030.vercel.app/school_planner.network.json",
+      "networkUrl": "https://mi-cole-2030.vercel.app/school_planner",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_my_school, website_plan_my_school"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "al-limite-agents",
+      "name": "Al límite agents",
+      "description": "Ask whether a Spanish public body's no-tender contracts pile up just under the legal limit: 7,663 bodies, 1.47 million real contracts, each ratio with its 95% interval. Code checks every figure in the answer; no accusations, no company names. Callable by peers: its bridge shares six reads with every site, with a read-only MCP server behind them.",
+      "team": "Antonio González Fernández",
+      "siteUrl": "https://al-limite-agent.vercel.app/",
+      "agentUrl": "https://al-limite-agent.vercel.app/al_limite_guide.network.json",
+      "networkUrl": "https://al-limite-agent.vercel.app/al_limite_guide",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "pide-el-expediente",
+      "name": "Pide el expediente",
+      "description": "Drafts a request under Spain's transparency law for the files of a public body's minor contracts. After a consent card it loads the Al límite agent network into its own page, on another origin, and fills in the five newest contracts with file number, date, amount and official link.",
+      "team": "Antonio González Fernández",
+      "siteUrl": "https://pide-el-expediente.vercel.app/",
+      "agentUrl": "https://pide-el-expediente.vercel.app/pide_el_expediente.network.json",
+      "networkUrl": "https://pide-el-expediente.vercel.app/pide_el_expediente",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "plateletflow",
+      "name": "PlateletFlow",
+      "description": "Agentic blood bank network for Hyderabad hospitals: specialised agents forecast platelet shortage risk, evaluate expiry-safe transfers between hospitals, and propose dispatches that always require human approval. Publishes an agent manifest with 11 tools and a partner-hospital peer.",
+      "team": "Maduri Ashritha",
+      "siteUrl": "https://plateletflow-central.vercel.app/",
+      "agentUrl": "https://plateletflow-central.vercel.app/agent-manifest.json",
+      "networkUrl": "https://plateletflow-central.vercel.app/plateletflow_central",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_find_partner_hospitals, website_request_partner_inventory, website_get_transfer_history, website_get_hospital_inventory, website_get_expirin"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"plateletflow_central\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 16,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "cutline",
+      "name": "Cutline",
+      "description": "Browser studio for short videos: measures a draft Reel, points to slow moments worth cutting, and exports the edit in the visitor's browser. Its agents ask Pattern Atlas for a story structure and Lingo Bridge to adapt captions for another language, each on its own origin and only after a consent card. The guest studio needs no sign-in or AI key. Callable by peers: its bridge shares the read-only `suggest_trims` with every site, which takes a video's length and line times and returns where to trim.",
+      "team": "`TheDoomBoy-jab`",
+      "siteUrl": "https://creator-studio-pi-three.vercel.app/",
+      "agentUrl": "https://creator-studio-pi-three.vercel.app/cutline_studio.network.json",
+      "networkUrl": "https://creator-studio-pi-three.vercel.app/cutline_studio",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_timeline_findings, website_get_recent_reel_performance, website_get_music_brief, website_get_smart_merge_results, website_suggest_trims,"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 13,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "pattern-atlas",
+      "name": "Pattern Atlas",
+      "description": "A small public library of story structures for short videos (Mystery to Reveal, Before to After, Constraint Sprint), each with timed beats an editor or another agent can follow. Callable by peers: its bridge shares the read-only `list_patterns` with every site. Cutline is a live example caller.",
+      "team": "`TheDoomBoy-jab`",
+      "siteUrl": "https://pattern-atlas-omega.vercel.app/",
+      "agentUrl": "https://pattern-atlas-omega.vercel.app/pattern_atlas.network.json",
+      "networkUrl": "https://pattern-atlas-omega.vercel.app/pattern_atlas",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_list_patterns"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "toneage-agent",
+      "name": "ToneAge Agent",
+      "description": "Companion assistant for ToneAge, a free ear-age tone test: explains how the test works, what its seven tones (8-20 kHz) and rough age bands mean, hearing by age and how to protect your hearing, from a snapshot of the public ToneAge pages with source links. Declines to diagnose, run the test or give medical advice. Callable by peers: its bridge shares two public snapshot reads.",
+      "team": "MrKeltron",
+      "siteUrl": "https://mrkeltron.github.io/toneage-agent/",
+      "agentUrl": "https://mrkeltron.github.io/toneage-agent/toneage_agent.network.json",
+      "networkUrl": "https://mrkeltron.github.io/toneage-agent/toneage_agent",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_search_site_content, website_get_site_records"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
     }
   ],
   "edges": [
@@ -11414,10 +12469,6 @@
       "to": "svitlo-planner"
     },
     {
-      "from": "power-corner-demo",
-      "to": "recalldesk"
-    },
-    {
       "from": "off-grid-planner",
       "to": "svitlo-planner"
     },
@@ -11432,414 +12483,6 @@
     {
       "from": "specdrift-desk",
       "to": "agent-customs"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "accessrelay"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "additiveatlas"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agent-atlas"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agent-crash-test"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agent-customs"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agent-passport"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agent-porter"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agentcontract"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agentguard"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agenticmesh"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agentify-wizard"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "agenttrust"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "alderfield-airport-blanc"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "already-decided"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "ankommen-arrival-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "ankommen-bank-account-guide"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "ankommen-health-insurance-guide"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "ankommen-registration-guide"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "ankommen-residence-permit-guide"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "apex-supply"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "ask-the-sender"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "aurora-systems-careers-blindmesh"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "bandal-market"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "banksy-ai-agent-hub"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "banksy-ai-image-maker"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "blanc"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "blindmesh-candidate-vault-hub"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "bounty-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "brief-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "brightcoat-finishing-lot-trace-chain"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "carbonpulse-oracle"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "careaccess-directory"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "carebenefits-oracle"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "carerelay-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "cek-izin-pindar"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "chit-fernwick-brand-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "chit-hopwell-agency"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "chit-lena-s-sponsor-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "citation-mirror"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "citeguard-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "cityglide-autonomous-fleet"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "clearremit-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "cms-rate-oracle"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "coastal-asal-supply-depot"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "commontable"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "commontable-bondholders-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "commontable-ethiopia-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "commontable-imf-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "commontable-official-creditors-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "contractlens"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "conveyor-courier"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "corner-gadget-firm-offer"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "counterparty-check"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "dalbit-express"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "demo-bank-one-owed"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "demo-bank-two-owed"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "demo-lender-fictional"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "diodeledger-keydiode"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "disruption-ledger"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "dramadesk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "endpoint-primer"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "enque"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "estate-elder-law-attorney-directory"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "eurostudy-mobility-agentic-navigator"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "face-value"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "factgate"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "fairrelay-coordinator-hub"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "fairrelay-pareto-arbiter"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "firm-offer"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "fixworks"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "flightrights"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "flightrights-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "floodveya-open-agentic-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "forge-arena"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "gatehouse"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "get-my-discovery"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "gridshift-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "guild-street"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "haq"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "harbor-aid-co-op-fairrelay"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "harbor-goods-open-stall"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "harbor-supply-industrial-parts-diodeledger-peer"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "harborlight-library-of-things"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "harborlight-repair-cafe"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "helio-climate-tech-careers-blindmesh"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "heliodesk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "hitokoto"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "holovessel"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "invoice-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "ironclad-vault"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "isla-cacao-cooperative-pq-agent-trust"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "jeonse-guard"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "kasirku-rumah-arny"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "kestrel-powder-co-lot-trace-chain"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "keycheck"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "knot-verified"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "labellens-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "lantern-lane"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "larkspur-air-blanc"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "lead-time-widget"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "lease-law-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "lex-ny"
     },
     {
       "from": "fresh-catch",
@@ -11847,495 +12490,7 @@
     },
     {
       "from": "fresh-catch",
-      "to": "lingo-bridge"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "little-oven-pizza-conveyor"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "localrig-studio"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "localstay-wayweave"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "localtours-wayweave"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "lookbook-open-agentic-portrait-studio"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "lot-trace-chain-ridgeline-enclosures"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "lotgate-oracle"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "marrow-point-parcel"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "marrow-point-savings"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "medbill-shield"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "memory-court"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "memory-policy-audit"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "mendwell"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "mercy-community-clinic-fairrelay"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "meshweave-studio"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "metropass-experiences"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "mirage-labs-careers-red-team-peer-blindmesh"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "modelspec-atlas"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "momo-proof"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "mzigo-price-oracle"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "nandaseal-trust-studio"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "nettriage"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "nijama"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "northbar-steel-lot-trace-chain"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "northbeam-electronics-firm-offer"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "nutrishield-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "octopus-chaos-lab"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "off-grid-planner"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "old-mill-cacao-pq-agent-trust"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "one-notice"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "opc-fleet-studio"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "opc-review-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "open-agentic-guard"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "open-web-colosseum"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "openrfq-procurement-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "openweb-trust-discovery-hub"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "opportunity-compass"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "out-of-how-many"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "overlap"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "owed"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "paf-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "pantryguard-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "partsloop"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "petri"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "pinjam-aman"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "pinned"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "plainly-agentic-edition"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "posko-siaga"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "power-corner-demo"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "pq-agent-trust"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "prazo-certo"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "pricing-beacon"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "promise-math"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "quakeshield-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "quick-cacao-traders-pq-agent-trust"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "quorumbus"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "rayo"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "reading-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "readout"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "recalled"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "redwharf-couriers"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "registry-reader"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "releasesignal"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "repairlink"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "replication-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "rera-saathi"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "resilient-open-web-concierge"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "retrofit"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "rift-valley-grain-livestock-co-op"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "rightsmesh-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "rogue-vendor-red-team-testbed-diodeledger-peer"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "rulecard"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "runglab-trust-peer"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "saffron-table-demo-cafe"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "sampling-plan-widget"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "scopegate-studio"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "second-helping"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "servicebridge"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "shambalink"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "shiftrelay"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "shutdown-clerk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "siaga"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "siwa-ai"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "soi"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "sokorelay-procurement-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "solarsense-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "somali-opportunity-network"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "sow-clock"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "specdrift-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "speciate"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "spendlens-desk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "statuteclock"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "steward"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "strategy-shelf-demo"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "svitlo-planner"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "tally-house-guild-street-arbiter"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "tariffledger"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "the-olan-alum-int-assistant"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "the-open-agentic-web-challenge"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "three-numbers"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "tnjobs-pay"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "trido"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "trip-relay"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "tripsteward-concierge"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "trustdesk"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "upstream"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "vektorzero-labs"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "velvet-broker"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "venueledger"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "veriforge-audit"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "veriweb"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "visadesk-wayweave"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "voiceloom"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "volta-audio-firm-offer"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "voltparts"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "w3gent"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "wage-floor"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "wayweave"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "windbell-grand-hotel-blanc"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "wren-ash"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "yourownauto"
-    },
-    {
-      "from": "fresh-catch",
-      "to": "yourownauto-nhtsa-audit-node"
+      "to": "already-decided"
     },
     {
       "from": "carerelay-desk",
@@ -12632,6 +12787,54 @@
     {
       "from": "posko-siaga",
       "to": "siaga"
+    },
+    {
+      "from": "glassbox",
+      "to": "harborhub-marine-registry"
+    },
+    {
+      "from": "harborhub-marine-registry",
+      "to": "glassbox"
+    },
+    {
+      "from": "altera-news",
+      "to": "lingo-bridge"
+    },
+    {
+      "from": "story-desk",
+      "to": "synthetic-panel"
+    },
+    {
+      "from": "design-drill",
+      "to": "sketch-desk"
+    },
+    {
+      "from": "returnrights-desk",
+      "to": "recalled"
+    },
+    {
+      "from": "returnrights-desk",
+      "to": "flightrights-desk"
+    },
+    {
+      "from": "claimlens",
+      "to": "statutoryrights-desk"
+    },
+    {
+      "from": "mi-cole-en-2030",
+      "to": "radar-de-natalidad-agents"
+    },
+    {
+      "from": "pide-el-expediente",
+      "to": "al-limite-agents"
+    },
+    {
+      "from": "cutline",
+      "to": "pattern-atlas"
+    },
+    {
+      "from": "cutline",
+      "to": "lingo-bridge"
     }
   ]
 }
