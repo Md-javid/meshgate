@@ -228,6 +228,7 @@ function table() {
       re.addEventListener('click', () => reaudit(s, re));
       const badge = h('button', { class: 'btn btn-xs btn-ghost', type: 'button', title: 'Copy README badge Markdown' }, 'Badge');
       badge.addEventListener('click', () => copy(`[![MVP score](${badgeUrl(s.slug)})](${new URL(`./atlas.html#${s.slug}`, location.href).href})`, badge));
+      const ask = s.loadable ? h('a', { class: 'btn btn-xs', href: `./index.html?ask=${encodeURIComponent(s.name)}`, title: 'Ask this site a question through MeshGate' }, 'Ask') : null;
       const open = h('a', { class: 'btn btn-xs btn-ghost', href: `./index.html?audit=${encodeURIComponent(s.networkUrl || s.agentUrl)}` }, 'Open');
       return h(
         'tr',
@@ -248,7 +249,7 @@ function table() {
         ),
         h('td', {}, s.gaps.length ? h('div', { class: 'gaps' }, s.gaps.slice(0, 5).map(g => h('span', { class: `tag ${g.status === 'fail' ? 'tag-gated' : ''}`, title: `${g.id} ${CHECK_TITLES[g.id] || ''}: ${g.detail}` }, `${g.status === 'fail' ? '✘' : '!'} ${g.id}`))) : h('span', { class: 'tag tag-ro' }, 'no gaps')),
         h('td', { class: 'hide-md mono' }, String(s.links)),
-        h('td', {}, h('div', { class: 'row-actions' }, re, open, badge))
+        h('td', {}, h('div', { class: 'row-actions' }, ask, re, open, badge))
       );
     })
   );

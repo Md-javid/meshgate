@@ -77,5 +77,10 @@ for (const file of ['llms.txt', 'self-test.html', 'index.html', '.nojekyll']) {
   }
 }
 
+await import('./test-search.mjs').catch(e => {
+  console.error(`✘ site search: ${e.message}`);
+  problems += 1;
+});
+
 console.log(problems ? `\n${problems} problem(s)` : '\nAll checks passed');
 process.exitCode = problems ? 1 : 0;

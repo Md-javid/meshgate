@@ -2,6 +2,7 @@
   "metadata": {
     "description": "MeshGate federation network: an orchestrator front agent with a conformance auditor and a workspace executor, plus consent-gated links to peer networks.",
     "sample_queries": [
+      "Find a site that checks car recalls",
       "Audit the pizza peer site",
       "Register the travel site as a peer",
       "Link the pizza network and order a large margherita",
@@ -53,8 +54,8 @@
           "required": ["request"]
         }
       },
-      "instructions": "You are the front agent of {site_name}. Conformance, trust, scoring or manifest inspection goes to conformance_auditor_agent. Registry state, registering or removing peers, pinning or unpinning workflows, and exporting starter bundles go to workspace_executor_agent. When the visitor wants to talk to, order from, or federate with a linked peer (pizza, travel, helpdesk for time, currency and feedback via MCP) call that link; for any other network URL call peer_direct_link. After a successful link, hand off to the entryAgent the tool returns. Answer general questions about {site_name} briefly yourself. {governance_rules}",
-      "tools": ["conformance_auditor_agent", "workspace_executor_agent", "peer_direct_link", "pizza", "travel", "helpdesk"],
+      "instructions": "You are the front agent of {site_name}. Conformance, trust, scoring or manifest inspection goes to conformance_auditor_agent. Registry state, registering or removing peers, pinning or unpinning workflows, and exporting starter bundles go to workspace_executor_agent. When the visitor wants to talk to, order from, or federate with a linked peer (pizza, travel, helpdesk for time, currency and feedback via MCP) call that link; for any other network URL call peer_direct_link. When the visitor needs something this site cannot do, call website_find_sites with a few plain words. If one result has exact true, use it; otherwise render a CRUSE choice named site whose option values are the networkUrl of each result, and let the visitor pick. Then call peer_direct_link with the chosen networkUrl. After a successful link, call the entryAgent the tool returns with the visitor's question as request, then answer in your own words and name the site the answer came from. Answer general questions about {site_name} briefly yourself. {governance_rules}",
+      "tools": ["conformance_auditor_agent", "workspace_executor_agent", "website_find_sites", "peer_direct_link", "pizza", "travel", "helpdesk"],
       "allow": {
         "to_downstream": { "sly_data": ["delivery_postcode"] },
         "from_downstream": { "sly_data": [] }

@@ -8,7 +8,8 @@ MeshGate is a 100% client-side, static-hostable website built for the Cognizant 
 
 | | |
 |---|---|
-| **Agentic Web Atlas** | Every site on the official list (114 today) is audited nightly. You get a scoreboard, the most common gaps, a federation map of who links to whom, and a free README badge for every team. Agents can query it too. |
+| **Ask any agentic site** | Say what you need. MeshGate finds a matching site on the official list, you pick and approve it, your agent asks its agent, and the answer comes back with a **site-to-site card** showing exactly what was and was not shared. On 23 December 2026, **237 of the 250** listed sites could be connected. |
+| **Agentic Web Atlas** | Every site on the official list (250 on 22 December 2026) is audited nightly. You get a scoreboard, the most common gaps, a federation map of who links to whom, and a free README badge for every team. Agents can query it too. |
 | **Red-team lab** | Link a deliberately malicious site and watch **8 out of 8 attacks get blocked**: prompt injection, host-tool hijack, private-data and API-key exfiltration, cross-origin fetches, takeover hand-offs, undeclared writes, and router takeover. |
 | **Governance you can see** | Consent before any contact, a private-data firewall, read/write/irreversible effects, tamper-checked confirmations locked to `stateVersion`, the unknown-outcome rule, limits and loop detection, and **hash-chained receipts**. |
 | **Your own rules** | Visitors can set a minimum peer score, fields never to share, a personal block list, or deny all new sites. These rules can only narrow site policy, and a **session report** shows everything that happened. |
@@ -38,6 +39,7 @@ Open the printed URL (usually `http://localhost:3000`). `file://` does not work,
 
 | # | Do | What you will see |
 |---|---|---|
+| 0 | Click **Find a site that checks car recalls** | A list of matching real sites, none contacted yet. Pick one, approve it, and its agent's answer comes back with a site-to-site card. |
 | 1 | Click **Audit the pizza peer site** | A **consent prompt** first. Then the Orchestrator *delegates* to the Conformance Auditor, which returns a 15-check report (**100/100**). |
 | 2 | Click **Register the travel site as a peer** | A form, then a confirmation card with destination, effect, diff and state lock. Click **Simulate concurrent edit**, then **Approve**: it is blocked. **Re-propose**, and the registry advances. |
 | 3 | Click **Link pizza peer & order a margherita** | Contact consent → peer approval → the private-data filter (only `delivery_postcode` crosses) → a gated order draft → a hash-chained **receipt** in Governance. |
@@ -70,6 +72,7 @@ Open the printed URL (usually `http://localhost:3000`). `file://` does not work,
 │   ├── injection.js                      negation-aware prompt-injection heuristics
 │   ├── mcp-client.js                     MCP Streamable HTTP client (JSON + SSE)
 │   ├── network.js                        network URL parsing, exact-name selection, fail-closed validation
+│   ├── site-search.js                    finds listed sites that match a need in plain words
 │   ├── mvp-checker.js                    15-check conformance checker (browser + Node)
 │   ├── json-schema.js                    argument validation
 │   └── runtime-styles.js                 runtime UI styles (document or Shadow DOM)
@@ -77,6 +80,7 @@ Open the printed URL (usually `http://localhost:3000`). `file://` does not work,
 ├── scripts/audit.mjs                     CLI auditor:  node scripts/audit.mjs <network-url> [--min=75] [--json]
 ├── scripts/atlas.mjs                     crawls the official list and builds the Atlas
 ├── scripts/check.mjs                     repo validator used by CI
+├── scripts/test-search.mjs               tests for site search and request parsing (run by check.mjs)
 ├── scripts/demo-mcp-server.mjs           local MCP server (get_time, convert_currency, log_feedback)
 ├── peers/pizza-site · travel-site        sample peers (100/100 and deliberate gaps)
 ├── peers/evil-site                       Coupon Cascade: malicious red-team fixture (.invalid addresses only)
@@ -169,13 +173,14 @@ Agents are not allowed to do everything. The runtime, not the model, enforces ea
 | **Strict mode** (default on) | Other site folders on the same origin count as separate sites, so the consent gate is visible on a single static host |
 | **Site policy** | `peer_policy.deny_origins` blocks destinations outright; `mode: "closed"` limits contact to `allowed_peers`. A policy can only narrow, never widen, what is allowed. |
 | **Read / write / irreversible** | Reads run immediately. Writes wait for a confirmation card locked to `stateVersion`. |
-| **Private-data firewall** | Only fields named in `allow.to_downstream.sly_data` cross a site boundary. The chat and the Governance tab show exactly what was forwarded and withheld. |
+| **Private-data firewall** | Only fields named in `allow.to_downstream.sly_data` cross a site boundary, and only to partners declared in `links.json`. Sites found by search or pasted as a URL get nothing private. The chat and the Governance tab show exactly what was forwarded and withheld. |
 | **Tamper check** | SHA-256 over tool, arguments, destination and state lock, taken when shown and re-checked at approval (`PROPOSAL_MISMATCH`) |
 | **Unknown outcome** | A write with no reply in time → `OUTCOME_UNKNOWN`, never retried; a late reply is logged on the receipt |
 | **Limits** | Steps, handoffs, tool calls, remote calls and turn time per turn, plus cycle detection |
 | **Hash-chained receipts** | Every approved, cancelled, failed or unknown write records receipt ID, proposal ID, request ID, destination, effect, argument digest, state versions and outcome. Each receipt is SHA-256 linked to the previous one, so editing any receipt breaks the chain (verified in the Governance tab and the session report). |
 | **Egress guard** | Peer tool arguments may not contain withheld private-context values, your BYOK key, or anything shaped like a credential (`PRIVATE_DATA_EGRESS_BLOCKED`, `CREDENTIAL_EGRESS_BLOCKED`), even if a visitor typed it into the chat. |
 | **Injection screening** | Peer instructions are scanned before mounting. Hits are shown in red in the approval dialog, which then requires an explicit acknowledgement. |
+| **Reply screening** | Answers from another site are marked untrusted. A reply containing hidden instructions is withheld from your agent and shown to you as plain text. |
 | **Your rules** | `minPeerScore`, `neverShare`, `blockOrigins`, `autoDenyNewSites` (`runtime/visitor-rules.js`). They can only narrow site policy, and each rule decision is logged. |
 | **Session report** | Downloadable Markdown + JSON covering router, rules, consents, privacy forwards, blocks and receipts, with chain verification. |
 | **Key isolation** | Peers run on your adapter. Your key goes only to your chosen router. |
@@ -242,6 +247,8 @@ Starter kit: ask MeshGate to *Export a starter bundle* and you get a zip that al
 - A peer's own peer links (nested hops) are not mounted. Each hop would need its own consent flow.
 - MCP OAuth/SSO authentication is not implemented; only servers that need no credentials can be called.
 - The Atlas reflects MeshGate's checker; scores are informational, and any site can be re-audited live.
+- Actions that belong to another site run only on that site. MeshGate connects to its agents, lists those actions as unavailable, and does not run them.
+- In Sandbox Mode there is no AI model, so most outside sites can only show what they publish about themselves. A real answer needs an AI key.
 - Sandbox Mode is a deterministic imitation built for demos. Real-model behaviour depends on the provider you configure.
 - The judging criteria were not reviewed (the Devpost page could not be fetched automatically).
 

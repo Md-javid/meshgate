@@ -4,6 +4,7 @@ import { getState, subscribe, resetRegistry } from './site-actions.js';
 import { embedSnippet } from './components/agentic-web-widget.js';
 
 const QUICK_PROMPTS = [
+  { label: 'Find a site that checks car recalls', prompt: 'Find a site that checks car recalls' },
   { label: 'Audit the pizza peer site', prompt: 'Audit the pizza peer site' },
   { label: 'Register the travel site as a peer', prompt: 'Register the travel site as a peer' },
   { label: 'Link pizza peer & order a margherita', prompt: 'Link the pizza network and order a large margherita' },
@@ -484,6 +485,8 @@ function summarize(evt) {
       return `${d.name} · ${d.score}/100 · ${d.origin}`;
     case 'peer:linked':
       return `${d.peerId} mounted · ${(d.agents || []).length} agents`;
+    case 'peer:exchange':
+      return `${d.from} asked ${d.to} · shared ${(d.shared || []).join(', ') || 'nothing private'}${(d.flagged || []).length ? ' · reply withheld' : ''}`;
     case 'peer:denied':
       return `${d.origin} denied`;
     case 'peer:unlinked':
@@ -754,7 +757,7 @@ async function main() {
     modalRoot: document.body,
     primary: true,
     privateContext: DEMO_PRIVATE_CONTEXT,
-    placeholder: 'Ask the Orchestrator — audit, register, link, export…'
+    placeholder: 'Say what you need, for example: Find a site that explains bank letters'
   });
 
   window.meshgate = runtime;
@@ -790,6 +793,13 @@ async function main() {
   renderTrace();
   renderGovernance({ includePrivate: true });
   auditLinks();
+  const askSite = new URLSearchParams(location.search).get('ask');
+  if (askSite) {
+    history.replaceState(null, '', location.pathname);
+    setView('center');
+    runtime.view.input.value = `Ask "${askSite.replace(/["“”\n]/g, '').slice(0, 80)}": `;
+    runtime.view.input.focus();
+  }
   const deepAudit = new URLSearchParams(location.search).get('audit');
   if (deepAudit && /^https?:\/\//i.test(deepAudit)) {
     $('#connect-url').value = deepAudit;

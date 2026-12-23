@@ -63,6 +63,9 @@ export const RUNTIME_CSS = `
 .agw-return .agw-tool-k { color: var(--agw-ok); }
 .agw-return-bad .agw-tool-k, .agw-return-bad .agw-arrow { color: var(--agw-fail); }
 .agw-tool { border: 1px solid var(--agw-border); border-radius: var(--agw-radius); background: var(--agw-panel); font-size: 12px; }
+.agw-exchange { border-color: color-mix(in srgb, var(--agw-ok) 40%, var(--agw-border)); }
+.agw-exchange-bad { border-color: var(--agw-fail); }
+.agw-exchange strong { color: var(--agw-text); font-weight: 600; }
 .agw-tool > summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 6px 10px; cursor: pointer; flex-wrap: wrap; }
 .agw-tool > summary::-webkit-details-marker { display: none; }
 .agw-tool > summary::after { content: "+"; margin-left: auto; font-family: var(--agw-mono); color: var(--agw-dim); }

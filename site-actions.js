@@ -1,4 +1,5 @@
 import { auditManifest, publicReport } from './runtime/mvp-checker.js';
+import { searchSites } from './runtime/site-search.js';
 
 const STORAGE_KEY = 'meshgate.registryState.v2';
 const MIN_TRUST_SCORE = 40;
@@ -12,6 +13,12 @@ function loadable(report) {
 
 function securityBlocked(report) {
   return (report.securityBlockers || []).length > 0;
+}
+
+async function loadAtlas() {
+  const res = await fetch(new URL('./atlas/atlas.json', import.meta.url).href, { cache: 'no-store' });
+  if (!res.ok) throw codeError('ATLAS_UNAVAILABLE', 'The atlas has not been generated yet (run node scripts/atlas.mjs).');
+  return res.json();
 }
 
 const listeners = new Set();
@@ -720,9 +727,7 @@ export const actions = [
       additionalProperties: false
     },
     async handler({ query = '', grade, top = 5 } = {}) {
-      const res = await fetch(new URL('./atlas/atlas.json', import.meta.url).href, { cache: 'no-store' });
-      if (!res.ok) throw codeError('ATLAS_UNAVAILABLE', 'The atlas has not been generated yet (run node scripts/atlas.mjs).');
-      const atlas = await res.json();
+      const atlas = await loadAtlas();
       const q = String(query).toLowerCase().trim();
       const ranked = atlas.sites.slice().sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.name.localeCompare(b.name));
       const results = ranked
@@ -737,6 +742,25 @@ export const actions = [
         .sort((a, b) => b.sites - a.sites)
         .slice(0, 3);
       return { generatedAt: atlas.generatedAt, totals: atlas.totals, query: q || null, grade: grade || null, results, commonGaps, atlasPage: new URL('./atlas.html', import.meta.url).href };
+    }
+  },
+  {
+    name: 'find_sites',
+    description: 'Find websites whose agents can help with something the visitor needs, using the public list of audited agentic websites. Contacts none of them. Returns name, description, trust score and networkUrl; pass a networkUrl to peer_direct_link to ask that site.',
+    effect: 'read',
+    inputSchema: {
+      type: 'object',
+      required: ['need'],
+      properties: {
+        need: { type: 'string', title: 'What do you need?', description: 'A few plain words, or the exact name of a site', minLength: 2, maxLength: 200 },
+        top: { type: 'integer', title: 'How many', minimum: 1, maximum: 8, default: 4 }
+      },
+      additionalProperties: false
+    },
+    async handler({ need, top = 4 }) {
+      const atlas = await loadAtlas();
+      const self = new URL('./meshgate', import.meta.url).href;
+      return { need, searched: atlas.sites.filter(s => s.loadable).length, listBuiltAt: atlas.generatedAt, results: searchSites(atlas.sites, need, { top, exclude: [self] }) };
     }
   },
   {

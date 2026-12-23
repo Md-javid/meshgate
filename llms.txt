@@ -35,6 +35,7 @@ How an AI agent should use this site:
 
 - [atlas.html](/atlas.html): the Agentic Web Atlas, a nightly audit of every site on the official list with a scoreboard, common gaps, federation map and README badges
 - [atlas/atlas.json](/atlas/atlas.json): machine-readable atlas data (scores, gaps, federation edges)
+- Ask the Orchestrator: "Find a site that checks car recalls" (action `find_sites`, read-only; contacts nobody until the visitor picks and approves a site)
 - Ask the Conformance Auditor: "Which sites rank highest in the atlas?" (action `atlas_lookup`, read-only)
 
 ## For developers

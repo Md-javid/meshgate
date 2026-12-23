@@ -64,7 +64,7 @@
     .g-F, .g-none { color: var(--fail); }
     .gaps { display: flex; gap: 4px; flex-wrap: wrap; }
     .gaps .tag { cursor: help; }
-    .row-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .row-actions { display: grid; grid-template-columns: repeat(2, max-content); gap: 4px; }
     .tip { position: fixed; z-index: 50; pointer-events: none; background: rgba(20, 20, 22, .96); border: 1px solid var(--border-strong); border-radius: 4px; padding: 7px 9px; font-size: 12px; max-width: 280px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
     .tip b { display: block; margin-bottom: 2px; }
     .tip span { color: var(--muted); font-size: 11.5px; }

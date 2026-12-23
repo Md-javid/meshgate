@@ -89,7 +89,8 @@ export function validateNetwork(doc, { frontMan, isTool = () => false, isLink = 
     for (const dir of ['to_downstream', 'to_upstream', 'from_downstream', 'from_upstream']) {
       const list = a.allow?.[dir]?.sly_data;
       if (list === undefined) continue;
-      if (!Array.isArray(list) || list.some(k => typeof k !== 'string')) errors.push(`"${a.name}" allow.${dir}.sly_data must be a list of field names`);
+      if (isObject(list) || typeof list === 'boolean') warnings.push(`"${a.name}" allow.${dir}.sly_data is not a list of field names; it is treated as "share nothing"`);
+      else if (!Array.isArray(list) || list.some(k => typeof k !== 'string')) errors.push(`"${a.name}" allow.${dir}.sly_data must be a list of field names`);
       else if (list.includes('*')) warnings.push(`"${a.name}" allow.${dir}.sly_data uses "*"; private fields must be named explicitly, so the wildcard is ignored`);
     }
   });

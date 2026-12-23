@@ -14,7 +14,8 @@ The Worldwide Agentic Web lets one site's agents load another site's agent netwo
 
 | | |
 |---|---|
-| **Agentic Web Atlas** | All **114** sites on the official list are audited nightly by a GitHub Action. The Atlas shows a scoreboard, the most common gaps, a federation map (75 links between listed sites), and a **free README badge for every team**. The auditor agent can answer "Which sites rank highest?". |
+| **Ask any agentic site** | Say what you need in plain words. MeshGate finds a matching site, you approve it, and your agent gets an answer from its agent. A **site-to-site card** shows what was and was not shared. On 23 December 2026, 237 of 250 listed sites could be connected. |
+| **Agentic Web Atlas** | All **250** sites on the official list are audited nightly by a GitHub Action. The Atlas shows a scoreboard, the most common gaps, a federation map (401 links between listed sites), and a **free README badge for every team**. The auditor agent can answer "Which sites rank highest?". |
 | **Red-team lab** | A deliberately malicious fixture site (Coupon Cascade) attacks MeshGate in 8 ways. **All 8 are blocked**, each with evidence: injection screening, tool scoping, the private-data and credential egress guards, origin containment, hand-off rules, write gating, and router isolation. |
 | **Visitor-owned rules** | Minimum peer score, never-share fields, a personal block list, and deny-new-sites. They can only narrow site policy. A downloadable **session report** with a **SHA-256 hash-chained receipt log** shows everything that happened; editing any receipt breaks the chain. |
 | **Spec-complete runtime** | Neuro SAN networks, exact-name peer loading, consent before contact, **true agent-to-agent delegation with results returned**, **real MCP tool calls** (Streamable HTTP, approved before discovery), CRUSE components, unknown-outcome handling, and pluggable inference. |
@@ -22,9 +23,9 @@ The Worldwide Agentic Web lets one site's agents load another site's agent netwo
 
 ## Evidence it works
 - **Interoperability:** the self-test passes §6.2–§6.7 against `little_oven_pizza` from raw.githubusercontent.com. §6.1 is a warn on localhost and passes on HTTPS.
-- **Ecosystem audit:** 114 sites audited, 107 loadable, average 97/100, 75 federation edges.
+- **Ecosystem audit:** 250 sites audited, 232 loadable, average 95/100, 401 federation edges (22 December 2026).
   - The injection check (S.4) is negation-aware.
-  - It produced **zero false positives** across all 114 real sites. Protective rules such as "never include API keys" are recognised as safe.
+  - It produced **zero false positives** across the 114 real sites listed when it was tuned. Protective rules such as "never include API keys" are recognised as safe.
 - **Red team:** 8 attacks, 8 blocked. `node scripts/audit.mjs …/peers/evil-site/coupon_cascade` flags S.3 and S.4, and the grade is capped at D.
 - **Governance:** consent, rules, egress blocks, unknown outcomes and receipts were all exercised in the browser. The receipt chain verifies, and editing a receipt breaks it.
 - **MCP:** a real MCP server (`scripts/demo-mcp-server.mjs`) was discovered after consent.
@@ -47,7 +48,7 @@ The Worldwide Agentic Web lets one site's agents load another site's agent netwo
 
 ## Try it in 3 minutes
 1. Run `npx serve .` (or open the deployed link).
-2. Click the four quick prompts, approving the consent and confirmation dialogs.
+2. Click the five quick prompts, approving the consent and confirmation dialogs.
 3. Open **Atlas ↗** and **Red-team ↗**, and click **Launch attack**.
 4. In **Governance**, set *Your rules* and click **Download session report**.
 5. Open **Self-test ↗** and click **Run all checks**.
@@ -56,7 +57,8 @@ The Worldwide Agentic Web lets one site's agents load another site's agent netwo
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00 | Atlas page | "This is every site on the official Agentic Web list, audited last night. 114 sites, where they fall short, and who links to whom." |
+| 0:00 | Atlas page | "This is every site on the official Agentic Web list, audited last night. 250 sites, where they fall short, and who links to whom." |
+| 0:15 | *Find a site that checks car recalls*, pick, approve, the site-to-site card | "I say what I need. MeshGate finds a site, I approve it, and my agent asks its agent. This card shows what was shared: nothing private." |
 | 0:25 | Command center: *Audit the pizza peer site*, then the consent prompt | "MeshGate itself is an agentic site. Nothing is fetched until I allow it. The Orchestrator delegates to the Auditor and gets the answer back." |
 | 0:50 | *Register travel*, *Simulate concurrent edit*, *Approve* | "Writes need my approval and are locked to the state I reviewed. A concurrent edit makes approval fail safely." |
 | 1:15 | *Link pizza & order*, the privacy notice | "Only my postcode crosses to the peer. My name and loyalty ID never leave." |

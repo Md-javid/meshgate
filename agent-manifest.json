@@ -1,7 +1,7 @@
 {
   "brand": "MeshGate",
   "description": "Open Agentic Website, peer-linking federation hub, and Worldwide Agentic Web MVP Profile conformance lab. Audit, approve, link and invoke other agentic sites entirely in the browser.",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "profile": "mvp-0.3",
   "networks": [
     {
@@ -11,6 +11,7 @@
       "description": "Federation hub: audits agentic websites against the MVP profile, manages a consent-gated peer registry, and links peer networks into the browser after user approval.",
       "tags": ["agentified-website", "federation", "conformance", "governance"],
       "sample_queries": [
+        "Find a site that checks car recalls",
         "Audit the pizza peer site",
         "Audit all declared peer links",
         "Register the travel site as a peer",
@@ -74,13 +75,14 @@
   "actions": {
     "version": 1,
     "module": "./site-actions.js",
-    "agentTools": ["get_state", "audit_peer_url", "atlas_lookup", "register_peer", "remove_peer", "pin_workflow", "unpin_workflow", "export_bundle"]
+    "agentTools": ["get_state", "audit_peer_url", "atlas_lookup", "find_sites", "register_peer", "remove_peer", "pin_workflow", "unpin_workflow", "export_bundle"]
   },
   "widget": {
     "component": "./components/agentic-web-widget.js",
     "tag": "agentic-web-widget",
     "welcome": "Connected to **MeshGate**. I can audit agentic sites against the MVP profile, manage the federation registry, and link peer networks after you approve them.",
     "quickPrompts": [
+      "Find a site that checks car recalls",
       "Audit the pizza peer site",
       "Register the travel site as a peer",
       "Link the pizza network and order a large margherita",
