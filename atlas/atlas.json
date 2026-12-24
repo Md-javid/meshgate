@@ -1,88 +1,88 @@
 {
-  "generatedAt": "2026-12-23T09:55:12.636Z",
+  "generatedAt": "2026-12-24T10:16:07.851Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 273,
-    "audited": 273,
-    "loadable": 259,
+    "sites": 293,
+    "audited": 293,
+    "loadable": 279,
     "averageScore": 95,
-    "edges": 188,
-    "externalLinks": 85
+    "edges": 200,
+    "externalLinks": 94
   },
   "checkStats": {
     "D.1": {
-      "pass": 258,
-      "warn": 7,
+      "pass": 277,
+      "warn": 8,
       "fail": 8
     },
     "S.1": {
-      "pass": 264,
+      "pass": 284,
       "warn": 8,
       "fail": 1
     },
     "S.2": {
-      "pass": 273,
+      "pass": 293,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 265,
+      "pass": 285,
       "warn": 0,
       "fail": 8
     },
     "S.4": {
-      "pass": 263,
+      "pass": 283,
       "warn": 0,
       "fail": 10
     },
     "T1.1": {
-      "pass": 265,
+      "pass": 285,
       "warn": 0,
       "fail": 8
     },
     "T1.2": {
-      "pass": 265,
+      "pass": 285,
       "warn": 0,
       "fail": 8
     },
     "T1.3": {
-      "pass": 259,
+      "pass": 279,
       "warn": 0,
       "fail": 14
     },
     "T1.4": {
-      "pass": 132,
-      "warn": 132,
+      "pass": 140,
+      "warn": 144,
       "fail": 9
     },
     "T1.5": {
-      "pass": 244,
-      "warn": 16,
+      "pass": 263,
+      "warn": 17,
       "fail": 13
     },
     "T2.1": {
-      "pass": 264,
+      "pass": 284,
       "warn": 1,
       "fail": 8
     },
     "T2.2": {
-      "pass": 265,
+      "pass": 285,
       "warn": 0,
       "fail": 8
     },
     "T2.3": {
-      "pass": 262,
+      "pass": 282,
       "warn": 3,
       "fail": 8
     },
     "T2.4": {
-      "pass": 260,
+      "pass": 280,
       "warn": 5,
       "fail": 8
     },
     "T3.1": {
-      "pass": 264,
+      "pass": 284,
       "warn": 1,
       "fail": 8
     }
@@ -1409,6 +1409,82 @@
       "agents": 2,
       "error": null,
       "links": 5
+    },
+    {
+      "slug": "openrfq-supplier-a",
+      "name": "OpenRFQ Supplier A",
+      "description": "A steel sheet supplier's sales desk: quotes on an RFQ from its own published price book, so a buyer can pin the quote to the exact file by SHA-256. Its billing desk sends the delivery note and invoice for a purchase order, and the site re-runs the award and invoice match from the signed record. Also serves its catalog as a UCP Catalog endpoint. Callable by peers: the OpenRFQ Procurement Desk asks it after a consent card.",
+      "team": "Komal Vardhan Lolugu",
+      "siteUrl": "https://lab-sa.komalvardhan.com/",
+      "agentUrl": "https://lab-sa.komalvardhan.com/supplier_a.network.json",
+      "networkUrl": "https://lab-sa.komalvardhan.com/supplier_a",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "openrfq-supplier-b",
+      "name": "OpenRFQ Supplier B",
+      "description": "A second steel sheet supplier with faster delivery and a higher price, quoting from its own published price book. Any site can quote on the desk the same way with the public OpenRFQ supplier kit (github.com/KomalSrinivasan/openrfq-supplier-kit). Callable by peers: the OpenRFQ Procurement Desk asks it after a consent card.",
+      "team": "Komal Vardhan Lolugu",
+      "siteUrl": "https://lab-sb.komalvardhan.com/",
+      "agentUrl": "https://lab-sb.komalvardhan.com/supplier_b.network.json",
+      "networkUrl": "https://lab-sb.komalvardhan.com/supplier_b",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
     },
     {
       "slug": "voiceloom",
@@ -3798,7 +3874,7 @@
       "links": 1
     },
     {
-      "slug": "flightrights-desk-88",
+      "slug": "flightrights-desk-90",
       "name": "FlightRights Desk",
       "description": "Browser-native 4-agent flight passenger rights and statutory compensation navigator (MVP Profile 0.3) covering EU261, UK261, US DOT 14 CFR Part 250/260, Canada APPR (SOR/2019-150), and Montreal Convention (ICAO 2024 limits). Computes deterministic payouts across 65 IATA airports, keeps PNR/e-ticket/IBAN sealed in deny-by-default browser-local `sly_data`, drafts demand letters with write-confirmed local dockets, runs zero-key by default or with BYOK (Mozilla Otari/OpenAI-compatible), and includes a live 7-check §6 conformance lab. Publishes a callable 2-agent `jurisdiction_rules_desk` peer and an `nsdeploy-actions-v1` read-only action bridge (`calculate_flight_compensation`, `lookup_statutory_rule`, `get_desk_capabilities`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/xianshishiyitouzhu-blip/flight-rights-desk",
       "team": "xianshishiyitouzhu-blip",
@@ -5393,7 +5469,7 @@
       },
       "agents": 1,
       "error": null,
-      "links": 4
+      "links": 11
     },
     {
       "slug": "momo-proof",
@@ -5989,7 +6065,7 @@
     {
       "slug": "guild-street",
       "name": "Guild Street",
-      "description": "Type one sentence of work: Guild Street asks each freelancer's own site, whose agent answers by its owner's rules, then code builds the teams and Tally House settles price and terms from your private cap and the team's sealed terms. No agent negotiates. Keyless visitors get a labelled replay of a real run. Callable by peers.",
+      "description": "Type one sentence of work: Guild Street asks each freelancer's own site, whose agent answers by its owner's rules, then code builds the teams and Tally House settles price and terms from your private cap and the team's sealed terms. No agent negotiates. Try it without a key: the site pays for a small free allowance, and shows a labelled recording of a real run when it is used up. Callable by peers. Source: https://github.com/leejpsd/guild-street",
       "team": "",
       "siteUrl": "https://guildstreet.site/",
       "agentUrl": "https://guildstreet.site/guild_desk.network.json",
@@ -6027,7 +6103,7 @@
     {
       "slug": "tally-house-guild-street-arbiter",
       "name": "Tally House (Guild Street arbiter)",
-      "description": "A public arbiter any site can call: a buyer's private cap and sellers' sealed terms meet only here, and code, not a model, settles halfway between what the budget needs and what the sellers allow, in public 2.5% steps, returning a signed term sheet anyone can verify. Try it without a key.",
+      "description": "A public arbiter any site can call: a buyer's private cap and sellers' sealed terms meet only here, and code, not a model, settles halfway between what the budget needs and what the sellers allow, in public 2.5% steps, returning a signed term sheet anyone can verify. Try it without a key. Source: https://github.com/leejpsd/guild-street",
       "team": "",
       "siteUrl": "https://arbiter.guildstreet.site/",
       "agentUrl": "https://arbiter.guildstreet.site/guild_arbiter.network.json",
@@ -8484,7 +8560,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 9,
+      "agents": 10,
       "error": null,
       "links": 1
     },
@@ -8667,7 +8743,7 @@
     {
       "slug": "nijama",
       "name": "Nijama? (நிஜமா?)",
-      "description": "Paste a job offer from WhatsApp or SMS, in Tamil, English or Tanglish, and Nijama says Do not pay, Be careful or Looks fine, and why. Fixed rules in the page decide, not a model, and each reason quotes the message. Phone numbers, emails, UPI IDs and links are hidden before the assistant sees the text. It compares the pay with open jobs on TNJobs, and says what to do next. No AI key needed for the check. Asks TNJobs Pay on a second origin after a consent card; callable by peers: its bridge shares `check_offer_text` with every site.",
+      "description": "Paste a job offer from WhatsApp or SMS, in Tamil, English or Tanglish, and Nijama says Do not pay, Be careful or No scam signs found, and why. Fixed rules in the page decide, not a model, and each reason quotes the message. Phone numbers, emails, UPI IDs and links are hidden before the assistant sees the text. It compares the pay with open jobs on TNJobs, looks up the company there, and says what to do next. No AI key needed for the check. Asks TNJobs Pay on a second origin after a consent card; callable by peers: its bridge shares `check_offer_text` with every site.",
       "team": "mskumar-87",
       "siteUrl": "https://nijama.tnjobs.site/",
       "agentUrl": "https://nijama.tnjobs.site/nijama.network.json",
@@ -10371,9 +10447,9 @@
       "name": "Study AI",
       "description": "Trilingual AI tutor, Doubt Solver, Mind Map, Feynman Mentor, and study planner across school, NEET/JEE, UPSC/GPSC, and coding tracks, linked with SciLab 12 for virtual science experiments.",
       "team": "Patel Jigar",
-      "siteUrl": "https://remix-study-ai-3195.ai.studio/",
-      "agentUrl": "https://remix-study-ai-3195.ai.studio/agents/study-ai.network.json",
-      "networkUrl": "https://remix-study-ai-3195.ai.studio/agents/study-ai",
+      "siteUrl": "https://study-ai-3195.ai.studio/",
+      "agentUrl": "https://study-ai-3195.ai.studio/agents/study-ai.network.json",
+      "networkUrl": "https://study-ai-3195.ai.studio/agents/study-ai",
       "score": 8,
       "grade": "F",
       "loadable": false,
@@ -11141,7 +11217,7 @@
       "team": "Alexandre Krispin (alexandre-k)",
       "siteUrl": "https://news.packetwraith.site/",
       "agentUrl": "https://news.packetwraith.site/agent/altera_news.network.json",
-      "networkUrl": "https://news.packetwraith.site/agent/altera_news",
+      "networkUrl": "https://news.packetwraith.site/agent/agent_news",
       "score": 96,
       "grade": "A",
       "loadable": true,
@@ -11154,7 +11230,7 @@
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_get_current_view, website_get_front_page, website_search_stories, website_check_claim, website_get_story, website_get_comments, website_get_"
+          "detail": "Incomplete: website_get_current_view, website_get_front_page, website_search_stories, website_check_claim, website_get_story, website_deep_check, website_get_an"
         }
       ],
       "checks": {
@@ -11174,7 +11250,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 21,
+      "agents": 20,
       "error": null,
       "links": 1
     },
@@ -11686,7 +11762,7 @@
       },
       "agents": 9,
       "error": null,
-      "links": 1
+      "links": 2
     },
     {
       "slug": "statutoryrights-desk",
@@ -11801,7 +11877,7 @@
         {
           "id": "T1.4",
           "status": "warn",
-          "detail": "Incomplete: website_get_my_school, website_plan_my_school"
+          "detail": "Incomplete: website_get_my_school, website_plan_my_school, website_get_town_forecast"
         }
       ],
       "checks": {
@@ -11821,7 +11897,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 3,
+      "agents": 4,
       "error": null,
       "links": 1
     },
@@ -12039,6 +12115,226 @@
       "links": 0
     },
     {
+      "slug": "lostline",
+      "name": "Lostline",
+      "description": "Describe a lost item once, and it asks the lost property desks on your route, each on its own site and only after you say yes to that desk. You prove the item is yours in the desk's own window, not in the chat. Its model never reads a desk's words, where instructions could hide; code checks the fields of each reply instead. An open kit builds a new desk from two files. Fictional city, synthetic data. No key needed, or bring your own.",
+      "team": "seunghyeon1004",
+      "siteUrl": "https://lostline.vercel.app/",
+      "agentUrl": "https://lostline.vercel.app/lostline.network.json",
+      "networkUrl": "https://lostline.vercel.app/lostline",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_lostline_state, website_search_desks, website_check_again"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "port-calder-airport-lost-property-lostline",
+      "name": "Port Calder Airport Lost Property (Lostline)",
+      "description": "Fictional airport lost property desk (synthetic data) with its own server and claim window. Callable by peers: its bridge shares the desk's public facts and a search that returns only what an item is and when and where it was found, never the details that prove who owns it. The claim window opens only for callers the desk trusts. A demo counter lets you hand in an item, then find it.",
+      "team": "seunghyeon1004",
+      "siteUrl": "https://calder-airport-lost.vercel.app/",
+      "agentUrl": "https://calder-airport-lost.vercel.app/calder_airport_desk.network.json",
+      "networkUrl": "https://calder-airport-lost.vercel.app/calder_airport_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_info, website_search_found, website_claim_item"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "calder-metro-lost-property-office-lostline",
+      "name": "Calder Metro Lost Property Office (Lostline)",
+      "description": "Fictional metro lost property office (synthetic data) with its own server and claim window. Callable by peers: its bridge shares the desk's public facts and a search that returns coarse matches only.",
+      "team": "seunghyeon1004",
+      "siteUrl": "https://calder-metro-lost.vercel.app/",
+      "agentUrl": "https://calder-metro-lost.vercel.app/calder_metro_desk.network.json",
+      "networkUrl": "https://calder-metro-lost.vercel.app/calder_metro_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_info, website_search_found, website_claim_item"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "riverside-stadium-guest-services-lostline",
+      "name": "Riverside Stadium Guest Services (Lostline)",
+      "description": "Fictional stadium lost property desk (synthetic data) with its own server and claim window. Callable by peers: its bridge shares the desk's public facts and a search that returns coarse matches only.",
+      "team": "seunghyeon1004",
+      "siteUrl": "https://riverside-stadium-lost.vercel.app/",
+      "agentUrl": "https://riverside-stadium-lost.vercel.app/riverside_stadium_desk.network.json",
+      "networkUrl": "https://riverside-stadium-lost.vercel.app/riverside_stadium_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_info, website_search_found, website_claim_item"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "blue-cab-co-op-lost-property-lostline",
+      "name": "Blue Cab Co-op Lost Property (Lostline)",
+      "description": "Fictional taxi co-op lost property desk (synthetic data) with its own server and claim window. Callable by peers: its bridge shares the desk's public facts and a search that returns coarse matches only.",
+      "team": "seunghyeon1004",
+      "siteUrl": "https://bluecab-lost.vercel.app/",
+      "agentUrl": "https://bluecab-lost.vercel.app/bluecab_desk.network.json",
+      "networkUrl": "https://bluecab-lost.vercel.app/bluecab_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_desk_info, website_search_found, website_claim_item"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
       "slug": "toneage-agent",
       "name": "ToneAge Agent",
       "description": "Companion assistant for ToneAge, a free ear-age tone test: explains how the test works, what its seven tones (8-20 kHz) and rough age bands mean, hearing by age and how to protect your hearing, from a snapshot of the public ToneAge pages with source links. Declines to diagnose, run the test or give medical advice. Callable by peers: its bridge shares two public snapshot reads.",
@@ -12081,6 +12377,553 @@
       "agents": 3,
       "error": null,
       "links": 0
+    },
+    {
+      "slug": "releasepulse-desk",
+      "name": "ReleasePulse Desk",
+      "description": "Privacy-first App Store release regression and Go/No-Go sign-off desk running 100% in the browser (zero-key deterministic workbench + 3-agent BYOK Neuro SAN runtime): computes pooled two-proportion Z-tests, renders a 9-category bilingual complaint delta SVG chart, quarantines prompt injections and edge traps, keeps internal release codenames inside browser-local sly_data, and seals Web Crypto SHA-256 hash-chained dossiers behind explicit confirmation and optimistic version checks. Calls BEZEN Reader across origins after a consent card; callable by peers via its action bridge sharing three public read-only actions (callerOrigins: [\"*\"]). Open source (Apache-2.0): https://github.com/panzerTG/release-pulse-desk",
+      "team": "panzerTG",
+      "siteUrl": "https://panzertg.github.io/release-pulse-desk/",
+      "agentUrl": "https://panzertg.github.io/release-pulse-desk/release_pulse_desk.network.json",
+      "networkUrl": "https://panzertg.github.io/release-pulse-desk/release_pulse_desk",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_release_summary, website_list_regressions, website_inspect_review, website_inspect_review_risk, website_check_signoff_readiness, website"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "labcommons-researcher-desk",
+      "name": "LabCommons Researcher Desk",
+      "description": "Privacy-first 2-agent university experiment planner (zero-key live mode + BYOK): keeps unpublished hypotheses, grant IDs, PI emails and private budget caps inside browser-local `sly_data` behind a deterministic egress firewall and Indirect Prompt Injection scanner, calls Helios Core Facility and Vanguard BioStock & EHS across origins over `MessageChannel` Action Bridges after Consent Cards with SHA-256 manifest pinning, renders a live SVG federation map and Cost-vs-Cap chart, and seals Web Crypto ECDSA P-256 + SHA-256 receipts with 1-byte tamper detection. Also ships a 2-line drop-in `sly-egress-guard` module. Callable by peers via its public read-only action bridge (`callerOrigins: [\"*\"]`) and A2A `/.well-known/agent-card.json`. Open source (MIT): https://github.com/rajathgadagkar/labcommons",
+      "team": "`rajathgadagkar`",
+      "siteUrl": "https://labcommons.rajathgadagkar.workers.dev/",
+      "agentUrl": "https://labcommons.rajathgadagkar.workers.dev/labcommons_desk.network.json",
+      "networkUrl": "https://labcommons.rajathgadagkar.workers.dev/labcommons_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "helios-core-facility-labcommons",
+      "name": "Helios Core Facility (LabCommons)",
+      "description": "Independent shared university instrumentation & GPU compute peer: provides deterministic academic/external hourly quotes, BSL room ratings and open slots via public read-only bridge actions (`callerOrigins: [\"*\"]`), plus an origin-isolated demo booking window (`reserve_slot_window`).",
+      "team": "`rajathgadagkar`",
+      "siteUrl": "https://labcommons-facility.rajathgadagkar.workers.dev/",
+      "agentUrl": "https://labcommons-facility.rajathgadagkar.workers.dev/helios_core_facility.network.json",
+      "networkUrl": "https://labcommons-facility.rajathgadagkar.workers.dev/helios_core_facility",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "vanguard-biostock-ehs-labcommons",
+      "name": "Vanguard BioStock & EHS (LabCommons)",
+      "description": "Independent campus reagent stockroom & deterministic biosafety compliance peer: checks stock, BSL room limits, chemical incompatibilities (including TRIzol + Lentivirus bleach-trap cyanogen hazard) and live NIH PubChem PUG-REST GHS chemical hazard classifications via public read-only bridge actions (`callerOrigins: [\"*\"]`), plus an origin-isolated hold window (`request_hold_window`).",
+      "team": "`rajathgadagkar`",
+      "siteUrl": "https://labcommons-stockroom.rajathgadagkar.workers.dev/",
+      "agentUrl": "https://labcommons-stockroom.rajathgadagkar.workers.dev/vanguard_biosafety_stockroom.network.json",
+      "networkUrl": "https://labcommons-stockroom.rajathgadagkar.workers.dev/vanguard_biosafety_stockroom",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "bechna-agentic-mesh",
+      "name": "Bechna Agentic Mesh",
+      "description": "Privacy-preserving 3-agent Bengaluru zero-brokerage housing and move-out marketplace (MVP Profile 0.3): negotiates offers locally against sealed seller floors (`#sealedFloors` never leave the browser or enter LLM prompts), gates irreversible deal locks and society tour bookings behind optimistic version checks and human confirmation dialogs, delivers private deal tokens and masked MyGate passes strictly via `sly_data`, and calls UpiDrop Direct UPI Settlement across origins after a consent card. Callable by peers: its bridge shares `get_marketplace_state` and `evaluate_offer` (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/arnabm14/bechna-agentic-web",
+      "team": "Arnab Mondal (`arnabm14`)",
+      "siteUrl": "https://bechna-agentic.pages.dev/",
+      "agentUrl": "https://bechna-agentic.pages.dev/bechna_mesh.network.json",
+      "networkUrl": "https://bechna-agentic.pages.dev/bechna_mesh",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_marketplace_state, website_shortlist_listing, website_evaluate_offer, website_commit_offer, website_book_visit"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "upidrop-agentic-settlement",
+      "name": "UpiDrop Agentic Settlement",
+      "description": "Cross-origin 0%-fee direct Indian UPI settlement and payment-rail fee calculator node (MVP Profile 0.3): compares Rs 0 direct UPI against Razorpay, Gumroad, and brokerage cuts in the browser, locks verified `upi://pay` URIs behind human confirmation dialogs, and issues private settlement references via `sly_data`. Callable by any peer via its read-only action bridge (`get_settlement_catalog`, `quote_upi_settlement`, `callerOrigins: [\"*\"]`). Bechna Agentic Mesh is a live example caller. Open source (MIT): https://github.com/arnabm14/bechna-agentic-web",
+      "team": "Arnab Mondal (`arnabm14`)",
+      "siteUrl": "https://upidrop-agentic.pages.dev/",
+      "agentUrl": "https://upidrop-agentic.pages.dev/upidrop_settlement.network.json",
+      "networkUrl": "https://upidrop-agentic.pages.dev/upidrop_settlement",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_settlement_catalog, website_quote_upi_settlement, website_prepare_settlement_draft, website_confirm_settlement_quote"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "like-her",
+      "name": "Like Her",
+      "description": "For an older person offered a new medicine, or their family, shows whether the medicine's main trials would have kept that person out on age, sex or kidney function, in the trial's own words. The check at https://hk-cognizant-agenticweb.fly.dev/lh/ covers 51 medicines and needs no sign-in or AI key.",
+      "team": "Touko Ursin",
+      "siteUrl": "https://hk-cognizant-agenticweb.fly.dev/lh/",
+      "agentUrl": "https://hk-cognizant-agenticweb.fly.dev/lh/like_her.network.json",
+      "networkUrl": "https://hk-cognizant-agenticweb.fly.dev/lh/like_her",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"like_her\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "queryguard",
+      "name": "QueryGuard",
+      "description": "Privacy-first 4-agent SQL schema, zero-downtime PostgreSQL migration lock, FK index advisor, and PII/DSN redaction studio (MVP Profile 0.3, zero-key deterministic workbench + BYOK): 28 static rules, interactive draggable SVG ER graph, EXPLAIN (FORMAT JSON) flame-bar analyzer, Schema Drift PR diff, deny-by-default sly_data firewall, Web Crypto SHA-256 + ECDSA P-256 receipts with 1-byte tamper detection, `` Web Component, and GitHub Actions CI gate. Callable by peers via its read-only MessageChannel action bridge (`audit_sql_schema`, `analyze_migration_locks`, `redact_sql_payload`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/nachont/queryguard-agentic",
+      "team": "nachont",
+      "siteUrl": "https://wispy-smoke-159a.nachotorres1996.workers.dev/",
+      "agentUrl": "https://wispy-smoke-159a.nachotorres1996.workers.dev/queryguard.network.json",
+      "networkUrl": "https://wispy-smoke-159a.nachotorres1996.workers.dev/queryguard",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_audit_sql_schema, website_analyze_migration_locks, website_redact_sql_payload, website_save_audit_receipt"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 8,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "first-hour",
+      "name": "First Hour",
+      "description": "For the first hour after you send money to a scammer in the US: who to contact first for seven ways of paying, what to say, and one place for your reference numbers. Works without AI. On your own key, its guide reads what you pasted and, after a consent card, asks a company's own agent to hold the money; the two companies are made up, each on its own origin. Callable by peers: its bridge shares the read-only `get_first_steps` with every site.",
+      "team": "",
+      "siteUrl": "https://first-hour-help.pages.dev/",
+      "agentUrl": "https://first-hour-help.pages.dev/first_hour.network.json",
+      "networkUrl": "https://first-hour-help.pages.dev/first_hour",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_case, website_get_first_steps, website_suggest_facts, website_show_step, website_save_reference, website_clear_case, website_read_pasted"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "dispatch-lab",
+      "name": "Dispatch Lab",
+      "description": "Guarded parcel routing demo: declare what each parcel needs, the guardrail routes it or holds it, and the assistant runs in your browser on your own key. Two agents (`dispatch_assistant`, `dispatch_verifier`); commit is confirmed; callable by peers: its bridge shares the read-only fresh demo batch.",
+      "team": "Piotr Szutt",
+      "siteUrl": "https://schultzenator.github.io/dispatch-lab-agentic/",
+      "agentUrl": "https://schultzenator.github.io/dispatch-lab-agentic/dispatch_lab.network.json",
+      "networkUrl": "https://schultzenator.github.io/dispatch-lab-agentic/dispatch_lab",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_get_dispatch_state, website_add_parcel, website_remove_parcel, website_route_batch, website_commit_batch"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 7,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "handshake",
+      "name": "Handshake",
+      "description": "Checks a supplier's agent before your agent calls it. In the demo a small bakery needs flour: the supplier with the lower price is stopped for a conformance error, the other is called only after the owner approves, and a receipt shows what was sent. No AI key needed for the demo; the same check runs from the command line and as a GitHub Action. Callable by peers: its bridge shares one read-only validation action. The suppliers are fictional demo sites.",
+      "team": "tqthinh704",
+      "siteUrl": "https://tqthinh704.github.io/handshake-agentic-web/",
+      "agentUrl": "https://tqthinh704.github.io/handshake-agentic-web/handshake.network.json",
+      "networkUrl": "https://tqthinh704.github.io/handshake-agentic-web/handshake",
+      "score": 94,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 2,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "warn",
+          "detail": "Incomplete: website_validate_network, website_validate_publication, website_inspect_publication, website_search_directory, website_call_peer"
+        },
+        {
+          "id": "D.1",
+          "status": "warn",
+          "detail": "Has entry description, metadata.description; add the rest so agents can choose this network"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "warn",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "warn"
+      },
+      "agents": 9,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "zerobots",
+      "name": "ZeroBots",
+      "description": "Answers \"is this wallet a real person?\" for BNB Chain wallets from public on-chain data: whether it holds a ZeroBots Human Pass (one Binance Agent ID = one person) and its HumanScore. A sybil auditor checks up to 10 airdrop wallets at once and returns a table; it can also show live quests and the 8 mainnet contracts with BscScan links. It never signs or sends transactions, and the site pays for the model, so no key is needed. Callable by peers: its bridge shares five read actions with every origin.",
+      "team": "ZeroBots",
+      "siteUrl": "https://zerobots.network/agentic/",
+      "agentUrl": "https://zerobots.network/agentic/zerobots.network.json",
+      "networkUrl": "https://zerobots.network/agentic/zerobots",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "fair-drop",
+      "name": "Fair Drop",
+      "description": "A demo airdrop claim list on a second origin. Its assistant asks ZeroBots which wallets are verified humans, only after the visitor approves a consent card that shows the exact request, then marks each wallet on the page. Only wallets marked \"Verified human\" would be paid; nothing is sent on chain.",
+      "team": "ZeroBots",
+      "siteUrl": "https://fairdrop.zerobots.network/",
+      "agentUrl": "https://fairdrop.zerobots.network/fair_drop.network.json",
+      "networkUrl": "https://fairdrop.zerobots.network/fair_drop",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 1
     }
   ],
   "edges": [
@@ -12103,6 +12946,14 @@
     {
       "from": "holovessel",
       "to": "agent-atlas"
+    },
+    {
+      "from": "openrfq-procurement-desk",
+      "to": "openrfq-supplier-a"
+    },
+    {
+      "from": "openrfq-procurement-desk",
+      "to": "openrfq-supplier-b"
     },
     {
       "from": "openrfq-procurement-desk",
@@ -12262,7 +13113,7 @@
     },
     {
       "from": "mailauth-atlas",
-      "to": "flightrights-desk-88"
+      "to": "flightrights-desk-90"
     },
     {
       "from": "mailauth-atlas",
@@ -12821,6 +13672,10 @@
       "to": "statutoryrights-desk"
     },
     {
+      "from": "claimlens",
+      "to": "agent-customs"
+    },
+    {
       "from": "mi-cole-en-2030",
       "to": "radar-de-natalidad-agents"
     },
@@ -12835,6 +13690,42 @@
     {
       "from": "cutline",
       "to": "lingo-bridge"
+    },
+    {
+      "from": "lostline",
+      "to": "port-calder-airport-lost-property-lostline"
+    },
+    {
+      "from": "lostline",
+      "to": "calder-metro-lost-property-office-lostline"
+    },
+    {
+      "from": "lostline",
+      "to": "riverside-stadium-guest-services-lostline"
+    },
+    {
+      "from": "lostline",
+      "to": "blue-cab-co-op-lost-property-lostline"
+    },
+    {
+      "from": "releasepulse-desk",
+      "to": "bezen-reader"
+    },
+    {
+      "from": "labcommons-researcher-desk",
+      "to": "helios-core-facility-labcommons"
+    },
+    {
+      "from": "labcommons-researcher-desk",
+      "to": "vanguard-biostock-ehs-labcommons"
+    },
+    {
+      "from": "bechna-agentic-mesh",
+      "to": "upidrop-agentic-settlement"
+    },
+    {
+      "from": "fair-drop",
+      "to": "zerobots"
     }
   ]
 }
