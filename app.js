@@ -56,7 +56,7 @@ function toneClass(score) {
 
 function showReport(report) {
   openModal(document.body, {
-    kicker: 'MVP Profile 0.2 · Trust & Interoperability report',
+    kicker: 'MVP Profile 0.3 · Trust & Interoperability report',
     title: report.manifest?.name || displayUrl(report.url),
     body: renderAuditReport(report),
     wide: true,
@@ -96,7 +96,7 @@ function renderGovPolicy(g) {
         h('div', { class: 'gov-kv' }, h('span', {}, 'Inference'), h('b', {}, `${g.router.mode} · ${g.router.model}`))
       ),
       h('label', { class: 'gov-toggle' }, strict, h('span', {}, h('b', {}, 'Strict mode: '), 'treat other site folders on this origin as separate sites, so the sample peers also need consent')),
-      h('p', { class: 'gov-note' }, 'Peers always run on your inference adapter. Your API key is only attached to requests to your chosen provider, never to a peer site.')
+      h('p', { class: 'gov-note' }, 'Peers always run on the AI provider you chose. Your API key goes only to that provider, never to a peer site.')
     )
   );
 }
@@ -439,8 +439,10 @@ function renderStateBadge(state, animate) {
 function renderMode() {
   const pill = $('#mode-pill');
   const info = runtime ? runtime.inferenceLabel() : { mode: modeLabel(), model: modelLabel(), source: isSandbox() ? 'mock' : 'byok' };
-  $('#mode-text').textContent = info.source === 'mock' ? 'Sandbox Mode' : `${info.mode} · ${info.model}`;
-  pill.classList.toggle('byok', info.source !== 'mock');
+  const mock = info.source === 'mock';
+  $('#mode-text').textContent = mock ? 'Sandbox · Add API key' : `AI model: ${info.mode.replace('BYOK: ', '')}`;
+  pill.title = mock ? 'Scripted answers, no AI model. Add a key to use a real one.' : `Using ${info.model}`;
+  pill.classList.toggle('byok', !mock);
 }
 
 function openSettings() {
@@ -451,7 +453,7 @@ function openSettings() {
       setTimeout(() => modal?.close(), 500);
     }
   });
-  modal = openModal(document.body, { kicker: 'Tenet 3 · pluggable inference', title: 'Inference adapter (BYOK)', body: form.element });
+  modal = openModal(document.body, { kicker: 'Your key, your choice', title: 'AI model settings', body: form.element });
 }
 
 const trace = { events: [], filter: 'all' };

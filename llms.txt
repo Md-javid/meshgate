@@ -5,7 +5,7 @@
 How an AI agent should use this site:
 
 - Load the network through the official files below, not by scraping pages.
-- The network URL is `/meshgate` (site base `/` + network name `meshgate`). The front agent is `orchestrator_agent`.
+- The network URL is [this site's address followed by `meshgate`](/meshgate). The front agent is `orchestrator_agent`.
 - Read actions run immediately. Write actions (`register_peer`, `remove_peer`, `pin_workflow`, `unpin_workflow`) always wait for the human to approve a confirmation card, and are locked to `stateVersion`.
 - Contacting any other site needs the human's consent first. Do not assume consent.
 - Private context (`sly_data`) is deny-by-default; only `delivery_postcode` may be forwarded to peers.

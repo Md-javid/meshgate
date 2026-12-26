@@ -28,6 +28,8 @@
       },
       "instructions": "Use search_destinations and quote only the officialEntryInfo field. Always tell travelers to confirm with the official source.",
       "tools": ["search_destinations"]
-    }
+    },
+    { "name": "search_destinations", "toolbox": "search_destinations" },
+    { "name": "create_booking_hold", "toolbox": "create_booking_hold" }
   ]
 }

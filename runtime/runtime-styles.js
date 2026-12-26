@@ -115,6 +115,7 @@ export const RUNTIME_CSS = `
 .agw-icon-btn { font: inherit; font-size: 16px; line-height: 1; width: 28px; height: 28px; display: grid; place-items: center; color: var(--agw-muted); background: transparent; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
 .agw-icon-btn:hover { color: var(--agw-text); border-color: var(--agw-border); }
 .agw-cruse, .agw-confirm { border: 1px solid var(--agw-border-strong); border-radius: var(--agw-radius); background: var(--agw-panel); padding: 12px; display: grid; gap: 10px; }
+.agw-confirm-ask { display: grid; gap: 10px; min-width: 0; }
 .agw-cruse-head, .agw-confirm-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .agw-cruse-k, .agw-confirm-k { font-family: var(--agw-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--agw-dim); border: 1px solid var(--agw-border); border-radius: 3px; padding: 1px 6px; }
 .agw-confirm-k { color: var(--agw-warn); border-color: color-mix(in srgb, var(--agw-warn) 40%, transparent); }

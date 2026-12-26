@@ -10,6 +10,8 @@ const outDir = path.join(root, 'atlas');
 const badgeDir = path.join(outDir, 'badges');
 const CONCURRENCY = 6;
 const TIMEOUT_MS = 8000;
+const LIST_WAITS_MS = [3000, 10000, 30000, 60000];
+const STALE_AFTER_MS = 3 * 24 * 60 * 60 * 1000;
 
 function slugify(s) {
   return String(s || 'site')
@@ -58,6 +60,24 @@ async function fetchJson(url) {
   }
 }
 
+async function fetchOfficialList() {
+  for (let attempt = 0; ; attempt++) {
+    let problem;
+    try {
+      const res = await fetch(SOURCE, { headers: { 'User-Agent': 'MeshGate-Atlas/1.0' }, signal: AbortSignal.timeout(20000) });
+      if (res.ok) return await res.text();
+      problem = `HTTP ${res.status}`;
+      if (res.status !== 429 && res.status < 500) throw new Error(`Could not fetch the official list: ${problem}`);
+    } catch (e) {
+      if (!problem) problem = e.cause?.code || e.name;
+      else if (!/^HTTP (429|5)/.test(problem)) throw e;
+    }
+    if (attempt === LIST_WAITS_MS.length) throw Object.assign(new Error(`Could not fetch the official list after ${attempt + 1} tries: ${problem}`), { temporary: true });
+    console.log(`  ${problem}, trying again in ${LIST_WAITS_MS[attempt] / 1000}s`);
+    await new Promise(r => setTimeout(r, LIST_WAITS_MS[attempt]));
+  }
+}
+
 async function resolveNetworkUrl(agentUrl) {
   const u = new URL(agentUrl);
   if (!/\.json$/i.test(u.pathname)) return u.href.replace(/\/+$/, '');
@@ -98,9 +118,8 @@ function badgeSvg(score, grade) {
 
 async function main() {
   console.log(`Fetching ${SOURCE}`);
-  const res = await fetch(SOURCE, { headers: { 'User-Agent': 'MeshGate-Atlas/1.0' } });
-  if (!res.ok) throw new Error(`Could not fetch the official list: HTTP ${res.status}`);
-  const rows = parseTable(await res.text());
+  const rows = parseTable(await fetchOfficialList());
+  if (!rows.length) throw new Error('The official list has no site table in the expected format, so the scoreboard was left as it is');
   console.log(`Parsed ${rows.length} sites; auditing with concurrency ${CONCURRENCY}`);
   const usedSlugs = new Set();
   const sites = await pool(rows, async (row, i) => {
@@ -198,7 +217,19 @@ async function main() {
   console.log(`\nWrote atlas/atlas.json: ${atlas.totals.sites} sites, ${atlas.totals.loadable} loadable, average ${atlas.totals.averageScore}/100, ${atlas.totals.edges} federation edges`);
 }
 
+function ageOfScoreboard() {
+  try {
+    return Date.now() - Date.parse(JSON.parse(fs.readFileSync(path.join(outDir, 'atlas.json'), 'utf8')).generatedAt);
+  } catch {
+    return Infinity;
+  }
+}
+
 main().catch(e => {
+  if (e.temporary && ageOfScoreboard() < STALE_AFTER_MS) {
+    console.log(`::warning::${e.message}. The last scoreboard stays in place until the next run.`);
+    return;
+  }
   console.error(e.message);
   process.exitCode = 1;
 });

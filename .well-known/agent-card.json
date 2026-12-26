@@ -3,7 +3,7 @@
   "name": "MeshGate",
   "description": "Open Agentic Website, peer-linking federation hub and Worldwide Agentic Web MVP Profile conformance lab. Audits agentic websites, keeps a consent-gated peer registry, and links peer networks into the visitor's browser after explicit approval. Runs entirely in the browser; no server-side agent endpoint.",
   "url": "/meshgate",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "documentationUrl": "/llms.txt",
   "provider": {
     "organization": "MeshGate contributors",

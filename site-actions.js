@@ -425,7 +425,7 @@ export function buildStarterBundle({ siteName, description, agentName, includeWi
         inputSchema: { type: 'object', properties: { query: { type: 'string', maxLength: 80 } }, additionalProperties: false }
       }
     ],
-    widget: { welcome: `Welcome to **${siteName}**.`, quickPrompts: ['What is this site?', 'Show the site state'] }
+    widget: { welcome: `Welcome to **${siteName}**.`, quickPrompts: ['What is this site?', 'Show the site state', 'Leave a note saying hello'] }
   });
 
   files[`${networkName}.network.json`] = json({
@@ -443,7 +443,8 @@ export function buildStarterBundle({ siteName, description, agentName, includeWi
         },
         instructions: 'Answer questions about {site_name} using get_info. Use website_get_state to read state. Use website_add_note only when the visitor asks to leave a note; the browser asks for confirmation.',
         tools: ['get_info', 'website_get_state', 'website_add_note']
-      }
+      },
+      ...['get_info', 'website_get_state', 'website_add_note'].map(name => ({ name, toolbox: name }))
     ]
   });
 

@@ -14,7 +14,7 @@
     }
   ],
   "llm_router": { "base_url": "", "mock": true },
-  "allowed_peers": [],
+  "allowed_peers": ["http://localhost:3002"],
   "peer_policy": { "mode": "closed", "deny_origins": [] },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

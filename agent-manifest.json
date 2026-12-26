@@ -1,7 +1,7 @@
 {
   "brand": "MeshGate",
   "description": "Open Agentic Website, peer-linking federation hub, and Worldwide Agentic Web MVP Profile conformance lab. Audit, approve, link and invoke other agentic sites entirely in the browser.",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "profile": "mvp-0.3",
   "networks": [
     {
@@ -26,7 +26,7 @@
     "base_url": "",
     "mock": true,
     "byok_router": "https://api.otari.ai/api/v1",
-    "note": "No publisher-paid router. A deterministic browser mock (Sandbox Mode) runs by default; visitors may bring their own key for any OpenAI-compatible router, Gemini, Anthropic or OpenRouter."
+    "note": "No publisher-paid router. A deterministic browser mock (Sandbox Mode) runs by default; visitors may add their own key for Otari, Google Gemini, OpenAI, Anthropic, OpenRouter, Groq or any OpenAI-compatible router."
   },
   "allowed_peers": [],
   "peer_policy": {
@@ -75,7 +75,12 @@
   "actions": {
     "version": 1,
     "module": "./site-actions.js",
-    "agentTools": ["get_state", "audit_peer_url", "atlas_lookup", "find_sites", "register_peer", "remove_peer", "pin_workflow", "unpin_workflow", "export_bundle"]
+    "agentTools": ["get_state", "audit_peer_url", "atlas_lookup", "find_sites", "register_peer", "remove_peer", "pin_workflow", "unpin_workflow", "export_bundle"],
+    "effects": {
+      "read": ["get_state", "audit_peer_url", "atlas_lookup", "find_sites", "export_bundle"],
+      "write": ["register_peer", "remove_peer", "pin_workflow", "unpin_workflow"],
+      "irreversible": []
+    }
   },
   "widget": {
     "component": "./components/agentic-web-widget.js",

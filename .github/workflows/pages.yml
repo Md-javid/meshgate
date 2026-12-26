@@ -27,11 +27,15 @@ jobs:
           node-version: 22
       - name: Validate manifests, networks and discovery files
         run: node scripts/check.mjs
+      - id: pages
+        uses: actions/configure-pages@v5
       - name: Assemble static site
+        env:
+          SITE_ADDRESS: ${{ steps.pages.outputs.base_url }}
         run: |
           mkdir _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='.claude' --exclude='_site' --exclude='node_modules' ./ _site/
-      - uses: actions/configure-pages@v5
+          node scripts/publish-links.mjs _site "$SITE_ADDRESS"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

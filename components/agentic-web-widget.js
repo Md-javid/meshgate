@@ -157,7 +157,7 @@ export class AgenticWebWidget extends HTMLElement {
     this.dot = h('span', { class: 'dot boot' });
     this.titleEl = h('strong', {}, this.getAttribute('title') || 'Agentic Web');
     this.subEl = h('small', {}, 'MVP 0.3');
-    this.modeBtn = h('button', { class: 'mode', type: 'button', 'aria-expanded': 'false', title: 'Inference settings' }, modeLabel());
+    this.modeBtn = h('button', { class: 'mode', type: 'button', 'aria-expanded': 'false', title: 'AI model settings' }, 'Add API key');
     this.modeBtn.addEventListener('click', () => this.toggleSettings());
     this.copyBtn = h('button', { class: 'tool', type: 'button', title: 'Copy a one-line embed snippet for this widget' }, 'Copy embed');
     this.copyBtn.addEventListener('click', () => this.copyEmbed());
@@ -192,7 +192,7 @@ export class AgenticWebWidget extends HTMLElement {
   syncMode() {
     if (!this.modeBtn) return;
     const info = this.runtime ? this.runtime.inferenceLabel() : { mode: modeLabel(), model: modelLabel(), source: 'mock' };
-    this.modeBtn.textContent = info.source === 'mock' ? 'Sandbox' : info.mode.replace('BYOK: ', 'BYOK · ');
+    this.modeBtn.textContent = info.source === 'mock' ? 'Add API key' : `AI model: ${info.mode.replace('BYOK: ', '')}`;
     this.modeBtn.classList.toggle('byok', info.source !== 'mock');
     this.footRight.textContent = info.model;
   }
@@ -259,7 +259,7 @@ export class AgenticWebWidget extends HTMLElement {
       this.syncMode();
       this.dot.className = 'dot';
       this.titleEl.textContent = this.getAttribute('title') || runtime.siteName || 'Agentic Web';
-      this.subEl.textContent = `${runtime.agents.size} agents`;
+      this.subEl.textContent = `${runtime.agents.size} agent${runtime.agents.size === 1 ? '' : 's'}`;
       this.footLeft.textContent = `${new URL(runtime.manifestUrl).host} · MVP 0.3`;
       runtime.addEventListener('telemetry', e => this.dispatchEvent(new CustomEvent('agentic:telemetry', { detail: e.detail, bubbles: true, composed: true })));
       this.dispatchEvent(new CustomEvent('agentic:ready', { detail: { manifest: manifestUrl, agents: [...runtime.agents.keys()] }, bubbles: true, composed: true }));

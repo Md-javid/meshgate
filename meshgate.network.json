@@ -23,11 +23,16 @@
     }
   },
   "llm_config": {
-    "model_name": "gpt-4.1-mini"
+    "model_name": "alibaba/qwen3.8-flash"
   },
   "max_steps": 10,
   "cruse": {
     "version": 1
+  },
+  "link_slots": {
+    "pizza": "Forno Pizza Co-op: menu, allergens and order drafts",
+    "travel": "Atlas Travel Desk: destinations, visas and booking holds",
+    "helpdesk": "MCP Helpdesk: time, currency and feedback through an MCP server"
   },
   "link_labels": {
     "./peers/pizza-site/forno_pizza": "Forno Pizza Co-op",
@@ -97,6 +102,16 @@
         "website_unpin_workflow",
         "website_export_bundle"
       ]
-    }
+    },
+    { "name": "website_find_sites", "toolbox": "website_find_sites" },
+    { "name": "website_audit_peer_url", "toolbox": "website_audit_peer_url" },
+    { "name": "website_atlas_lookup", "toolbox": "website_atlas_lookup" },
+    { "name": "website_get_state", "toolbox": "website_get_state" },
+    { "name": "website_register_peer", "toolbox": "website_register_peer" },
+    { "name": "website_remove_peer", "toolbox": "website_remove_peer" },
+    { "name": "website_pin_workflow", "toolbox": "website_pin_workflow" },
+    { "name": "website_unpin_workflow", "toolbox": "website_unpin_workflow" },
+    { "name": "website_export_bundle", "toolbox": "website_export_bundle" },
+    { "name": "peer_direct_link", "toolbox": "peer_direct_link" }
   ]
 }

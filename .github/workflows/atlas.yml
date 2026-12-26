@@ -31,5 +31,9 @@ jobs:
             echo "Atlas unchanged"
           else
             git commit -m "Refresh Agentic Web Atlas"
-            git push
+            for wait in 5 15 45; do
+              git pull --rebase origin main && git push && exit 0
+              sleep "$wait"
+            done
+            exit 1
           fi

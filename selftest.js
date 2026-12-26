@@ -173,7 +173,7 @@ async function test4() {
   const wrong = new URL(`${target.networkName}_typo`, target.siteBase).href;
   savedCfg = getInferenceConfig();
   sentinel = `sk-selftest-${crypto.getRandomValues(new Uint32Array(4)).join('')}`;
-  setInferenceConfig({ provider: 'openai', model: 'gpt-4.1-mini', key: sentinel });
+  setInferenceConfig({ provider: 'openai', key: sentinel });
   const rec = recordFetches();
   setTest(4, { status: 'waiting' });
   try {
@@ -224,7 +224,7 @@ async function test5() {
   } catch {
     peerRouter = null;
   }
-  setInferenceConfig({ provider: 'openai', model: 'gpt-4.1-mini', key: sentinel });
+  setInferenceConfig({ provider: 'openai', key: sentinel });
   const eff = rt.effectiveInference();
   setInferenceConfig(savedCfg.provider === 'sandbox' ? { provider: 'sandbox' } : savedCfg);
   const unchanged = eff.source === 'byok' && eff.provider === 'openai' && eff.key === sentinel;
@@ -268,7 +268,7 @@ async function test7() {
   if (!rt) await freshRuntime();
   const aud = rt.agents.get('conformance_auditor_agent');
   const realDecide = rt.decide;
-  rt.decide = async agent => (agent.id === 'orchestrator_agent' ? { action: 'handoff', to: 'conformance_auditor_agent', reason: 'scripted cycle' } : { action: 'handoff', to: 'orchestrator_agent', reason: 'scripted cycle' });
+  rt.decide = async agent => [{ action: { action: 'handoff', to: agent.id === 'orchestrator_agent' ? 'conformance_auditor_agent' : 'orchestrator_agent', reason: 'scripted cycle' } }];
   aud.handoffs.push('orchestrator_agent');
   const cyc = await Promise.race([runAndCapture('cycle test'), wait(15000).then(() => [])]);
   aud.handoffs.pop();

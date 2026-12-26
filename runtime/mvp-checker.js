@@ -42,7 +42,6 @@ export const SECRET_PATTERNS = [
   { label: 'Credential-like field', re: /"(?:api[_-]?key|secret|access[_-]?token|password|client[_-]?secret|authorization)"\s*:\s*"[^"]{8,}"/i }
 ];
 
-const RUNTIME_TOOLS = new Set(['peer_direct_link', 'render_cruse']);
 const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\]|::1|.+\.localhost|.+\.test)$/i;
 const clock = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
@@ -218,7 +217,7 @@ export async function auditManifest(input, options = {}) {
 
   const agentTools = Array.isArray(man.actions?.agentTools) ? man.actions.agentTools.map(t => (typeof t === 'string' ? t : t?.name)).filter(Boolean) : [];
   const publicTools = Array.isArray(man.public_tools) ? man.public_tools.filter(isObject) : [];
-  const toolNames = new Set([...agentTools.flatMap(t => [t, `website_${t}`]), ...publicTools.map(t => t.name), ...RUNTIME_TOOLS]);
+  const toolNames = new Set([...agentTools.flatMap(t => [t, `website_${t}`]), ...publicTools.map(t => t.name)]);
 
   let agents = [];
   let validation = null;

@@ -1,5 +1,9 @@
 {
   "cleanUrls": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/peers/:site", "destination": "/peers/:site/index.html" }
+  ],
   "headers": [
     {
       "source": "**/*.@(json|js|txt)",

@@ -42,6 +42,8 @@
       },
       "instructions": "Use get_menu and answer only from its allergen and vegetarian fields. Never guess about allergens that are not listed.",
       "tools": ["get_menu"]
-    }
+    },
+    { "name": "get_menu", "toolbox": "get_menu" },
+    { "name": "create_order_draft", "toolbox": "create_order_draft" }
   ]
 }

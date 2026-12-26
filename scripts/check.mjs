@@ -36,7 +36,7 @@ for (const file of findManifests(root)) {
   if (!manifest) continue;
   const links = fs.existsSync(path.join(dir, 'links.json')) ? readJson(path.join(dir, 'links.json')) : null;
   const actionNames = (manifest.actions?.agentTools || []).map(t => (typeof t === 'string' ? t : t?.name));
-  const tools = new Set([...actionNames.flatMap(n => [n, `website_${n}`]), ...(manifest.public_tools || []).map(t => t.name), 'peer_direct_link', 'render_cruse']);
+  const tools = new Set([...actionNames.flatMap(n => [n, `website_${n}`]), ...(manifest.public_tools || []).map(t => t.name)]);
   const entries = networkEntries(manifest);
   if (!entries.length) {
     console.error(`✘ ${rel}: manifest has no networks`);
@@ -77,10 +77,12 @@ for (const file of ['llms.txt', 'self-test.html', 'index.html', '.nojekyll']) {
   }
 }
 
-await import('./test-search.mjs').catch(e => {
-  console.error(`✘ site search: ${e.message}`);
-  problems += 1;
-});
+for (const [file, topic] of [['./test-search.mjs', 'site search'], ['./test-llm.mjs', 'AI provider messages'], ['./test-starter.mjs', 'starter site']]) {
+  await import(file).catch(e => {
+    console.error(`✘ ${topic}: ${e.message}`);
+    problems += 1;
+  });
+}
 
 console.log(problems ? `\n${problems} problem(s)` : '\nAll checks passed');
 process.exitCode = problems ? 1 : 0;
