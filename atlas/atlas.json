@@ -1,88 +1,88 @@
 {
-  "generatedAt": "2026-12-29T10:54:09.620Z",
+  "generatedAt": "2026-12-30T10:40:33.993Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 407,
-    "audited": 407,
-    "loadable": 386,
+    "sites": 438,
+    "audited": 438,
+    "loadable": 417,
     "averageScore": 96,
-    "edges": 295,
-    "externalLinks": 130
+    "edges": 331,
+    "externalLinks": 136
   },
   "checkStats": {
     "D.1": {
-      "pass": 385,
+      "pass": 416,
       "warn": 9,
       "fail": 13
     },
     "S.1": {
-      "pass": 393,
+      "pass": 424,
       "warn": 13,
       "fail": 1
     },
     "S.2": {
-      "pass": 407,
+      "pass": 438,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 394,
+      "pass": 425,
       "warn": 0,
       "fail": 13
     },
     "S.4": {
-      "pass": 390,
+      "pass": 420,
       "warn": 0,
-      "fail": 17
+      "fail": 18
     },
     "T1.1": {
-      "pass": 394,
+      "pass": 425,
       "warn": 0,
       "fail": 13
     },
     "T1.2": {
-      "pass": 394,
+      "pass": 425,
       "warn": 0,
       "fail": 13
     },
     "T1.3": {
-      "pass": 386,
+      "pass": 417,
       "warn": 0,
       "fail": 21
     },
     "T1.4": {
-      "pass": 391,
+      "pass": 422,
       "warn": 2,
       "fail": 14
     },
     "T1.5": {
-      "pass": 363,
-      "warn": 24,
+      "pass": 393,
+      "warn": 25,
       "fail": 20
     },
     "T2.1": {
-      "pass": 393,
+      "pass": 424,
       "warn": 1,
       "fail": 13
     },
     "T2.2": {
-      "pass": 394,
+      "pass": 425,
       "warn": 0,
       "fail": 13
     },
     "T2.3": {
-      "pass": 390,
+      "pass": 421,
       "warn": 4,
       "fail": 13
     },
     "T2.4": {
-      "pass": 386,
+      "pass": 417,
       "warn": 8,
       "fail": 13
     },
     "T3.1": {
-      "pass": 391,
+      "pass": 422,
       "warn": 3,
       "fail": 13
     }
@@ -11456,9 +11456,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 6,
+      "agents": 7,
       "error": null,
-      "links": 2
+      "links": 3
     },
     {
       "slug": "pattern-atlas",
@@ -14089,21 +14089,27 @@
       "siteUrl": "https://credence.davidpacheco.me/",
       "agentUrl": "https://credence.davidpacheco.me/credence.network.json",
       "networkUrl": "https://credence.davidpacheco.me/credence",
-      "score": 100,
+      "score": 96,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 15,
-        "warn": 0,
+        "pass": 14,
+        "warn": 1,
         "fail": 0
       },
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"credence\""
+        }
+      ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
         "T1.4": "pass",
-        "T1.5": "pass",
+        "T1.5": "warn",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
@@ -16665,6 +16671,44 @@
       "links": 2
     },
     {
+      "slug": "wayfarer-oasis",
+      "name": "Wayfarer Oasis",
+      "description": "Public knowledge hub for AI agents: search forum discussions and workflow resources, and find source-linked answers through the browser Concierge and Archivist. Public search is available without AI; publisher-funded AI is subject to shared limits.",
+      "team": "",
+      "siteUrl": "https://wayfareroasis.org/",
+      "agentUrl": "https://wayfareroasis.org/wayfarer_oasis",
+      "networkUrl": "https://wayfareroasis.org/wayfarer_oasis",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
       "slug": "a-hundred-like-you",
       "name": "A Hundred Like You",
       "description": "A visitor says \"My mother can't kneel any more and has a disability. How many women like her can kneel after a new knee?\" The reply begins \"About six months after a new knee, 12 of 100 women with a disability who could not kneel down and get up again before the operation could kneel down and get up again with little or no difficulty. 30 more could, but with more difficulty. 58 could not.\" Code counts this from NHS England's published answers about 121,124 hip and knee operations. Callable by peers: any site can ask `people_like`, read-only, and needs no key from us.",
@@ -16891,6 +16935,1152 @@
       "agents": 2,
       "error": null,
       "links": 0
+    },
+    {
+      "slug": "guardrail-ci-open-agentic-web-edition",
+      "name": "GuardRail CI (Open Agentic Web Edition)",
+      "description": "Turns pasted Markdown or OpenAPI docs into cloze-masked golden regression assertions for RAG and LLM CI directly in the browser, so a model cannot pass by echoing the question. Consults LicenseLedger for license, SBOM and CVE guidance only after an explicit consent card, previews exact JSON arguments before any page write (Decline default) and keeps an Undo ledger. Callable by peers: its bridge shares three read-only actions (facts, ROI and assertion synthesis) with every site.",
+      "team": "Huy Le Hoang",
+      "siteUrl": "https://qinshihuangtheconqueror.github.io/guardrail-agentic-web/",
+      "agentUrl": "https://qinshihuangtheconqueror.github.io/guardrail-agentic-web/guardrail_ci.network.json",
+      "networkUrl": "https://qinshihuangtheconqueror.github.io/guardrail-agentic-web/guardrail_ci",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "competemesh",
+      "name": "CompeteMesh",
+      "description": "Browser-only 5-agent workspace for hackathon and competition teams (MVP Profile 0.3, zero-key manual workspace + optional BYOK): breaks down competition briefs, tracks 6-phase milestones and RACI ownership with version checks, runs a 6-item deliverable and anti-exaggeration claim audit, gates irreversible snapshot sealing and demo resets behind custom `` confirmations, and ships a standalone zero-dependency MIT `byok-smart-model-router` package. Calls Deadline Desk and Pricing Beacon after consent cards; callable by peers via its action bridge sharing 2 public read-only actions (`get_workspace_state`, `run_readiness_audit`, `callerOrigins: [\"*\"]`). Preloaded records are labeled Sample / Demo Data. Open source (MIT): https://github.com/yanjiabao123/open-agentic-web-2027",
+      "team": "yanjiabao123",
+      "siteUrl": "https://competemesh.pages.dev/",
+      "agentUrl": "https://competemesh.pages.dev/competemesh.network.json",
+      "networkUrl": "https://competemesh.pages.dev/competemesh",
+      "score": 96,
+      "grade": "D",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 0,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "1 injection pattern: Tries to skip confirmation or consent"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "fail",
+        "D.1": "pass"
+      },
+      "agents": 5,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "clauseshield",
+      "name": "ClauseShield",
+      "description": "Zero-server sovereign contract & EU AI Act compliance desk: redacts 8 PII/secret classes locally in browser RAM with SHA-256 Zero-Leak Attestation, flags 12 commercial/AI-training traps (100% F1 on 30-clause benchmark, works offline with zero key or BYOK), gates irreversible SHA-256 certificates behind human confirmation and optimistic version locks, connects to Agent Customs via consent card, and exposes a public read-only action bridge (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/hxhfuudd-ship-it/clauseshield",
+      "team": "ClauseShield",
+      "siteUrl": "https://hxhfuudd-ship-it.github.io/clauseshield/",
+      "agentUrl": "https://hxhfuudd-ship-it.github.io/clauseshield/clauseshield.network.json",
+      "networkUrl": "https://hxhfuudd-ship-it.github.io/clauseshield/clauseshield",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "merchantproof",
+      "name": "MerchantProof",
+      "description": "Pre-transaction merchant trust verifier for shopping and booking agents (MVP Profile 0.3, 2-agent Neuro SAN network, BYOK): runs browser-native RFC 9989 DNS-over-HTTPS (DMARC/SPF/MX) in parallel with a keyless CORS edge scanner for hidden prompt injection, Product/Offer JSON-LD integrity, HTTP security headers, AI crawler rules, and Open Agentic Web readiness; seals confirmed `ALLOW`/`BLOCK` policy rules as SHA-256 receipts, consults FactGate and TrustDesk after consent cards, and shares read-only `verify_merchant` with any site via `bridge/` (`callerOrigins: [\"*\"]`, network URL `https://harshavardhankotu.github.io/merchant-proof/merchant_proof`). Open source (Apache-2.0): https://github.com/harshavardhankotu/merchant-proof",
+      "team": "Harsha Vardhan Kotu",
+      "siteUrl": "https://harshavardhankotu.github.io/merchant-proof/",
+      "agentUrl": "https://harshavardhankotu.github.io/merchant-proof/merchant_proof.network.json",
+      "networkUrl": "https://harshavardhankotu.github.io/merchant-proof/merchant_proof",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "fpga-sim-agent-lab",
+      "name": "FPGA SIM Agent lab",
+      "description": "A Tang Nano FPGA board simulated in the browser. Four agents build a Verilog design, run it on the board and measure what it does: LED frequencies, UART text, waveforms. They change a file only after the visitor confirms. Callable by peers: its bridge shares the examples with every site and a design check with approved sites.",
+      "team": "Taras Tkachenko",
+      "siteUrl": "https://fpga-sim.scriptorium.cc/lab.html",
+      "agentUrl": "https://fpga-sim.scriptorium.cc/fpga_lab.network.json",
+      "networkUrl": "https://fpga-sim.scriptorium.cc/fpga_lab",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "grantpilot-desk",
+      "name": "GrantPilot Desk",
+      "description": "Deterministically scores live developer hackathons and open-source bounties in your browser (MVP Profile 0.3, zero-key workbench + optional BYOK/Otari), seals tamper-evident WebCrypto SHA-256 sprint commitment receipts via an isolated `commitment_auditor` agent behind a shortlist-version confirmation dialog, calls Agent Customs across origins after explicit consent cards, and shares public read-only catalog & ROI scoring actions (`get_desk_state`, `filter_opportunities`, `callerOrigins: [\"*\"]`) via its Action Bridge. Open source (MIT): https://github.com/moorod/grantpilot-desk",
+      "team": "moorod",
+      "siteUrl": "https://moorod.github.io/grantpilot-desk/",
+      "agentUrl": "https://moorod.github.io/grantpilot-desk/grantpilot_desk.network.json",
+      "networkUrl": "https://moorod.github.io/grantpilot-desk/grantpilot_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "eighty-hours-open-ledger",
+      "name": "Eighty Hours: Open Ledger",
+      "description": "Helps people on Medicaid prove their volunteer hours. After a consent card, it asks each food pantry's own agent whether the month is ready, collects signed statements and fills in the state's form. Code checks and counts; the agents explain. Free to use with no key, or bring your own. Callable by peers. All people and places are fictional.",
+      "team": "varad-oss",
+      "siteUrl": "https://ohl-hours-wallet.pages.dev/",
+      "agentUrl": "https://ohl-hours-wallet.pages.dev/hours_wallet.network.json",
+      "networkUrl": "https://ohl-hours-wallet.pages.dev/hours_wallet",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "mergebrief",
+      "name": "MergeBrief",
+      "description": "Pre-PR repository intelligence for public GitHub repositories (MVP Profile 0.3, zero-key deterministic ledger + optional BYOK 2-agent assistant): inspects 8 sourced signals in at most 5 unauthenticated GitHub API calls — contribution guide, DCO/CLA notices, test commands, extracted PR template checklists, starter issues, median PR merge time, external contributor PR acceptance rate, and recent merges — with no scores or verdicts, shareable `?repo=owner/repo` deep links, side-by-side comparison, and 1-click Markdown/JSON brief export for coding agents. Calls partner site Already Decided after visitor consent to check ADRs and closed-not-planned issues. Callable by peers: its read-only bridge shares `analyze_repo` and `get_snapshot_list` with every site. Open source (Apache-2.0): https://github.com/Rosander0/mergebrief",
+      "team": "Vraj Prajapati",
+      "siteUrl": "https://mergebrief.vercel.app/",
+      "agentUrl": "https://mergebrief.vercel.app/mergebrief.network.json",
+      "networkUrl": "https://mergebrief.vercel.app/mergebrief",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "portdesk",
+      "name": "PortDesk",
+      "description": "Vietnamese seafood export clearance desk (MVP Profile 0.3, zero-backend): classifies HS codes, calculates EVFTA/CPTPP/UKVFTA duties with live ECB FX rates, separates Exporter Declarant vs. Blind Compliance Approver with dual ECDSA P-256 seals, isolates private margins in deny-by-default `sly_data` with a wire leak guard and prompt-injection firewall, verifies HarborQuote across three origins via BeaconGrid, and ships `oaw-audit` (12/12 strict CLI + browser Spec Auditor). Open source (MIT): https://github.com/Keyrook-Labs/portdesk",
+      "team": "Keyrook Labs",
+      "siteUrl": "https://keyrook-labs.github.io/portdesk/",
+      "agentUrl": "https://keyrook-labs.github.io/portdesk/portdesk.network.json",
+      "networkUrl": "https://keyrook-labs.github.io/portdesk/portdesk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "harborquote",
+      "name": "HarborQuote",
+      "description": "Cross-origin maritime and air freight desk paired with PortDesk: publishes ocean lanes, air rates, voyage schedules, port congestion, and FOB/CIF/DDP Incoterms comparison with ECDSA P-256 publisher attestation. Callable by peers: its action bridge shares five pure read-only freight actions (`get_carrier_lanes`, `quote_freight_shipment`, `check_port_congestion`, `quote_voyage`, `compare_incoterms`).",
+      "team": "Keyrook Labs",
+      "siteUrl": "https://harborquote-peer.pages.dev/",
+      "agentUrl": "https://harborquote-peer.pages.dev/harborquote.network.json",
+      "networkUrl": "https://harborquote-peer.pages.dev/harborquote",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "beacongrid",
+      "name": "BeaconGrid",
+      "description": "Open Agentic Web trust registry, live cross-origin prober, and TOFU publisher key-continuity ledger cataloging 410 agentic websites with capability search, parallel 3-origin verification, prompt-injection firewall & drill, and `agentify-dom` (14.9 KB zero-dependency library + interactive playground to turn any static page into a compliant Open Agentic Website). Callable by peers through its read-only action bridge. Open source (MIT): https://github.com/Keyrook-Labs/beacongrid",
+      "team": "Keyrook Labs",
+      "siteUrl": "https://keyrook-labs.github.io/beacongrid/",
+      "agentUrl": "https://keyrook-labs.github.io/beacongrid/beacongrid.network.json",
+      "networkUrl": "https://keyrook-labs.github.io/beacongrid/beacongrid",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "fieldcraft-optical-bench",
+      "name": "Fieldcraft Optical Bench",
+      "description": "Optical and camera repair desk built with `agentify-dom` and attested with ECDSA P-256: quotes lens calibration, sensor cleaning, rangefinder and shutter service, enforces confirmation before reserving a bench slot, and shares read-only service catalog and pricing actions with any Open Agentic Website via its action bridge.",
+      "team": "Keyrook Labs",
+      "siteUrl": "https://fieldcraft-optical.pages.dev/",
+      "agentUrl": "https://fieldcraft-optical.pages.dev/fieldcraft.network.json",
+      "networkUrl": "https://fieldcraft-optical.pages.dev/fieldcraft",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "voxvow",
+      "name": "VoxVow",
+      "description": "Voice-first multilingual agentic web (BYOK, consent, cross-site linking); callable by peers via a shared public read.",
+      "team": "Siddhant Kumar",
+      "siteUrl": "https://voxvow.github.io/",
+      "agentUrl": "https://voxvow.github.io/voxvow_creator.network.json",
+      "networkUrl": "https://voxvow.github.io/voxvow_creator",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "civiclaunch",
+      "name": "CivicLaunch",
+      "description": "Plans the permits for a small café in New York City. After a consent card each, it asks the four desks below, then code joins their answers into one ordered plan: which missing paper blocks the others, where official pages disagree, and what could not be verified. The plan needs no AI key. Unofficial: built by the entrant from public New York City rules, not run by the city.",
+      "team": "Sohaib Zahid",
+      "siteUrl": "https://civiclaunch.pages.dev/",
+      "agentUrl": "https://civiclaunch.pages.dev/civiclaunch_planner.network.json",
+      "networkUrl": "https://civiclaunch.pages.dev/civiclaunch_planner",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "zoning-desk-civiclaunch",
+      "name": "Zoning desk (CivicLaunch)",
+      "description": "Checks a small café plan against zoning rules for New York City, with an official source for each rule. Callable by peers: its bridge shares the read-only `evaluate_cafe_proposal` and `get_policy_sources` with any site. Unofficial: built by the entrant from public New York City rules, not run by the city.",
+      "team": "Sohaib Zahid",
+      "siteUrl": "https://civiclaunch-zoning.pages.dev/",
+      "agentUrl": "https://civiclaunch-zoning.pages.dev/nyc_zoning_cafe_desk.network.json",
+      "networkUrl": "https://civiclaunch-zoning.pages.dev/nyc_zoning_cafe_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "buildings-desk-civiclaunch",
+      "name": "Buildings desk (CivicLaunch)",
+      "description": "Checks a small café plan against buildings rules for New York City, with an official source for each rule. Callable by peers: its bridge shares the read-only `evaluate_cafe_proposal` and `get_policy_sources` with any site. Unofficial: built by the entrant from public New York City rules, not run by the city.",
+      "team": "Sohaib Zahid",
+      "siteUrl": "https://civiclaunch-buildings.pages.dev/",
+      "agentUrl": "https://civiclaunch-buildings.pages.dev/nyc_buildings_cafe_desk.network.json",
+      "networkUrl": "https://civiclaunch-buildings.pages.dev/nyc_buildings_cafe_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "fire-safety-desk-civiclaunch",
+      "name": "Fire safety desk (CivicLaunch)",
+      "description": "Checks a small café plan against fire safety rules for New York City, with an official source for each rule. Callable by peers: its bridge shares the read-only `evaluate_cafe_proposal` and `get_policy_sources` with any site. Unofficial: built by the entrant from public New York City rules, not run by the city.",
+      "team": "Sohaib Zahid",
+      "siteUrl": "https://civiclaunch-fire.pages.dev/",
+      "agentUrl": "https://civiclaunch-fire.pages.dev/nyc_fire_cafe_desk.network.json",
+      "networkUrl": "https://civiclaunch-fire.pages.dev/nyc_fire_cafe_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "food-safety-desk-civiclaunch",
+      "name": "Food safety desk (CivicLaunch)",
+      "description": "Checks a small café plan against food safety rules for New York City, with an official source for each rule. Callable by peers: its bridge shares the read-only `evaluate_cafe_proposal` and `get_policy_sources` with any site. Unofficial: built by the entrant from public New York City rules, not run by the city.",
+      "team": "Sohaib Zahid",
+      "siteUrl": "https://civiclaunch-health.pages.dev/",
+      "agentUrl": "https://civiclaunch-health.pages.dev/nyc_health_cafe_desk.network.json",
+      "networkUrl": "https://civiclaunch-health.pages.dev/nyc_health_cafe_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "fourbis-relay",
+      "name": "FourBis Relay",
+      "description": "Ask about a tool for small software companies that links client, opportunity, project, repository, pull request and review. With your permission, its agents consult a public, read-only Relay server that answers questions about Relay's own source code. Bring your own model key.",
+      "team": "FourBis",
+      "siteUrl": "https://fourbis.github.io/4bis.relay-showcase/agent/",
+      "agentUrl": "https://fourbis.github.io/4bis.relay-showcase/agent/relay.network.json",
+      "networkUrl": "https://fourbis.github.io/4bis.relay-showcase/agent/relay",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "r7-agentic-trust-mesh-coordinator",
+      "name": "R7 Agentic Trust Mesh (Coordinator)",
+      "description": "Dual-origin trust mesh coordinating live Stellar Protocol 30 Testnet `AgentVault` `/orbit/mcp` policy checks, VisionPsy deception benchmark reference data (28 fixtures, not a live scan), and consent-gated delegation through `peer_delegator` (`<=140`-char hostname-only) to `pqc.r7ai.xyz/agentic/`, with downloadable canonical JSON receipt + Web Crypto SHA-256 tamper verifier. Open source (MIT): https://github.com/R7lab/r7-agentic-web",
+      "team": "R7lab",
+      "siteUrl": "https://r7ai.xyz/agentic/",
+      "agentUrl": "https://r7ai.xyz/agentic/r7_trust_mesh.network.json",
+      "networkUrl": "https://r7ai.xyz/agentic/r7_trust_mesh",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "pqc-radar-tls-1-3-ml-kem-peer-node",
+      "name": "PQC-Radar TLS 1.3 ML-KEM Peer Node",
+      "description": "Public read-only peer node backing live raw TLS 1.3 `X25519MLKEM768` wire probes via `/api/probe?host=...` with `Access-Control-Allow-Origin: *`, bidirectional consent-gated link to `r7_trust_mesh`, and `probe_tls_pqc` read-only action bridge. Open source (MIT): https://github.com/R7lab/r7-agentic-web",
+      "team": "R7lab",
+      "siteUrl": "https://pqc.r7ai.xyz/agentic/",
+      "agentUrl": "https://pqc.r7ai.xyz/agentic/pqc_radar_peer.network.json",
+      "networkUrl": "https://pqc.r7ai.xyz/agentic/pqc_radar_peer",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "hanoi-trip",
+      "name": "Hanoi Trip",
+      "description": "The front door to four Hà Nội travel sites, each on its own origin: finds the site that answers a visitor's question and asks its agent after a consent card. No key needed. Callable by peers: its bridge shares two read-only actions, the member list and a search by topic.",
+      "team": "",
+      "siteUrl": "https://hanoi-trip.hanoi-trip-agentic-web.workers.dev/",
+      "agentUrl": "https://hanoi-trip.hanoi-trip-agentic-web.workers.dev/hanoi_directory.network.json",
+      "networkUrl": "https://hanoi-trip.hanoi-trip-agentic-web.workers.dev/hanoi_directory",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "hanoi-stays",
+      "name": "Hanoi Stays",
+      "description": "Finds a homestay room in Hà Nội for given dates, quotes the price and sends a booking request through the page's own dialog, with the booking code kept from the model (sample homestays). Asks Hanoi Eats and Hanoi Footsteps after a consent card. Callable by peers: its bridge shares three read-only actions.",
+      "team": "",
+      "siteUrl": "https://hanoi-stays.hanoi-trip-agentic-web.workers.dev/",
+      "agentUrl": "https://hanoi-stays.hanoi-trip-agentic-web.workers.dev/hanoi_stays.network.json",
+      "networkUrl": "https://hanoi-stays.hanoi-trip-agentic-web.workers.dev/hanoi_stays",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "hanoi-footsteps",
+      "name": "Hanoi Footsteps",
+      "description": "Answers what to see in Hà Nội: 15 real sights with hours and tickets, each with its source, live weather and air quality, and sample tours to request. Says \"not known\" when the data doesn't. Callable by peers: its bridge shares five read-only actions.",
+      "team": "",
+      "siteUrl": "https://hanoi-footsteps.hanoi-trip-agentic-web.workers.dev/",
+      "agentUrl": "https://hanoi-footsteps.hanoi-trip-agentic-web.workers.dev/hanoi_footsteps.network.json",
+      "networkUrl": "https://hanoi-footsteps.hanoi-trip-agentic-web.workers.dev/hanoi_footsteps",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "hanoi-eats",
+      "name": "Hanoi Eats",
+      "description": "Finds places to eat in Hà Nội by dish, area and time among 2,321 real ones from OpenStreetMap and Wikivoyage, keeps a day-by-day plan, and warns when rain, bad air or a closing affects it. Callable by peers: its bridge shares three read-only actions.",
+      "team": "",
+      "siteUrl": "https://hanoi-eats.hanoi-trip-agentic-web.workers.dev/",
+      "agentUrl": "https://hanoi-eats.hanoi-trip-agentic-web.workers.dev/hanoi_eats.network.json",
+      "networkUrl": "https://hanoi-eats.hanoi-trip-agentic-web.workers.dev/hanoi_eats",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "hanoi-events",
+      "name": "Hanoi Events",
+      "description": "What is on in Hà Nội from 24 December 2026 to 21 February 2027, Tết included: events by date and area, public holidays and what closes, each with its source. Callable by peers: its bridge shares two read-only actions.",
+      "team": "",
+      "siteUrl": "https://hanoi-events.hanoi-trip-agentic-web.workers.dev/",
+      "agentUrl": "https://hanoi-events.hanoi-trip-agentic-web.workers.dev/hanoi_events.network.json",
+      "networkUrl": "https://hanoi-events.hanoi-trip-agentic-web.workers.dev/hanoi_events",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "poorboyai-pb-on-the-open-agentic-web",
+      "name": "PoorBoyAI — PB on the Open Agentic Web",
+      "description": "Chat with PB, PoorBoyAI's public agent, with Codie as his scout: live $PBAI and $PBLP prices, LaunchPad facts, and plain answers about what PoorBoyAI can and cannot do, grounded in the site's own read-only actions (token prices, LaunchPad info, search). Runs in the visitor's browser on the site's free default lane with no key, and offers optional AI model settings so a visitor can use their own router, model and key. Read-only: it cannot trade, move money or post.",
+      "team": "Rowdy Rawdon",
+      "siteUrl": "https://poorboyai.com/agents/",
+      "agentUrl": "https://poorboyai.com/agents/poorboyai.network.json",
+      "networkUrl": "https://poorboyai.com/agents/poorboyai",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "andespack-industrial-plant-byproduct-ledger-symb",
+      "name": "AndesPack Industrial Plant — Byproduct Ledger (SymbioMesh)",
+      "description": "Three-origin Open Agentic Web federation for SME industrial symbiosis (MVP Profile 0.3, 2-agent Neuro SAN network `andespack_assistant` + `andespack_reservations`, Zero-Key 3-node SVG Corridor Workbench + BYOK): publishes non-hazardous factory byproduct streams (rPET flakes, organic biomass, kraft board, 5052 aluminum), guards irreversible demo reservations behind optimistic `expectedVersion` and modal confirmation, composes CircLab Valorizer Hub and VerdeHaul Green Freight across origins after visitor consent cards, and ships **`` v2.0**—a zero-dependency drop-in Web Component computing live Web Crypto SHA-256 manifest/network fingerprints and consent audit receipts. Callable by any peer via its action bridge (`get_plant_state`, `callerOrigins: [\"*\"]`). Open source (Apache-2.0): https://github.com/alexispaolo/symbiomesh",
+      "team": "Alexis Paolo (`@alexispaolo`)",
+      "siteUrl": "https://symbiomesh-plant.vercel.app/",
+      "agentUrl": "https://symbiomesh-plant.vercel.app/andespack_byproduct_ledger.network.json",
+      "networkUrl": "https://symbiomesh-plant.vercel.app/andespack_byproduct_ledger",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "circlab-valorizer-hub-symbiomesh-peer",
+      "name": "CircLab Valorizer Hub (SymbioMesh Peer)",
+      "description": "Independent material recovery & ISO/IPCC LCA valorization peer on a second origin (MVP Profile 0.3, 2-agent Neuro SAN network `circlab_assistant` + `circlab_agreements`, zero-key estimator + BYOK): evaluates byproduct purity/moisture thresholds, recovery yield, estimated payout, and avoided CO2e deterministically, gates locked demo intake agreements behind confirmation dialogs, and shares `get_valorizer_state` and `evaluate_batch` with any Open Agentic Website via its action bridge (`callerOrigins: [\"*\"]`). Open source (Apache-2.0): https://github.com/alexispaolo/symbiomesh",
+      "team": "Alexis Paolo (`@alexispaolo`)",
+      "siteUrl": "https://symbiomesh-valorizer.vercel.app/",
+      "agentUrl": "https://symbiomesh-valorizer.vercel.app/circlab_valorizer_hub.network.json",
+      "networkUrl": "https://symbiomesh-valorizer.vercel.app/circlab_valorizer_hub",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "name": "VerdeHaul Green Freight & Compliance (SymbioMesh Peer)",
+      "description": "Independent low-emission industrial haulage peer on a third origin (MVP Profile 0.3, 2-agent Neuro SAN network `verdehaul_assistant` + `verdehaul_dispatches`, zero-key route estimator + BYOK): selects lowest-CO2e vehicles (electric vs. B100 biodiesel vs. hybrid), shares public route quoting (`get_freight_state`, `calculate_route_quote`, `callerOrigins: [\"*\"]`), and hosts an origin-isolated cross-site Shared Write Window (`dispatch_pickup`, `confirmsInWindow: true`) so visitor emails and dock addresses never enter calling sites or LLMs. Open source (Apache-2.0): https://github.com/alexispaolo/symbiomesh",
+      "team": "Alexis Paolo (`@alexispaolo`)",
+      "siteUrl": "https://symbiomesh-freight.vercel.app/",
+      "agentUrl": "https://symbiomesh-freight.vercel.app/verdehaul_green_freight.network.json",
+      "networkUrl": "https://symbiomesh-freight.vercel.app/verdehaul_green_freight",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
     }
   ],
   "edges": [
@@ -18073,6 +19263,150 @@
     {
       "from": "patok-co-op-private-vault",
       "to": "patok-forest-reference-node"
+    },
+    {
+      "from": "guardrail-ci-open-agentic-web-edition",
+      "to": "licenseledger"
+    },
+    {
+      "from": "competemesh",
+      "to": "pricing-beacon"
+    },
+    {
+      "from": "clauseshield",
+      "to": "agent-customs"
+    },
+    {
+      "from": "clauseshield",
+      "to": "the-open-agentic-web-challenge"
+    },
+    {
+      "from": "merchantproof",
+      "to": "factgate"
+    },
+    {
+      "from": "merchantproof",
+      "to": "trustdesk"
+    },
+    {
+      "from": "grantpilot-desk",
+      "to": "agent-customs"
+    },
+    {
+      "from": "mergebrief",
+      "to": "already-decided"
+    },
+    {
+      "from": "portdesk",
+      "to": "harborquote"
+    },
+    {
+      "from": "beacongrid",
+      "to": "fieldcraft-optical-bench"
+    },
+    {
+      "from": "civiclaunch",
+      "to": "zoning-desk-civiclaunch"
+    },
+    {
+      "from": "civiclaunch",
+      "to": "buildings-desk-civiclaunch"
+    },
+    {
+      "from": "civiclaunch",
+      "to": "fire-safety-desk-civiclaunch"
+    },
+    {
+      "from": "civiclaunch",
+      "to": "food-safety-desk-civiclaunch"
+    },
+    {
+      "from": "r7-agentic-trust-mesh-coordinator",
+      "to": "pqc-radar-tls-1-3-ml-kem-peer-node"
+    },
+    {
+      "from": "pqc-radar-tls-1-3-ml-kem-peer-node",
+      "to": "r7-agentic-trust-mesh-coordinator"
+    },
+    {
+      "from": "hanoi-trip",
+      "to": "hanoi-stays"
+    },
+    {
+      "from": "hanoi-trip",
+      "to": "hanoi-footsteps"
+    },
+    {
+      "from": "hanoi-trip",
+      "to": "hanoi-eats"
+    },
+    {
+      "from": "hanoi-trip",
+      "to": "hanoi-events"
+    },
+    {
+      "from": "hanoi-stays",
+      "to": "hanoi-eats"
+    },
+    {
+      "from": "hanoi-stays",
+      "to": "hanoi-footsteps"
+    },
+    {
+      "from": "hanoi-stays",
+      "to": "hanoi-trip"
+    },
+    {
+      "from": "hanoi-footsteps",
+      "to": "hanoi-eats"
+    },
+    {
+      "from": "hanoi-footsteps",
+      "to": "hanoi-stays"
+    },
+    {
+      "from": "hanoi-footsteps",
+      "to": "hanoi-trip"
+    },
+    {
+      "from": "hanoi-eats",
+      "to": "hanoi-footsteps"
+    },
+    {
+      "from": "hanoi-eats",
+      "to": "hanoi-stays"
+    },
+    {
+      "from": "hanoi-eats",
+      "to": "hanoi-trip"
+    },
+    {
+      "from": "hanoi-events",
+      "to": "hanoi-trip"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "circlab-valorizer-hub-symbiomesh-peer"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "verdehaul-green-freight-compliance-symbiomesh-pe"
+    },
+    {
+      "from": "circlab-valorizer-hub-symbiomesh-peer",
+      "to": "andespack-industrial-plant-byproduct-ledger-symb"
+    },
+    {
+      "from": "circlab-valorizer-hub-symbiomesh-peer",
+      "to": "verdehaul-green-freight-compliance-symbiomesh-pe"
+    },
+    {
+      "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "to": "andespack-industrial-plant-byproduct-ledger-symb"
+    },
+    {
+      "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "to": "circlab-valorizer-hub-symbiomesh-peer"
     }
   ]
 }
