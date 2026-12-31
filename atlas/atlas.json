@@ -1,88 +1,88 @@
 {
-  "generatedAt": "2026-12-30T10:40:33.993Z",
+  "generatedAt": "2026-12-31T10:47:23.082Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 438,
-    "audited": 438,
-    "loadable": 417,
-    "averageScore": 96,
-    "edges": 331,
-    "externalLinks": 136
+    "sites": 472,
+    "audited": 472,
+    "loadable": 450,
+    "averageScore": 97,
+    "edges": 374,
+    "externalLinks": 228
   },
   "checkStats": {
     "D.1": {
-      "pass": 416,
+      "pass": 450,
       "warn": 9,
       "fail": 13
     },
     "S.1": {
-      "pass": 424,
+      "pass": 458,
       "warn": 13,
       "fail": 1
     },
     "S.2": {
-      "pass": 438,
+      "pass": 472,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 425,
+      "pass": 459,
       "warn": 0,
       "fail": 13
     },
     "S.4": {
-      "pass": 420,
+      "pass": 454,
       "warn": 0,
       "fail": 18
     },
     "T1.1": {
-      "pass": 425,
+      "pass": 459,
       "warn": 0,
       "fail": 13
     },
     "T1.2": {
-      "pass": 425,
+      "pass": 459,
       "warn": 0,
       "fail": 13
     },
     "T1.3": {
-      "pass": 417,
+      "pass": 450,
       "warn": 0,
-      "fail": 21
+      "fail": 22
     },
     "T1.4": {
-      "pass": 422,
+      "pass": 456,
       "warn": 2,
       "fail": 14
     },
     "T1.5": {
-      "pass": 393,
+      "pass": 427,
       "warn": 25,
       "fail": 20
     },
     "T2.1": {
-      "pass": 424,
+      "pass": 458,
       "warn": 1,
       "fail": 13
     },
     "T2.2": {
-      "pass": 425,
+      "pass": 459,
       "warn": 0,
       "fail": 13
     },
     "T2.3": {
-      "pass": 421,
+      "pass": 455,
       "warn": 4,
       "fail": 13
     },
     "T2.4": {
-      "pass": 417,
+      "pass": 451,
       "warn": 8,
       "fail": 13
     },
     "T3.1": {
-      "pass": 422,
+      "pass": 456,
       "warn": 3,
       "fail": 13
     }
@@ -2807,7 +2807,7 @@
       },
       "agents": 3,
       "error": null,
-      "links": 3
+      "links": 6
     },
     {
       "slug": "cityglide-autonomous-fleet",
@@ -4578,7 +4578,7 @@
     {
       "slug": "coldrelay-desk",
       "name": "ColdRelay Desk",
-      "description": "Four-origin Open Agentic Web (MVP Profile 0.3) medical cold-chain coalition workbench (zero-key live + optional BYOK assistant): grounds SKUs against live U.S. FDA Drug Shortages & NDC records (`api.fda.gov`) with a 1-click shortage-weights preset, keeps clinic budget, shelf-life floor, weights, and patient cohort note local in `sly_data`, contacts three distinct live peer origins after `<140`-char consent cards (`https://nordic-biovault.pages.dev/`, `https://meridian-pharmahub.pages.dev/`, `https://cryoroute-carrier.pages.dev/` — each exposing a public read-only stateless POST JSON-RPC `/mcp` endpoint and browser-enforced same-origin bridge reads), solves 4D Pareto & 1:1 buyer-vs-coalition Nash-style split-lot coalitions behind ten fail-closed gates (heuristic bounded search, plus a local simulated rogue-bid gate check), seals local WebCrypto SHA-256 + ephemeral ECDSA P-256 receipts with a 1-click `+1¢` tamper/restore test and floor-free JSON proof bundle export, supports edge-signed Ed25519 peer hold/dispatch attestations (`/.well-known/coldrelay-signing-key.json`), and confirms each hold/dispatch in a window on that peer's own origin. Includes zero-dependency MIT `@open-agentic/multi-arbiter` in-repo. Open source (MIT): https://github.com/armageden/coldrelay",
+      "description": "Four-origin Open Agentic Web (MVP Profile 0.3) cold-chain coalition workbench (zero-key live + optional BYOK assistant): grounds SKUs against live U.S. FDA Drug Shortages & NDC records (`api.fda.gov`) and weekly CMS Medicaid NADAC benchmarks (`data.medicaid.gov`, vial `$/ML` reference with honest unit-basis note), keeps clinic budget, shelf-life floor, weights, and patient note local, contacts three distinct live peer origins after `<140`-char consent cards (`https://nordic-biovault.pages.dev/`, `https://meridian-pharmahub.pages.dev/`, `https://cryoroute-carrier.pages.dev/` — each serving a public read-only POST JSON-RPC `/mcp` endpoint), solves 4D Pareto & Nash-style split-lot coalitions behind ten fail-closed gates, seals local WebCrypto ECDSA P-256 receipts with `+1¢` tamper rejection (blocking proof export when tampered/invalid) and bound Ed25519 peer hold/dispatch attestations (`/.well-known/coldrelay-signing-key.json`), and confirms every write in a window on that peer's own origin. Catalog-agnostic zero-dependency MIT solver published live on npm as `coldrelay-multi-arbiter@0.1.0` (https://www.npmjs.com/package/coldrelay-multi-arbiter). Registered Active on NANDA Index with a valid A2A Agent Card (`/.well-known/agent-card.json`). Open source (MIT): https://github.com/armageden/coldrelay",
       "team": "farhantanvir277",
       "siteUrl": "https://coldrelay-desk.pages.dev/",
       "agentUrl": "https://coldrelay-desk.pages.dev/coldrelay_desk.network.json",
@@ -12003,9 +12003,9 @@
       "name": "QueryGuard",
       "description": "Privacy-first 4-agent SQL schema, zero-downtime PostgreSQL migration lock, FK index advisor, and PII/DSN redaction studio (MVP Profile 0.3, zero-key deterministic workbench + BYOK): 28 static rules, interactive draggable SVG ER graph, EXPLAIN (FORMAT JSON) flame-bar analyzer, Schema Drift PR diff, deny-by-default sly_data firewall, Web Crypto SHA-256 + ECDSA P-256 receipts with 1-byte tamper detection, `` Web Component, and GitHub Actions CI gate. Callable by peers via its read-only MessageChannel action bridge (`audit_sql_schema`, `analyze_migration_locks`, `redact_sql_payload`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/nachont/queryguard-agentic",
       "team": "nachont",
-      "siteUrl": "https://wispy-smoke-159a.nachotorres1996.workers.dev/",
-      "agentUrl": "https://wispy-smoke-159a.nachotorres1996.workers.dev/queryguard.network.json",
-      "networkUrl": "https://wispy-smoke-159a.nachotorres1996.workers.dev/queryguard",
+      "siteUrl": "https://nachont.github.io/queryguard-agentic/",
+      "agentUrl": "https://nachont.github.io/queryguard-agentic/queryguard.network.json",
+      "networkUrl": "https://nachont.github.io/queryguard-agentic/queryguard",
       "score": 100,
       "grade": "A",
       "loadable": true,
@@ -12268,7 +12268,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 2
+      "links": 4
     },
     {
       "slug": "broomwagon",
@@ -14082,34 +14082,28 @@
       "links": 1
     },
     {
-      "slug": "credence",
-      "name": "Credence",
+      "slug": "louver",
+      "name": "Louver",
       "description": "Lets you decide what AI agents know about you. Your context sits in your own browser, and other sites' agents come and ask: each fact is shared freely, shared selectively or never shared. A clothes shop hears your size, not your top price or that you're getting married, and it isn't told that anything was held back. Plain code decides, never the model, and every answer leaves a signed receipt. Callable by peers: any site can ask through its action bridge, and the visitor says yes or no.",
       "team": "David Pacheco",
-      "siteUrl": "https://credence.davidpacheco.me/",
-      "agentUrl": "https://credence.davidpacheco.me/credence.network.json",
-      "networkUrl": "https://credence.davidpacheco.me/credence",
-      "score": 96,
+      "siteUrl": "https://louver.davidpacheco.me/",
+      "agentUrl": "https://louver.davidpacheco.me/louver.network.json",
+      "networkUrl": "https://louver.davidpacheco.me/louver",
+      "score": 100,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 14,
-        "warn": 1,
+        "pass": 15,
+        "warn": 0,
         "fail": 0
       },
-      "gaps": [
-        {
-          "id": "T1.5",
-          "status": "warn",
-          "detail": "links.json has no entry for network \"credence\""
-        }
-      ],
+      "gaps": [],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
         "T1.4": "pass",
-        "T1.5": "warn",
+        "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
@@ -18081,6 +18075,1310 @@
       "agents": 2,
       "error": null,
       "links": 2
+    },
+    {
+      "slug": "the-understudy-then",
+      "name": "The Understudy (&then)",
+      "description": "Cheap Broadway tickets in New York by deadline: lotteries, rush lines, and what is left if you lose. One of three guides that plan a day out together and all answer when a stop falls through. Asks the other two after you agree, works without an AI key, and can ask any agentic site you name in one sentence you read first. Callable by peers: its bridge shares three reads.",
+      "team": "",
+      "siteUrl": "https://the-understudy-nyc.pages.dev/",
+      "agentUrl": "https://the-understudy-nyc.pages.dev/the_understudy.network.json",
+      "networkUrl": "https://the-understudy-nyc.pages.dev/the_understudy",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "ninety-minutes-then",
+      "name": "Ninety Minutes (&then)",
+      "description": "New York museums: what is open, what is free and which exhibitions are about to end. Plans a day with the other two &then guides after you agree, and says no in its own words when it is closed. Callable by peers: its bridge shares three reads.",
+      "team": "",
+      "siteUrl": "https://ninety-minutes-nyc.pages.dev/",
+      "agentUrl": "https://ninety-minutes-nyc.pages.dev/ninety_minutes.network.json",
+      "networkUrl": "https://ninety-minutes-nyc.pages.dev/ninety_minutes",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "still-serving-then",
+      "name": "Still Serving (&then)",
+      "description": "New York restaurants with a city grade of A, by neighborhood and hour, with what is open late. Plans a day with the other two &then guides after you agree. Callable by peers: its bridge shares three reads.",
+      "team": "",
+      "siteUrl": "https://still-serving-nyc.pages.dev/",
+      "agentUrl": "https://still-serving-nyc.pages.dev/still_serving.network.json",
+      "networkUrl": "https://still-serving-nyc.pages.dev/still_serving",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "spine-tack-crumb",
+      "name": "Spine, Tack & Crumb",
+      "description": "An invented bookstore, poster store and cafe, built by an AI coding agent from &then's one-page joining guide and the kit alone, to test that a site can join the guides without asking anyone. Answers the guides' two questions through its bridge.",
+      "team": "",
+      "siteUrl": "https://spine-tack-crumb-nyc.pages.dev/",
+      "agentUrl": "https://spine-tack-crumb-nyc.pages.dev/spine_tack_crumb.network.json",
+      "networkUrl": "https://spine-tack-crumb-nyc.pages.dev/spine_tack_crumb",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "slow-shuffle",
+      "name": "Slow Shuffle",
+      "description": "An invented shuffleboard hall, built from the kit alone by an AI coding agent that was told nothing about &then. A test partner for asking a site nobody wrote code for: its assistant answers hours, prices and step-free access from three read actions.",
+      "team": "",
+      "siteUrl": "https://slow-shuffle-nyc.pages.dev/",
+      "agentUrl": "https://slow-shuffle-nyc.pages.dev/slow_shuffle.network.json",
+      "networkUrl": "https://slow-shuffle-nyc.pages.dev/slow_shuffle",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "brief-desk-open-brief",
+      "name": "Brief Desk (Open Brief)",
+      "description": "A client describes a project once and asks freelancers' own AI front doors directly, with no marketplace in between. After a consent card for each site, it asks three freelancer sites on their own origins (ZELVORAQ, plus two labelled demo studios), fills a comparison only from what each site said, and checks budget fit in the page, so the budget is never sent. Shows who runs each site with a two-way identity check (`/.well-known/open-brief-identity.json`). No AI key needed: the site pays for a capped model. Ships the Open Brief Kit (https://openbrief-kit.vercel.app), which turns one freelancer profile into a conformant front-door site. Open source (Apache-2.0): https://github.com/khansakanwal/open-brief",
+      "team": "Khansa Kanwal",
+      "siteUrl": "https://openbrief-desk.vercel.app/",
+      "agentUrl": "https://openbrief-desk.vercel.app/brief_desk.network.json",
+      "networkUrl": "https://openbrief-desk.vercel.app/brief_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "zelvoraq-ai-front-door",
+      "name": "ZELVORAQ AI Front Door",
+      "description": "The front door of a real freelance business (AI agents and automation): answers whether ZELVORAQ can build a project, with matching services, tiers, listed prices and what is not included, and opens a discovery call request in its own window. Its identity is confirmed by www.zelvoraq.com. No AI key needed. Callable by peers: its bridge shares `get_agency_profile` and `match_services` with every site.",
+      "team": "Khansa Kanwal",
+      "siteUrl": "https://agent.zelvoraq.com/",
+      "agentUrl": "https://agent.zelvoraq.com/zelvoraq.network.json",
+      "networkUrl": "https://agent.zelvoraq.com/zelvoraq",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "vision-blood-lakeside-hospital",
+      "name": "Vision Blood (Lakeside Hospital)",
+      "description": "In an emergency, a hospital's agent asks the agents of another hospital, two blood banks and a national blood register for a blood group, all at once, each on its own site. Plain code picks the nearest place that has enough, that place's screen turns red, and its staff call the hospital to agree by voice. After the delivery, the blood bank's agent tells the register its new count. Made-up places and stock; free to try, no key needed. Open source (MIT): https://github.com/VinayG759/Vision-Blood",
+      "team": "VinayG759",
+      "siteUrl": "https://vision-blood-lakeside.vercel.app/",
+      "agentUrl": "https://vision-blood-lakeside.vercel.app/lakeside_blood.network.json",
+      "networkUrl": "https://vision-blood-lakeside.vercel.app/lakeside_blood",
+      "score": 90,
+      "grade": "A",
+      "loadable": false,
+      "summary": {
+        "pass": 14,
+        "warn": 0,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "\"outside_reader\" references unknown agent, tool or link \"outside_site\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "verimesh-procurement-desk",
+      "name": "VeriMesh Procurement Desk",
+      "description": "Zero-backend federated green GPU compute procurement workbench (MVP Profile 0.3, 3-agent least-privilege network `verimesh_concierge`, `procurement_negotiator`, `settlement_executor`, CRUSE v1 generative UI, offline WebCrypto ECDSA P-256 verification, no-key local workbench + BYOK): enforces deterministic budget, carbon-intensity, and compliance policies, isolates cross-site tokens (`nordgrid_reservation_token`, `escrow_receipt_id`) via named `sly_data` allowlists, guards irreversible `commit_settlement` and `revoke_settlement` actions behind native confirmation dialogs and price/fee-drift checks, publishes A2A `agent-card.json` and NANDA `nanda-agent.json`, and ships `oaw-trust-kit` (zero-dependency WebCrypto, policy-guard, CRUSE builders, and `` Web Component). Simulated demo data; no live billing. Open source (Apache-2.0): https://github.com/AndrewYGHUB/verimesh-agentic-web",
+      "team": "AndrewYGHUB",
+      "siteUrl": "https://andrewyghub.github.io/verimesh-agentic-web/",
+      "agentUrl": "https://andrewyghub.github.io/verimesh-agentic-web/verimesh_desk.network.json",
+      "networkUrl": "https://andrewyghub.github.io/verimesh-agentic-web/verimesh_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "nordgrid-green-compute-exchange-verimesh",
+      "name": "NordGrid Green Compute Exchange (VeriMesh)",
+      "description": "Nordic hydro and geothermal low-carbon GPU cluster exchange peer (MVP Profile 0.3, `nordgrid_broker`, offline quote signer + BYOK): computes deterministic cluster quotes (8–18 gCO2e/kWh), signs `oaw-quote/1.0` and `oaw-receipt/1.0` envelopes with WebCrypto ECDSA P-256, exposes read actions over its allowlisted action bridge, and hosts an independent confirmation window for `lock_capacity_reservation` returning `nordgrid_reservation_token` via `sly_data`. Simulated demo data. Open source (Apache-2.0): https://github.com/AndrewYGHUB/verimesh-agentic-web",
+      "team": "AndrewYGHUB",
+      "siteUrl": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/",
+      "agentUrl": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/nordgrid_compute.network.json",
+      "networkUrl": "https://andrewyghub.github.io/verimesh-agentic-web/nordgrid/nordgrid_compute",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "heliosgrid-reserve-ecoaudit-verimesh",
+      "name": "HeliosGrid Reserve & EcoAudit (VeriMesh)",
+      "description": "Solar and nuclear fallback GPU compute node and independent cryptographic quote auditor (MVP Profile 0.3, `helios_auditor`, offline verifier + BYOK): verifies cross-origin WebCrypto ECDSA P-256 signed quotes offline with 1-cent/1-gram tamper detection and carbon/budget compliance checks, and hosts an independent confirmation window for `open_arbitration_escrow` returning `escrow_receipt_id` via `sly_data`. Simulated demo data. Open source (Apache-2.0): https://github.com/AndrewYGHUB/verimesh-agentic-web",
+      "team": "AndrewYGHUB",
+      "siteUrl": "https://andrewyghub.github.io/verimesh-agentic-web/helios/",
+      "agentUrl": "https://andrewyghub.github.io/verimesh-agentic-web/helios/helios_ecoaudit.network.json",
+      "networkUrl": "https://andrewyghub.github.io/verimesh-agentic-web/helios/helios_ecoaudit",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "taught-elsewhere",
+      "name": "Taught Elsewhere",
+      "description": "Pick an event, and nine old schoolbooks from eight countries show what they told children about it, on their scanned pages. Each book is its own agentic site with a librarian, borrowed after a consent slip, and code checks every quotation word for word. Works without a key for ten events. Callable by peers: each shelf shares one search of its book.",
+      "team": "Marc-Dvci",
+      "siteUrl": "https://taught-elsewhere.pages.dev/",
+      "agentUrl": "https://taught-elsewhere.pages.dev/reading_room.network.json",
+      "networkUrl": "https://taught-elsewhere.pages.dev/reading_room",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 9
+    },
+    {
+      "slug": "rejoined",
+      "name": "Rejoined",
+      "description": "Puts paintings that were sawn apart back together at true scale. It reads the record of one piece, asks the desks of the museums that record names, each its own agentic site, and code checks every match. Works without a key. Callable by peers: each of the 21 desks shares one search of its records.",
+      "team": "Marc-Dvci",
+      "siteUrl": "https://rejoined.pages.dev/",
+      "agentUrl": "https://rejoined.pages.dev/restoration_studio.network.json",
+      "networkUrl": "https://rejoined.pages.dev/restoration_studio",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 21
+    },
+    {
+      "slug": "verdict",
+      "name": "Verdict",
+      "description": "Before or after you close on a home: did your fees rise more than US federal rules allow? Code, not the model, works out the refund and drafts the letter to your lender. No AI key needed for the check. Callable by peers: its bridge shares the bill check and reads of made-up sample cases.",
+      "team": "",
+      "siteUrl": "https://verdict-closing-1096516352309.us-east4.run.app/agent/",
+      "agentUrl": "https://verdict-closing-1096516352309.us-east4.run.app/agent/verdict_closing_desk.network.json",
+      "networkUrl": "https://verdict-closing-1096516352309.us-east4.run.app/agent/verdict_closing_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "fieldsense-mesh-hub",
+      "name": "FieldSense Mesh Hub",
+      "description": "Diagnoses crop leaf diseases from photos with a MobileNetV2 ONNX model running entirely in the visitor's browser (zero image bytes uploaded), then coordinates treatment dosage, co-op stock, and regional advisories across three live HTTPS peer origins after consent. Optional text-only BYOK assistant; no image bytes leave the page.",
+      "team": "Roshan Rateria (@roshanrateria)",
+      "siteUrl": "https://fieldsense-mesh-hub.pages.dev/",
+      "agentUrl": "https://fieldsense-mesh-hub.pages.dev/fieldsense_hub.network.json",
+      "networkUrl": "https://fieldsense-mesh-hub.pages.dev/fieldsense_hub",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "fieldsense-agronomy-peer",
+      "name": "FieldSense Agronomy Peer",
+      "description": "Deterministic treatment calculator for crop diseases: returns treatment IDs, organic and pesticide application rates, total quantities for a field area, pre-harvest intervals, and maximum seasonal applications. Callable by peers through a read-only action bridge; runs without an API key.",
+      "team": "Roshan Rateria (@roshanrateria)",
+      "siteUrl": "https://fieldsense-mesh-agronomy.pages.dev/",
+      "agentUrl": "https://fieldsense-mesh-agronomy.pages.dev/agronomy_peer.network.json",
+      "networkUrl": "https://fieldsense-mesh-agronomy.pages.dev/agronomy_peer",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "fieldsense-co-op-peer",
+      "name": "FieldSense Co-op Peer",
+      "description": "Checks treatment stock, unit pricing, and total cost at an agricultural co-op, and places pickup reservation holds with a 24-hour code only after explicit visitor confirmation in the peer's own popup dialog. Callable by peers through its action bridge; `reserve_pickup` is marked irreversible.",
+      "team": "Roshan Rateria (@roshanrateria)",
+      "siteUrl": "https://fieldsense-mesh-coop.pages.dev/",
+      "agentUrl": "https://fieldsense-mesh-coop.pages.dev/coop_peer.network.json",
+      "networkUrl": "https://fieldsense-mesh-coop.pages.dev/coop_peer",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "fieldsense-outbreak-peer",
+      "name": "FieldSense Outbreak Peer",
+      "description": "Checks regional crop disease advisories and relief programs, and accepts whitelist-only anonymous outbreak signals after explicit confirmation. Rejects unknown fields and all phone, email, GPS-coordinate, and image-data patterns. Callable by peers through its action bridge; `submit_anonymous_signal` is marked irreversible.",
+      "team": "Roshan Rateria (@roshanrateria)",
+      "siteUrl": "https://fieldsense-mesh-outbreak.pages.dev/",
+      "agentUrl": "https://fieldsense-mesh-outbreak.pages.dev/outbreak_peer.network.json",
+      "networkUrl": "https://fieldsense-mesh-outbreak.pages.dev/outbreak_peer",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "clearport-customs-desk",
+      "name": "ClearPort Customs Desk",
+      "description": "Two-origin privacy-preserving cross-border tariff, FTA Rules-of-Origin (USMCA, EU-UK TCA, CPTPP) & CIF landed-cost workbench running a 3-agent Neuro SAN network in the browser (MVP Profile 0.3, zero-key publisher-funded default + Otari/Gemini/OpenRouter BYOK): keeps supplier identities, invoice numbers, and wholesale margins inside a browser-only vault, delivers confidential broker release PINs via deny-by-default `sly_data`, enforces a code PII/supplier egress guard before `<140`-char Consent Cards to TariffBeacon Rules Authority, and signs Web Crypto ECDSA P-256 + SHA-256 hash-chained Certificate-of-Origin dossiers behind optimistic `expectedVersion` confirmation. Callable by peers via its action bridge and CORS-enabled `/mcp` endpoint. Open source (Apache-2.0): https://github.com/bimbem/clearport-agentic-customs",
+      "team": "Ibrahim Bamieh (`@bimbem`)",
+      "siteUrl": "https://clearport-customs-desk.pinnaclefi-app.workers.dev/",
+      "agentUrl": "https://clearport-customs-desk.pinnaclefi-app.workers.dev/clearport_desk.network.json",
+      "networkUrl": "https://clearport-customs-desk.pinnaclefi-app.workers.dev/clearport_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "tariffbeacon-rules-authority-clearport-peer",
+      "name": "TariffBeacon Rules Authority (ClearPort Peer)",
+      "description": "Independent statutory HS 6-digit tariff schedule, Product-Specific Regional Value Content (Build-Down & Net-Cost), de-minimis, and port-demurrage verification peer on a second HTTPS origin (MVP Profile 0.3, 2-agent Neuro SAN network `tariff_beacon_desk` + `ruling_intake_clerk`, zero-key default + BYOK): shares 3 public read-only verification actions (`get_schedule_state`, `lookup_hs_schedule`, `check_fta_rule`, `callerOrigins: [\"*\"]`) with any Open Agentic Website via its hidden iframe `ActionBridge` and CORS-enabled JSON-RPC 2.0 `/mcp` server, hosts an origin-isolated Shared Write Window (`book_advance_ruling`) so organization contact details never enter calling LLMs, and calls ClearPort bidirectionally after consent. Open source (Apache-2.0): https://github.com/bimbem/clearport-agentic-customs",
+      "team": "Ibrahim Bamieh (`@bimbem`)",
+      "siteUrl": "https://tariffbeacon-rules-peer.pinnaclefi-app.workers.dev/",
+      "agentUrl": "https://tariffbeacon-rules-peer.pinnaclefi-app.workers.dev/tariff_beacon.network.json",
+      "networkUrl": "https://tariffbeacon-rules-peer.pinnaclefi-app.workers.dev/tariff_beacon",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "tariffbridge",
+      "name": "TariffBridge",
+      "description": "Privacy-first cross-border landed-cost, de minimis cliff & import compliance desk across 8 trade corridors and 36 HS-6 categories (zero-key deterministic workbench + browser-local Bulk CSV Multi-SKU Margin Auditor + 3-agent Neuro SAN network, MVP Profile 0.3): fetches live FX rates, renders an interactive SVG landed-cost waterfall, keeps confidential supplier names, SKUs, and retail margins locked in browser memory (`sly_data: false`), seals Web Crypto SHA-256 + ECDSA P-256 dossiers behind explicit confirmation, calls DutyRules Oracle and Recalled? across origins after Consent Cards, and ships a 2-line `` Web Component. Callable by any peer via its action bridge sharing 4 public read-only trade actions (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/782996012/tariffbridge",
+      "team": "TariffBridge",
+      "siteUrl": "https://tariffbridge-desk.vercel.app/",
+      "agentUrl": "https://tariffbridge-desk.vercel.app/tariff_bridge.network.json",
+      "networkUrl": "https://tariffbridge-desk.vercel.app/tariff_bridge",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "dutyrules-oracle",
+      "name": "DutyRules Oracle",
+      "description": "Independent SHA-256 verifiable statutory customs ruleset and import restrictions peer across 8 global trade corridors and 36 HS-6 e-commerce categories (MVP Profile 0.3, 2-agent Neuro SAN network, zero-key deterministic lookup + BYOK): publishes canonical SHA-256 ruleset fingerprints with 1-byte tamper detection, official CBP/TARIC/HMRC/CBSA/ABF/Japan Customs citations, mandatory safety certification flags, and confirmation-gated SHA-256 compliance attestations. Callable by any Open Agentic Website via its action bridge sharing 4 zero-PII read-only statutory actions (`callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/782996012/duty-rules-oracle",
+      "team": "TariffBridge",
+      "siteUrl": "https://duty-rules-oracle-desk.vercel.app/",
+      "agentUrl": "https://duty-rules-oracle-desk.vercel.app/duty_rules_oracle.network.json",
+      "networkUrl": "https://duty-rules-oracle-desk.vercel.app/duty_rules_oracle",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "noctua-opengtm-mesh",
+      "name": "NOCTUA OpenGTM Mesh",
+      "description": "100% static, Zero-PII 4-node Open Agentic Web (MVP Profile 0.3) B2B intelligence network covering 68,113 verified Shopify & WooCommerce stores, 4,064 active employers (780,757 live jobs across 7 ATS), 1,514 enterprise Workday portals, and 120 SaaS app benchmarks. Works immediately with zero API keys via a shared `site-actions.js` workbench, supports BYOK multi-agent orchestration (`gtm_orchestrator`, `intel_analyst`, permission-isolated `dossier_steward` with HITL modal & `expectedVersion` lock), includes a live `sly_data` Privacy Firewall with a 3-vector Red-Team Leak Simulator (`0 bytes leaked`) and sanitized ActionBridge audit log, and exposes open `callerOrigins: [\"*\"]` read bridges across its Hub and 3 leaf nodes (`noctua_store_radar`, `noctua_hiring_oracle`, `noctua_app_pulse`). Open source: https://github.com/kkhomej33-netizen/noctua-agentic-mesh",
+      "team": "kkhomej33",
+      "siteUrl": "https://kkhomej33-netizen.github.io/noctua-agentic-mesh/",
+      "agentUrl": "https://kkhomej33-netizen.github.io/noctua-agentic-mesh/noctua_opengtm_hub.network.json",
+      "networkUrl": "https://kkhomej33-netizen.github.io/noctua-agentic-mesh/noctua_opengtm_hub",
+      "score": 96,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 1,
+        "fail": 0
+      },
+      "gaps": [
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"noctua_opengtm_hub\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "caremesh-community-clinic",
+      "name": "CareMesh Community Clinic",
+      "description": "A clinic appointment site where visitors check outpatient services, fees, and open slots, or ask the assistant to look up or book a visit on their own AI key. Emergency symptoms like chest pain are refused right away and told to call 911/112, every booking or cancellation opens a confirmation dialog first, and private booking codes and triage notes never leave the clinic site. Calls HarborCare Partner Pharmacy after a consent card. Sample demo data only. Open source (MIT): https://github.com/suraj-yadav906/caremesh-agentic-web",
+      "team": "suraj-yadav906",
+      "siteUrl": "https://caremesh-clinic-dusky.vercel.app/",
+      "agentUrl": "https://caremesh-clinic-dusky.vercel.app/caremesh_clinic.network.json",
+      "networkUrl": "https://caremesh-clinic-dusky.vercel.app/caremesh_clinic",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
+    },
+    {
+      "slug": "harborcare-partner-pharmacy",
+      "name": "HarborCare Partner Pharmacy",
+      "description": "An over-the-counter pharmacy site where visitors check stock across two branches, read package warnings, and hold items for counter pickup on their own AI key. Callable by peers: its bridge shares three read-only stock and warning checks with every site, and opens HarborCare's own pickup window for CareMesh visitors so their name and phone number never reach the clinic's AI. Sample demo data only. Open source (MIT): https://github.com/suraj-yadav906/caremesh-agentic-web",
+      "team": "suraj-yadav906",
+      "siteUrl": "https://harborcare-pharmacy.vercel.app/",
+      "agentUrl": "https://harborcare-pharmacy.vercel.app/harborcare_pharmacy.network.json",
+      "networkUrl": "https://harborcare-pharmacy.vercel.app/harborcare_pharmacy",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "pack-or-not",
+      "name": "Pack or Not",
+      "description": "Tell it where you are going and what is in your bag. Your agent asks each country's desk, after you say yes, and brings back the official sentence, its link and its date. 40 desks, each its own site with its own agent, answer without an AI key. Callable by peers.",
+      "team": "avayaanya",
+      "siteUrl": "https://packornot.vercel.app/",
+      "agentUrl": "https://packornot.vercel.app/bag_check.network.json",
+      "networkUrl": "https://packornot.vercel.app/bag_check",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 40
+    },
+    {
+      "slug": "openlist",
+      "name": "OpenList",
+      "description": "Find a GP or family doctor who will take you, in Ireland, England, Ontario and the US. Asks each practice's own agent on its own site, after a consent card per practice, and keeps a dated, hash-chained record of every answer, plus a letter for the official assignment route. Includes the real HSE list of 2,876 medical card GPs. Search needs no key; callable by peers through a read-only bridge and MCP.",
+      "team": "dataanalystram",
+      "siteUrl": "https://openlist.somarajuramprasadie.workers.dev/",
+      "agentUrl": "https://openlist.somarajuramprasadie.workers.dev/openlist_guide.network.json",
+      "networkUrl": "https://openlist.somarajuramprasadie.workers.dev/openlist_guide",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 7
+    },
+    {
+      "slug": "curragower-family-practice-openlist-demo-practic",
+      "name": "Curragower Family Practice (OpenList demo practice)",
+      "description": "Demo GP practice built with the OpenList Practice Kit: publishes who it is taking per patient type and area, answers \"can you take me?\" with its own rules, and takes place requests only in its own window. One of seven demo practices on separate origins.",
+      "team": "dataanalystram",
+      "siteUrl": "https://openlist-curragower.somarajuramprasadie.workers.dev/",
+      "agentUrl": "https://openlist-curragower.somarajuramprasadie.workers.dev/curragower_desk.network.json",
+      "networkUrl": "https://openlist-curragower.somarajuramprasadie.workers.dev/curragower_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "same-truck",
+      "name": "Same Truck",
+      "description": "Some small-town groceries order too little for the wholesaler's truck to stop. Same Truck helps such a shop add its order to a neighbor's. Type a US town to see the real stores around it and what riding along would cost. With four sample shops you can play a whole deal: limits go in sealed, plain code finds a deal, and agents ask both shops' own sites what no form asks, such as who lifts the cases. No key needed. Callable by peers: its bridge shares two read actions with every site. Open source (Apache 2.0): https://github.com/ishal1410/same-truck",
+      "team": "ishal1410",
+      "siteUrl": "https://same-truck.prairie-shops.workers.dev/",
+      "agentUrl": "https://same-truck.prairie-shops.workers.dev/same_truck.network.json",
+      "networkUrl": "https://same-truck.prairie-shops.workers.dev/same_truck",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "plum-hollow-grocery-same-truck-sample-shop",
+      "name": "Plum Hollow Grocery (Same Truck, sample shop)",
+      "description": "An invented shop too small for the grocery truck. Its agent answers for its own house rules, pick-up times and forecast, asks the neighbor shops, and opens the window of Same Truck where its owner seals limits and answers a deal. Callable by peers.",
+      "team": "ishal1410",
+      "siteUrl": "https://plum-hollow.prairie-shops.workers.dev/",
+      "agentUrl": "https://plum-hollow.prairie-shops.workers.dev/plum_counter.network.json",
+      "networkUrl": "https://plum-hollow.prairie-shops.workers.dev/plum_counter",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "tansy-corner-store-same-truck-sample-shop",
+      "name": "Tansy Corner Store (Same Truck, sample shop)",
+      "description": "A second invented shop too small for the truck, with rules of its own: the owner also drives the school bus and cannot wait for a late truck. Callable by peers.",
+      "team": "ishal1410",
+      "siteUrl": "https://tansy-corner.prairie-shops.workers.dev/",
+      "agentUrl": "https://tansy-corner.prairie-shops.workers.dev/tansy_counter.network.json",
+      "networkUrl": "https://tansy-corner.prairie-shops.workers.dev/tansy_counter",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "bell-daughters-market-same-truck-sample-shop",
+      "name": "Bell & Daughters Market (Same Truck, sample shop)",
+      "description": "An invented shop where the grocery truck stops on Tuesday. Its agent knows who lifts the cases and when the back door closes early. Callable by peers.",
+      "team": "ishal1410",
+      "siteUrl": "https://bell-and-daughters.prairie-shops.workers.dev/",
+      "agentUrl": "https://bell-and-daughters.prairie-shops.workers.dev/bell_counter.network.json",
+      "networkUrl": "https://bell-and-daughters.prairie-shops.workers.dev/bell_counter",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "cottonwood-foods-same-truck-sample-shop",
+      "name": "Cottonwood Foods (Same Truck, sample shop)",
+      "description": "An invented shop where the grocery truck stops on Thursday. A forklift loads, and the ramp has to be asked for the day before. Callable by peers.",
+      "team": "ishal1410",
+      "siteUrl": "https://cottonwood-foods.prairie-shops.workers.dev/",
+      "agentUrl": "https://cottonwood-foods.prairie-shops.workers.dev/cottonwood_counter.network.json",
+      "networkUrl": "https://cottonwood-foods.prairie-shops.workers.dev/cottonwood_counter",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 4
+    },
+    {
+      "slug": "paper-stock-finder",
+      "name": "Paper Stock Finder",
+      "description": "Found an old US stock certificate? Type the company, state and year. Shows the new names, mergers, bankruptcy notices and closings in public records, each step with its source link, and says found, possible match or not found. Writes the letter to send next. Never gives a value or looks for owners. No key needed for the search or the chat (daily limit). Callable by peers: its bridge shares `trace_company` with every site.",
+      "team": "",
+      "siteUrl": "https://paper-stock-finder.pages.dev/",
+      "agentUrl": "https://paper-stock-finder.pages.dev/paper_stock_finder.network.json",
+      "networkUrl": "https://paper-stock-finder.pages.dev/paper_stock_finder",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 1
     }
   ],
   "edges": [
@@ -19065,15 +20363,15 @@
       "to": "recalled"
     },
     {
-      "from": "credence",
+      "from": "louver",
       "to": "lantern-lane"
     },
     {
-      "from": "credence",
+      "from": "louver",
       "to": "trip-relay"
     },
     {
-      "from": "credence",
+      "from": "louver",
       "to": "tally-house-guild-street-arbiter"
     },
     {
@@ -19407,6 +20705,178 @@
     {
       "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
       "to": "circlab-valorizer-hub-symbiomesh-peer"
+    },
+    {
+      "from": "the-understudy-then",
+      "to": "ninety-minutes-then"
+    },
+    {
+      "from": "the-understudy-then",
+      "to": "still-serving-then"
+    },
+    {
+      "from": "ninety-minutes-then",
+      "to": "still-serving-then"
+    },
+    {
+      "from": "ninety-minutes-then",
+      "to": "the-understudy-then"
+    },
+    {
+      "from": "still-serving-then",
+      "to": "ninety-minutes-then"
+    },
+    {
+      "from": "still-serving-then",
+      "to": "the-understudy-then"
+    },
+    {
+      "from": "brief-desk-open-brief",
+      "to": "zelvoraq-ai-front-door"
+    },
+    {
+      "from": "verimesh-procurement-desk",
+      "to": "nordgrid-green-compute-exchange-verimesh"
+    },
+    {
+      "from": "verimesh-procurement-desk",
+      "to": "heliosgrid-reserve-ecoaudit-verimesh"
+    },
+    {
+      "from": "nordgrid-green-compute-exchange-verimesh",
+      "to": "verimesh-procurement-desk"
+    },
+    {
+      "from": "nordgrid-green-compute-exchange-verimesh",
+      "to": "heliosgrid-reserve-ecoaudit-verimesh"
+    },
+    {
+      "from": "heliosgrid-reserve-ecoaudit-verimesh",
+      "to": "verimesh-procurement-desk"
+    },
+    {
+      "from": "heliosgrid-reserve-ecoaudit-verimesh",
+      "to": "nordgrid-green-compute-exchange-verimesh"
+    },
+    {
+      "from": "fieldsense-mesh-hub",
+      "to": "fieldsense-agronomy-peer"
+    },
+    {
+      "from": "fieldsense-mesh-hub",
+      "to": "fieldsense-co-op-peer"
+    },
+    {
+      "from": "fieldsense-mesh-hub",
+      "to": "fieldsense-outbreak-peer"
+    },
+    {
+      "from": "clearport-customs-desk",
+      "to": "tariffbeacon-rules-authority-clearport-peer"
+    },
+    {
+      "from": "tariffbeacon-rules-authority-clearport-peer",
+      "to": "clearport-customs-desk"
+    },
+    {
+      "from": "tariffbridge",
+      "to": "dutyrules-oracle"
+    },
+    {
+      "from": "tariffbridge",
+      "to": "recalled"
+    },
+    {
+      "from": "caremesh-community-clinic",
+      "to": "harborcare-partner-pharmacy"
+    },
+    {
+      "from": "openlist",
+      "to": "curragower-family-practice-openlist-demo-practic"
+    },
+    {
+      "from": "same-truck",
+      "to": "plum-hollow-grocery-same-truck-sample-shop"
+    },
+    {
+      "from": "same-truck",
+      "to": "tansy-corner-store-same-truck-sample-shop"
+    },
+    {
+      "from": "same-truck",
+      "to": "bell-daughters-market-same-truck-sample-shop"
+    },
+    {
+      "from": "same-truck",
+      "to": "cottonwood-foods-same-truck-sample-shop"
+    },
+    {
+      "from": "plum-hollow-grocery-same-truck-sample-shop",
+      "to": "same-truck"
+    },
+    {
+      "from": "plum-hollow-grocery-same-truck-sample-shop",
+      "to": "bell-daughters-market-same-truck-sample-shop"
+    },
+    {
+      "from": "plum-hollow-grocery-same-truck-sample-shop",
+      "to": "cottonwood-foods-same-truck-sample-shop"
+    },
+    {
+      "from": "plum-hollow-grocery-same-truck-sample-shop",
+      "to": "tansy-corner-store-same-truck-sample-shop"
+    },
+    {
+      "from": "tansy-corner-store-same-truck-sample-shop",
+      "to": "same-truck"
+    },
+    {
+      "from": "tansy-corner-store-same-truck-sample-shop",
+      "to": "bell-daughters-market-same-truck-sample-shop"
+    },
+    {
+      "from": "tansy-corner-store-same-truck-sample-shop",
+      "to": "cottonwood-foods-same-truck-sample-shop"
+    },
+    {
+      "from": "tansy-corner-store-same-truck-sample-shop",
+      "to": "plum-hollow-grocery-same-truck-sample-shop"
+    },
+    {
+      "from": "bell-daughters-market-same-truck-sample-shop",
+      "to": "same-truck"
+    },
+    {
+      "from": "bell-daughters-market-same-truck-sample-shop",
+      "to": "tansy-corner-store-same-truck-sample-shop"
+    },
+    {
+      "from": "bell-daughters-market-same-truck-sample-shop",
+      "to": "plum-hollow-grocery-same-truck-sample-shop"
+    },
+    {
+      "from": "bell-daughters-market-same-truck-sample-shop",
+      "to": "cottonwood-foods-same-truck-sample-shop"
+    },
+    {
+      "from": "cottonwood-foods-same-truck-sample-shop",
+      "to": "same-truck"
+    },
+    {
+      "from": "cottonwood-foods-same-truck-sample-shop",
+      "to": "plum-hollow-grocery-same-truck-sample-shop"
+    },
+    {
+      "from": "cottonwood-foods-same-truck-sample-shop",
+      "to": "tansy-corner-store-same-truck-sample-shop"
+    },
+    {
+      "from": "cottonwood-foods-same-truck-sample-shop",
+      "to": "bell-daughters-market-same-truck-sample-shop"
+    },
+    {
+      "from": "paper-stock-finder",
+      "to": "counterparty-check"
     }
   ]
 }
