@@ -1,90 +1,90 @@
 {
-  "generatedAt": "2026-12-31T10:47:23.082Z",
+  "generatedAt": "2027-01-01T10:59:16.869Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
-    "sites": 472,
-    "audited": 472,
-    "loadable": 450,
-    "averageScore": 97,
-    "edges": 374,
-    "externalLinks": 228
+    "sites": 485,
+    "audited": 485,
+    "loadable": 459,
+    "averageScore": 96,
+    "edges": 411,
+    "externalLinks": 235
   },
   "checkStats": {
     "D.1": {
-      "pass": 450,
-      "warn": 9,
-      "fail": 13
+      "pass": 460,
+      "warn": 10,
+      "fail": 15
     },
     "S.1": {
-      "pass": 458,
-      "warn": 13,
+      "pass": 469,
+      "warn": 15,
       "fail": 1
     },
     "S.2": {
-      "pass": 472,
+      "pass": 485,
       "warn": 0,
       "fail": 0
     },
     "S.3": {
-      "pass": 459,
+      "pass": 470,
       "warn": 0,
-      "fail": 13
+      "fail": 15
     },
     "S.4": {
-      "pass": 454,
-      "warn": 0,
-      "fail": 18
-    },
-    "T1.1": {
-      "pass": 459,
-      "warn": 0,
-      "fail": 13
-    },
-    "T1.2": {
-      "pass": 459,
-      "warn": 0,
-      "fail": 13
-    },
-    "T1.3": {
-      "pass": 450,
+      "pass": 463,
       "warn": 0,
       "fail": 22
     },
-    "T1.4": {
-      "pass": 456,
-      "warn": 2,
-      "fail": 14
+    "T1.1": {
+      "pass": 470,
+      "warn": 0,
+      "fail": 15
     },
-    "T1.5": {
-      "pass": 427,
-      "warn": 25,
-      "fail": 20
+    "T1.2": {
+      "pass": 470,
+      "warn": 0,
+      "fail": 15
     },
-    "T2.1": {
-      "pass": 458,
-      "warn": 1,
-      "fail": 13
-    },
-    "T2.2": {
+    "T1.3": {
       "pass": 459,
       "warn": 0,
-      "fail": 13
+      "fail": 26
+    },
+    "T1.4": {
+      "pass": 464,
+      "warn": 2,
+      "fail": 19
+    },
+    "T1.5": {
+      "pass": 433,
+      "warn": 27,
+      "fail": 25
+    },
+    "T2.1": {
+      "pass": 468,
+      "warn": 1,
+      "fail": 16
+    },
+    "T2.2": {
+      "pass": 470,
+      "warn": 0,
+      "fail": 15
     },
     "T2.3": {
-      "pass": 455,
+      "pass": 466,
       "warn": 4,
-      "fail": 13
+      "fail": 15
     },
     "T2.4": {
-      "pass": 451,
+      "pass": 461,
       "warn": 8,
-      "fail": 13
+      "fail": 16
     },
     "T3.1": {
-      "pass": 456,
+      "pass": 467,
       "warn": 3,
-      "fail": 13
+      "fail": 15
     }
   },
   "sites": [
@@ -2807,7 +2807,7 @@
       },
       "agents": 3,
       "error": null,
-      "links": 6
+      "links": 12
     },
     {
       "slug": "cityglide-autonomous-fleet",
@@ -4611,7 +4611,7 @@
       },
       "agents": 1,
       "error": null,
-      "links": 3
+      "links": 4
     },
     {
       "slug": "eurostudy-mobility-agentic-navigator",
@@ -6963,35 +6963,61 @@
       "siteUrl": "https://heliodesk-wujwo.netlify.app/",
       "agentUrl": "https://heliodesk-wujwo.netlify.app/heliodesk_solar.network.json",
       "networkUrl": "https://heliodesk-wujwo.netlify.app/heliodesk_solar",
-      "score": 100,
-      "grade": "A",
-      "loadable": true,
+      "score": 70,
+      "grade": "C",
+      "loadable": false,
       "summary": {
-        "pass": 15,
-        "warn": 0,
-        "fail": 0
+        "pass": 10,
+        "warn": 1,
+        "fail": 4
       },
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Network definition: Network or CORS failure (fetch failed)"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: network unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: network unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: network unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "warn",
+          "detail": "Has entry description, 5 sample queries; add the rest so agents can choose this network"
+        }
+      ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "pass",
-        "T1.4": "pass",
+        "T1.3": "fail",
+        "T1.4": "fail",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
-        "T2.4": "pass",
+        "T2.4": "fail",
         "T3.1": "pass",
         "S.1": "pass",
         "S.2": "pass",
         "S.3": "pass",
-        "S.4": "pass",
-        "D.1": "pass"
+        "S.4": "fail",
+        "D.1": "warn"
       },
-      "agents": 2,
+      "agents": 0,
       "error": null,
-      "links": 1
+      "links": 0
     },
     {
       "slug": "tariffledger",
@@ -7812,7 +7838,7 @@
     {
       "slug": "shambalink",
       "name": "ShambaLink",
-      "description": "A farmer's assistant that asks independent agro dealer sites on their own origins for quotes, compares them against a private budget only the browser knows, and reserves the best verified quote in the dealer's own window. Deterministic quote checks, consent cards, two agents, and DealerKit, the open template for dealer sites. Source: https://github.com/CodeWithEugene/ShambaLink",
+      "description": "Neighbours combine seed and fertiliser orders into one delivery from independent dealer sites on their own origins. Each household's page checks the prices and its share against a budget only that browser knows, and answers with a signed yes or no. Nothing is reserved until everyone agrees and the organiser confirms in the dealer's own window. English and Kiswahili, no key needed. The three dealers are labelled samples. Callable by peers. Includes DealerKit, an open template for dealer sites. Source: https://github.com/CodeWithEugene/ShambaLink",
       "team": "Eugene",
       "siteUrl": "https://shambalink.codewitheugene.top/",
       "agentUrl": "https://shambalink.codewitheugene.top/shambalink.network.json",
@@ -10647,7 +10673,7 @@
       },
       "agents": 3,
       "error": null,
-      "links": 1
+      "links": 4
     },
     {
       "slug": "harborhub-marine-registry",
@@ -12268,7 +12294,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 4
+      "links": 5
     },
     {
       "slug": "broomwagon",
@@ -12306,7 +12332,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 2
+      "links": 3
     },
     {
       "slug": "nilgai-coast-113-broomwagon",
@@ -12418,7 +12444,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 2,
+      "agents": 4,
       "error": null,
       "links": 4
     },
@@ -14115,9 +14141,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 3,
+      "agents": 5,
       "error": null,
-      "links": 3
+      "links": 7
     },
     {
       "slug": "heliosite-desk",
@@ -14838,9 +14864,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 2,
+      "agents": 3,
       "error": null,
-      "links": 4
+      "links": 6
     },
     {
       "slug": "eucompliancemesh-euflow-xrechnung-3-0-2-craguard",
@@ -17998,7 +18024,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 2
+      "links": 6
     },
     {
       "slug": "circlab-valorizer-hub-symbiomesh-peer",
@@ -18036,7 +18062,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 2
+      "links": 4
     },
     {
       "slug": "verdehaul-green-freight-compliance-symbiomesh-pe",
@@ -18074,7 +18100,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 2
+      "links": 4
     },
     {
       "slug": "the-understudy-then",
@@ -18302,7 +18328,7 @@
       },
       "agents": 1,
       "error": null,
-      "links": 3
+      "links": 4
     },
     {
       "slug": "zelvoraq-ai-front-door",
@@ -18382,9 +18408,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 3,
+      "agents": 4,
       "error": null,
-      "links": 4
+      "links": 5
     },
     {
       "slug": "verimesh-procurement-desk",
@@ -19041,7 +19067,7 @@
     {
       "slug": "pack-or-not",
       "name": "Pack or Not",
-      "description": "Tell it where you are going and what is in your bag. Your agent asks each country's desk, after you say yes, and brings back the official sentence, its link and its date. 40 desks, each its own site with its own agent, answer without an AI key. Callable by peers.",
+      "description": "Tell it where you are going and what is in your bag. Your agent asks our desks for those countries, after you say yes, and brings back the official sentence, its link and its date. 40 desks, each its own site with its own agent, answer without an AI key. Desk Kit lets anyone build a new country's desk from one official page. Open source (Apache 2.0): https://github.com/anyapages/packornot. Callable by peers.",
       "team": "avayaanya",
       "siteUrl": "https://packornot.vercel.app/",
       "agentUrl": "https://packornot.vercel.app/bag_check.network.json",
@@ -19186,9 +19212,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 2,
+      "agents": 3,
       "error": null,
-      "links": 4
+      "links": 5
     },
     {
       "slug": "plum-hollow-grocery-same-truck-sample-shop",
@@ -19379,6 +19405,698 @@
       "agents": 2,
       "error": null,
       "links": 1
+    },
+    {
+      "slug": "reproweb-agent",
+      "name": "ReproWeb Agent",
+      "description": "Turns browser crashes and HTTP race conditions into Gatekeeper-verified, SHA-256 tamper-evident Playwright (.spec.ts) tests while keeping secrets strictly in local `sly_data`. Supports RFC 2119 BYOK (Mozilla Otari, OpenAI, Anthropic, Gemini) and free sandbox mode. Callable by peers via a public zero-key MCP 2025-03-26 & A2A endpoint (`/api/agent`). Open source (MIT): https://github.com/jungkyuYang/reproweb-agent",
+      "team": "Jungkyu Yang (`@jungkyuYang`)",
+      "siteUrl": "https://reproweb-agent.vercel.app/",
+      "agentUrl": "https://reproweb-agent.vercel.app/reproweb.network.json",
+      "networkUrl": "https://reproweb-agent.vercel.app/reproweb",
+      "score": 88,
+      "grade": "D",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 0,
+        "fail": 2
+      },
+      "gaps": [
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "links.json must have \"version\" and a \"networks\" object"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "1 injection pattern: Asks for keys, credentials or the system prompt"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "fail",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "fail",
+        "D.1": "pass"
+      },
+      "agents": 4,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "reproweb-remediation-advisor-federated-peer",
+      "name": "ReproWeb Remediation Advisor (Federated Peer)",
+      "description": "Independent CORS-enabled (`*`) WWAW MVP 0.3 specialist peer that accepts sanitized incident context (zero `sly_data`/BYOK leakage) and returns structured remediation guidance for cross-site agent composition. Open source (MIT): https://github.com/jungkyuYang/reproweb-agent",
+      "team": "Jungkyu Yang (`@jungkyuYang`)",
+      "siteUrl": "https://reproweb-agent.vercel.app/peers/remediation-advisor/agent-manifest.json",
+      "agentUrl": "https://reproweb-agent.vercel.app/peers/remediation-advisor/remediation.network.json",
+      "networkUrl": "https://reproweb-agent.vercel.app/peers/remediation-advisor/remediation_advisor",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 0,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "links.json must have \"version\" and a \"networks\" object"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "fail",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "landeddesk",
+      "name": "LandedDesk",
+      "description": "Cross-border tariff, live ECB FX, tariff-shock & SHA-256 landed-cost workbench (MVP Profile 0.3, 3-agent Neuro SAN network, zero-key deterministic ledger + BYOK): computes 2026 HS-chapter duties, Section 321/301 surcharges, EU IOSS / UK VAT / USMCA rules, live ECB FX via Frankfurter, +10%/+25%/+50% shock ladders, and multi-SKU CSV batch sheets; keeps factory COGS and supplier references browser-local; seals FX-pinned Web Crypto SHA-256 commercial quotes behind explicit confirmation dialogs (verifiable offline via `kit/verify-quote.mjs` + embeddable `` Web Component); links to Recalled? across origins after a consent card and TariffPulse for 2026 regulatory/FTA advisories. Callable by any peer via its action bridge sharing 4 read-only actions (`get_desk_state`, `quote_landed_cost`, `compare_corridors`, `simulate_tariff_shock`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/CcFuture-lhy/landed-desk",
+      "team": "CcFuture-lhy",
+      "siteUrl": "https://ccfuture-lhy.github.io/landed-desk/",
+      "agentUrl": "https://ccfuture-lhy.github.io/landed-desk/landed_desk.network.json",
+      "networkUrl": "https://ccfuture-lhy.github.io/landed-desk/landed_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 3,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "tariffpulse",
+      "name": "TariffPulse",
+      "description": "Public 2026 cross-border regulatory advisory, de minimis change tracker, FTA Rules-of-Origin (USMCA, CUSMA, EU-UK TCA, EVFTA, EPA, CEPA, ChAFTA), and HS compliance checklist registry (MVP Profile 0.3, 2-agent Neuro SAN network, zero-key lookup + BYOK): pins immutable SHA-256 watchlist bookmarks behind explicit confirmation dialogs and shares 4 public read-only actions (`get_registry_state`, `lookup_regulatory_advisories`, `check_fta_origin_eligibility`, `get_compliance_checklist`, `callerOrigins: [\"*\"]`) with any Open Agentic Website. Companion peer to LandedDesk. Open source (MIT): https://github.com/CcFuture-lhy/tariff-pulse",
+      "team": "CcFuture-lhy",
+      "siteUrl": "https://ccfuture-lhy.github.io/tariff-pulse/",
+      "agentUrl": "https://ccfuture-lhy.github.io/tariff-pulse/tariff_pulse.network.json",
+      "networkUrl": "https://ccfuture-lhy.github.io/tariff-pulse/tariff_pulse",
+      "score": 92,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 14,
+        "warn": 0,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "links.json must have \"version\" and a \"networks\" object"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "fail",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "subshield-desk",
+      "name": "SubShield Desk",
+      "description": "Subscription auto-renewal trap auditor, statutory notice-window calculator, and SHA-256 cancellation dossier workbench running 100% in the browser (MVP Profile 0.3, 2-agent Neuro SAN network, zero-key deterministic workbench + optional BYOK): scores dark-pattern trap risk (0–100) and computes exact advance-notice cutoff dates against US FTC Click-to-Cancel (16 CFR Part 425) & California ARL § 17602, EU Directive 2011/83/EU & German § 312k BGB, and UK DMCC Act 2024, keeps account emails, card last-4 digits, and internal notes inside deny-by-default browser-local `sly_data`, seals FIPS 180-4 SHA-256 dossiers (`.md` statutory notice & `.ics` cutoff reminder export) behind version-locked confirmation dialogs, calls Pricing Beacon and Agent Customs after Consent Cards, and ships the zero-dependency `` Web Component. Callable by any peer via its action bridge sharing 3 public read-only actions (`get_audit_state`, `get_statutory_rules`, `evaluate_subscription_trap`, `callerOrigins: [\"*\"]`). Open source (MIT): https://github.com/LIREN1011/subshield-desk",
+      "team": "LIREN1011",
+      "siteUrl": "https://liren1011.github.io/subshield-desk/",
+      "agentUrl": "https://liren1011.github.io/subshield-desk/subshield_desk.network.json",
+      "networkUrl": "https://liren1011.github.io/subshield-desk/subshield_desk",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "paper-pipeline-verifier",
+      "name": "Paper & Pipeline Verifier",
+      "description": "Checks a research paper against its own code and numbers: names the script line that does not do what the Methods section says, recomputes printed p values, ratios, means and percentages, and drafts a neutral question for the authors. The printed-number checks need no AI key. Asks Replication Desk or Methods Critic for a second opinion only after a consent card. Callable by peers: its statistics checks are a digest-checked tool bundle that runs in the caller's page.",
+      "team": "seyongk",
+      "siteUrl": "https://agentic-paper-verifier.pages.dev/",
+      "agentUrl": "https://agentic-paper-verifier.pages.dev/paper_verifier.network.json",
+      "networkUrl": "https://agentic-paper-verifier.pages.dev/paper_verifier",
+      "score": 84,
+      "grade": "B",
+      "loadable": false,
+      "summary": {
+        "pass": 13,
+        "warn": 0,
+        "fail": 2
+      },
+      "gaps": [
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "\"check_p_value\" is a coded tool (\"class\"); executable definitions are not supported by this runtime; \"grim_check\" is a coded tool (\"class\"); executable definiti"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Coded tools present (check_p_value, grim_check, check_percentage, check_ratio_ci) without a supported isolated bundle"
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "fail",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "fail",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 12,
+      "error": null,
+      "links": 3
+    },
+    {
+      "slug": "methods-critic",
+      "name": "Methods Critic",
+      "description": "Reviews a study design you describe for threats to validity and says which conclusions it supports. Given the sample sizes, it computes the smallest effect a t test can detect with 80% power. Runs on the specification's reference runtime. Callable by peers: its bridge shares that calculation with every site.",
+      "team": "seyongk",
+      "siteUrl": "https://apv-methods-critic.pages.dev/",
+      "agentUrl": "https://apv-methods-critic.pages.dev/methods_critic.network.json",
+      "networkUrl": "https://apv-methods-critic.pages.dev/methods_critic",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "mathlab-12",
+      "name": "MathLab 12",
+      "description": "Open Agentic Class 12 Mathematics workbook in English, Hindi, and Gujarati (`en`, `hi`, `gu`) with searchable NCERT/board formulas, 2x2/3x3 matrix solver, calculus and vector calculators, interactive SVG function grapher, practice quiz, 4 public read actions (`callerOrigins: [\"*\"]`), and cross-link to SciLab 12.",
+      "team": "Patel Haresh",
+      "siteUrl": "https://mathlab-12-368646961693.asia-southeast1.run.app/",
+      "agentUrl": "https://mathlab-12-368646961693.asia-southeast1.run.app/agents/mathlab12.network.json",
+      "networkUrl": "https://mathlab-12-368646961693.asia-southeast1.run.app/agents/mathlab12",
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
+      "summary": {
+        "pass": 1,
+        "warn": 1,
+        "fail": 13
+      },
+      "gaps": [
+        {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "Invalid JSON: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
+          "status": "warn",
+          "detail": "Same-origin request returned HTTP 200"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        }
+      ],
+      "checks": {
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
+        "S.2": "pass",
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
+      },
+      "agents": 0,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "chemformula-12",
+      "name": "ChemFormula 12",
+      "description": "Open Agentic Class 12 Chemistry reference console in English, Hindi, and Gujarati (`en`, `hi`, `gu`) with searchable Physical, Inorganic, and Organic named reactions, IUPAC molar mass & stoichiometry parser, Nernst/pH calculator, 4 public read actions (`callerOrigins: [\"*\"]`), and cross-link to SciLab 12.",
+      "team": "Patel Haresh",
+      "siteUrl": "https://chemformula-12-368646961693.asia-southeast1.run.app/",
+      "agentUrl": "https://chemformula-12-368646961693.asia-southeast1.run.app/agents/chemformula12.network.json",
+      "networkUrl": "https://chemformula-12-368646961693.asia-southeast1.run.app/agents/chemformula12",
+      "score": 8,
+      "grade": "F",
+      "loadable": false,
+      "summary": {
+        "pass": 1,
+        "warn": 1,
+        "fail": 13
+      },
+      "gaps": [
+        {
+          "id": "T1.1",
+          "status": "fail",
+          "detail": "Invalid JSON: Unexpected token '<', \"<!doctype \"... is not valid JSON"
+        },
+        {
+          "id": "T1.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.2",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T2.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "T3.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.1",
+          "status": "warn",
+          "detail": "Same-origin request returned HTTP 200"
+        },
+        {
+          "id": "S.3",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "S.4",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        },
+        {
+          "id": "D.1",
+          "status": "fail",
+          "detail": "Not evaluated: manifest unavailable"
+        }
+      ],
+      "checks": {
+        "T1.1": "fail",
+        "T1.2": "fail",
+        "T1.3": "fail",
+        "T1.4": "fail",
+        "T1.5": "fail",
+        "T2.1": "fail",
+        "T2.2": "fail",
+        "T2.3": "fail",
+        "T2.4": "fail",
+        "T3.1": "fail",
+        "S.1": "warn",
+        "S.2": "pass",
+        "S.3": "fail",
+        "S.4": "fail",
+        "D.1": "fail"
+      },
+      "agents": 0,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "ablepath-worker-sovereign-vault",
+      "name": "AblePath — Worker Sovereign Vault",
+      "description": "Zero-disclosure workplace accommodation planner across four independent origins: keeps medical diagnoses, ICD-10 codes, and out-of-pocket ceilings sealed locally while coordinating with Employer HR/IT, Public Access-to-Work Funding, and the Open-AT Commons after consent cards. Runs deterministic 90-day Markov flare-up NSGA-II optimization, blocks diagnosis-fishing and vendor grant-cap probing, and signs WebCrypto ECDSA P-256 Portable Accommodation Passports. Synthetic demo data. Open source (Apache-2.0): https://github.com/Abdulaiman/ablepath",
+      "team": "Abdulaiman",
+      "siteUrl": "https://ablepath-vault.pages.dev/",
+      "agentUrl": "https://ablepath-vault.pages.dev/ablepath_vault.network.json",
+      "networkUrl": "https://ablepath-vault.pages.dev/ablepath_vault",
+      "score": 88,
+      "grade": "B",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 1,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "No agent declares both a function description and an input schema"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"ablepath_vault\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "fail",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 7
+    },
+    {
+      "slug": "ablepath-open-at-disabled-maker-commons",
+      "name": "AblePath — Open-AT Disabled-Maker Commons",
+      "description": "Public read-only Open Agentic Web directory of 50 commercial and disabled-maker open-hardware assistive-tech modules across five functional slots with machine-readable revocable CARE / CERN-OHL participation terms and zero PII. Callable by peers: its bridge shares `query_open_at_catalog` with every site (`callerOrigins: [\"*\"]`). Synthetic demo data. Open source (Apache-2.0): https://github.com/Abdulaiman/ablepath",
+      "team": "Abdulaiman",
+      "siteUrl": "https://ablepath-commons.pages.dev/",
+      "agentUrl": "https://ablepath-commons.pages.dev/ablepath_commons.network.json",
+      "networkUrl": "https://ablepath-commons.pages.dev/ablepath_commons",
+      "score": 88,
+      "grade": "B",
+      "loadable": true,
+      "summary": {
+        "pass": 13,
+        "warn": 1,
+        "fail": 1
+      },
+      "gaps": [
+        {
+          "id": "T1.4",
+          "status": "fail",
+          "detail": "No agent declares both a function description and an input schema"
+        },
+        {
+          "id": "T1.5",
+          "status": "warn",
+          "detail": "links.json has no entry for network \"ablepath_commons\""
+        }
+      ],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "fail",
+        "T1.5": "warn",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
+    },
+    {
+      "slug": "amaphupho-dream-assistant",
+      "name": "amaphupho dream assistant",
+      "description": "Tell a dream in your own words and get short, sourced notes on its symbols from Zulu, Xhosa and Sotho accounts. The assistant asks the amaphupho dream symbol dictionary on a second origin, after a consent card every time, and sends symbol names only: the page refuses any request that holds more. A second agent keeps a private journal in the browser. Works with no key.",
+      "team": "Enzo Snyman",
+      "siteUrl": "https://agentic.amaphupho.co.za/",
+      "agentUrl": "https://agentic.amaphupho.co.za/agentic/amaphupho.network.json",
+      "networkUrl": "https://agentic.amaphupho.co.za/agentic/amaphupho",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 2,
+      "error": null,
+      "links": 2
+    },
+    {
+      "slug": "amaphupho-dream-symbol-dictionary",
+      "name": "amaphupho dream symbol dictionary",
+      "description": "Short, sourced notes on what Zulu, Xhosa and Sotho accounts say about six dream symbols: snakes, water, ancestors, cattle, house and river. For reflection, not prediction. Takes symbol names only and refuses a whole dream. Callable by peers: its bridge shares the read-only `lookup_symbols` with every site.",
+      "team": "Enzo Snyman",
+      "siteUrl": "https://agentic-dictionary.amaphupho.co.za/",
+      "agentUrl": "https://agentic-dictionary.amaphupho.co.za/dream_symbol_lexicon.network.json",
+      "networkUrl": "https://agentic-dictionary.amaphupho.co.za/dream_symbol_lexicon",
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
+      "summary": {
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
+      },
+      "gaps": [],
+      "checks": {
+        "T1.1": "pass",
+        "T1.2": "pass",
+        "T1.3": "pass",
+        "T1.4": "pass",
+        "T1.5": "pass",
+        "T2.1": "pass",
+        "T2.2": "pass",
+        "T2.3": "pass",
+        "T2.4": "pass",
+        "T3.1": "pass",
+        "S.1": "pass",
+        "S.2": "pass",
+        "S.3": "pass",
+        "S.4": "pass",
+        "D.1": "pass"
+      },
+      "agents": 1,
+      "error": null,
+      "links": 0
     }
   ],
   "edges": [
@@ -19525,6 +20243,26 @@
     {
       "from": "tripsteward-concierge",
       "to": "metropass-experiences"
+    },
+    {
+      "from": "tripsteward-concierge",
+      "to": "flightrights-desk"
+    },
+    {
+      "from": "tripsteward-concierge",
+      "to": "agent-customs"
+    },
+    {
+      "from": "tripsteward-concierge",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "tripsteward-concierge",
+      "to": "lingo-bridge"
+    },
+    {
+      "from": "tripsteward-concierge",
+      "to": "hitokoto"
     },
     {
       "from": "cityglide-autonomous-fleet",
@@ -19879,10 +20617,6 @@
       "to": "cms-rate-oracle"
     },
     {
-      "from": "heliodesk",
-      "to": "tariffledger"
-    },
-    {
       "from": "w3gent",
       "to": "voltparts"
     },
@@ -20103,6 +20837,18 @@
       "to": "harborhub-marine-registry"
     },
     {
+      "from": "glassbox",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "glassbox",
+      "to": "pinned"
+    },
+    {
+      "from": "glassbox",
+      "to": "factgate"
+    },
+    {
       "from": "harborhub-marine-registry",
       "to": "glassbox"
     },
@@ -20223,12 +20969,20 @@
       "to": "zerobots"
     },
     {
+      "from": "universal-socket",
+      "to": "agent-customs"
+    },
+    {
       "from": "broomwagon",
       "to": "nilgai-coast-113-broomwagon"
     },
     {
       "from": "broomwagon",
       "to": "kettle-ghat-50-broomwagon"
+    },
+    {
+      "from": "broomwagon",
+      "to": "ask-the-house"
     },
     {
       "from": "nilgai-coast-113-broomwagon",
@@ -20364,6 +21118,22 @@
     },
     {
       "from": "louver",
+      "to": "the-understudy-then"
+    },
+    {
+      "from": "louver",
+      "to": "still-serving-then"
+    },
+    {
+      "from": "louver",
+      "to": "ninety-minutes-then"
+    },
+    {
+      "from": "louver",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "louver",
       "to": "lantern-lane"
     },
     {
@@ -20441,6 +21211,14 @@
     {
       "from": "ledgerpeer-diligence-desk",
       "to": "fintruth-peer"
+    },
+    {
+      "from": "faint-signal",
+      "to": "pantryguard-desk"
+    },
+    {
+      "from": "faint-signal",
+      "to": "quakeshield-desk"
     },
     {
       "from": "runweave",
@@ -20691,6 +21469,22 @@
       "to": "verdehaul-green-freight-compliance-symbiomesh-pe"
     },
     {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "agent-customs"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "counterparty-check"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "gridshift-desk"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "agent-atlas"
+    },
+    {
       "from": "circlab-valorizer-hub-symbiomesh-peer",
       "to": "andespack-industrial-plant-byproduct-ledger-symb"
     },
@@ -20699,12 +21493,28 @@
       "to": "verdehaul-green-freight-compliance-symbiomesh-pe"
     },
     {
+      "from": "circlab-valorizer-hub-symbiomesh-peer",
+      "to": "gridshift-desk"
+    },
+    {
+      "from": "circlab-valorizer-hub-symbiomesh-peer",
+      "to": "agent-customs"
+    },
+    {
       "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
       "to": "andespack-industrial-plant-byproduct-ledger-symb"
     },
     {
       "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
       "to": "circlab-valorizer-hub-symbiomesh-peer"
+    },
+    {
+      "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "to": "gridshift-desk"
+    },
+    {
+      "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "to": "counterparty-check"
     },
     {
       "from": "the-understudy-then",
@@ -20733,6 +21543,14 @@
     {
       "from": "brief-desk-open-brief",
       "to": "zelvoraq-ai-front-door"
+    },
+    {
+      "from": "brief-desk-open-brief",
+      "to": "agent-customs"
+    },
+    {
+      "from": "vision-blood-lakeside-hospital",
+      "to": "agent-customs"
     },
     {
       "from": "verimesh-procurement-desk",
@@ -20877,6 +21695,54 @@
     {
       "from": "paper-stock-finder",
       "to": "counterparty-check"
+    },
+    {
+      "from": "landeddesk",
+      "to": "recalled"
+    },
+    {
+      "from": "landeddesk",
+      "to": "tariffpulse"
+    },
+    {
+      "from": "subshield-desk",
+      "to": "pricing-beacon"
+    },
+    {
+      "from": "subshield-desk",
+      "to": "agent-customs"
+    },
+    {
+      "from": "paper-pipeline-verifier",
+      "to": "methods-critic"
+    },
+    {
+      "from": "paper-pipeline-verifier",
+      "to": "replication-desk"
+    },
+    {
+      "from": "ablepath-worker-sovereign-vault",
+      "to": "ablepath-open-at-disabled-maker-commons"
+    },
+    {
+      "from": "ablepath-worker-sovereign-vault",
+      "to": "agent-customs"
+    },
+    {
+      "from": "ablepath-worker-sovereign-vault",
+      "to": "voiceloom"
+    },
+    {
+      "from": "ablepath-worker-sovereign-vault",
+      "to": "lingo-bridge"
+    },
+    {
+      "from": "amaphupho-dream-assistant",
+      "to": "amaphupho-dream-symbol-dictionary"
+    },
+    {
+      "from": "amaphupho-dream-assistant",
+      "to": "collection-node-art-institute-of-chicago-unoffic"
     }
   ]
 }
