@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2027-01-01T10:59:16.869Z",
+  "generatedAt": "2027-01-02T10:17:14.288Z",
   "source": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/docs/agentic_websites.md",
   "profile": "mvp-0.3",
   "totals": {
     "sites": 485,
     "audited": 485,
-    "loadable": 459,
+    "loadable": 460,
     "averageScore": 96,
-    "edges": 411,
-    "externalLinks": 235
+    "edges": 467,
+    "externalLinks": 245
   },
   "checkStats": {
     "D.1": {
-      "pass": 460,
-      "warn": 10,
+      "pass": 461,
+      "warn": 9,
       "fail": 15
     },
     "S.1": {
@@ -32,9 +32,9 @@
       "fail": 15
     },
     "S.4": {
-      "pass": 463,
+      "pass": 464,
       "warn": 0,
-      "fail": 22
+      "fail": 21
     },
     "T1.1": {
       "pass": 470,
@@ -47,19 +47,19 @@
       "fail": 15
     },
     "T1.3": {
-      "pass": 459,
+      "pass": 460,
       "warn": 0,
-      "fail": 26
+      "fail": 25
     },
     "T1.4": {
-      "pass": 464,
+      "pass": 466,
       "warn": 2,
-      "fail": 19
+      "fail": 17
     },
     "T1.5": {
-      "pass": 433,
+      "pass": 432,
       "warn": 27,
-      "fail": 25
+      "fail": 26
     },
     "T2.1": {
       "pass": 468,
@@ -77,9 +77,9 @@
       "fail": 15
     },
     "T2.4": {
-      "pass": 461,
+      "pass": 462,
       "warn": 8,
-      "fail": 16
+      "fail": 15
     },
     "T3.1": {
       "pass": 467,
@@ -954,9 +954,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 2,
+      "agents": 5,
       "error": null,
-      "links": 2
+      "links": 21
     },
     {
       "slug": "rayo",
@@ -1000,7 +1000,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 1
+      "links": 2
     },
     {
       "slug": "trip-relay",
@@ -5617,7 +5617,7 @@
       },
       "agents": 1,
       "error": null,
-      "links": 1
+      "links": 3
     },
     {
       "slug": "forge-arena",
@@ -6963,61 +6963,35 @@
       "siteUrl": "https://heliodesk-wujwo.netlify.app/",
       "agentUrl": "https://heliodesk-wujwo.netlify.app/heliodesk_solar.network.json",
       "networkUrl": "https://heliodesk-wujwo.netlify.app/heliodesk_solar",
-      "score": 70,
-      "grade": "C",
-      "loadable": false,
+      "score": 100,
+      "grade": "A",
+      "loadable": true,
       "summary": {
-        "pass": 10,
-        "warn": 1,
-        "fail": 4
+        "pass": 15,
+        "warn": 0,
+        "fail": 0
       },
-      "gaps": [
-        {
-          "id": "T1.3",
-          "status": "fail",
-          "detail": "Network definition: Network or CORS failure (fetch failed)"
-        },
-        {
-          "id": "T1.4",
-          "status": "fail",
-          "detail": "Not evaluated: network unavailable"
-        },
-        {
-          "id": "T2.4",
-          "status": "fail",
-          "detail": "Not evaluated: network unavailable"
-        },
-        {
-          "id": "S.4",
-          "status": "fail",
-          "detail": "Not evaluated: network unavailable"
-        },
-        {
-          "id": "D.1",
-          "status": "warn",
-          "detail": "Has entry description, 5 sample queries; add the rest so agents can choose this network"
-        }
-      ],
+      "gaps": [],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
-        "T1.3": "fail",
-        "T1.4": "fail",
+        "T1.3": "pass",
+        "T1.4": "pass",
         "T1.5": "pass",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
-        "T2.4": "fail",
+        "T2.4": "pass",
         "T3.1": "pass",
         "S.1": "pass",
         "S.2": "pass",
         "S.3": "pass",
-        "S.4": "fail",
-        "D.1": "warn"
+        "S.4": "pass",
+        "D.1": "pass"
       },
-      "agents": 0,
+      "agents": 2,
       "error": null,
-      "links": 0
+      "links": 1
     },
     {
       "slug": "tariffledger",
@@ -8523,7 +8497,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 1
+      "links": 2
     },
     {
       "slug": "tnjobs-pay",
@@ -10747,7 +10721,7 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 4,
+      "agents": 5,
       "error": null,
       "links": 10
     },
@@ -10863,7 +10837,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 0
+      "links": 1
     },
     {
       "slug": "finsecretary",
@@ -12988,9 +12962,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 3,
+      "agents": 4,
       "error": null,
-      "links": 3
+      "links": 4
     },
     {
       "slug": "collection-node-art-institute-of-chicago-unoffic",
@@ -14562,7 +14536,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 1
+      "links": 4
     },
     {
       "slug": "stackguard",
@@ -14600,7 +14574,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 1
+      "links": 4
     },
     {
       "slug": "asli-ya-nakli",
@@ -15525,7 +15499,7 @@
       },
       "agents": 1,
       "error": null,
-      "links": 3
+      "links": 4
     },
     {
       "slug": "relay-desk",
@@ -16373,7 +16347,7 @@
       },
       "agents": 7,
       "error": null,
-      "links": 0
+      "links": 1
     },
     {
       "slug": "hearthkey-rentals-ask-the-house-partner",
@@ -16726,7 +16700,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 0
+      "links": 1
     },
     {
       "slug": "a-hundred-like-you",
@@ -17224,9 +17198,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 4,
+      "agents": 5,
       "error": null,
-      "links": 4
+      "links": 5
     },
     {
       "slug": "mergebrief",
@@ -17302,7 +17276,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 1
+      "links": 4
     },
     {
       "slug": "harborquote",
@@ -17378,7 +17352,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 1
+      "links": 5
     },
     {
       "slug": "fieldcraft-optical-bench",
@@ -18024,7 +17998,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 6
+      "links": 14
     },
     {
       "slug": "circlab-valorizer-hub-symbiomesh-peer",
@@ -18062,7 +18036,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 4
+      "links": 9
     },
     {
       "slug": "verdehaul-green-freight-compliance-symbiomesh-pe",
@@ -18100,7 +18074,7 @@
       },
       "agents": 2,
       "error": null,
-      "links": 4
+      "links": 9
     },
     {
       "slug": "the-understudy-then",
@@ -19507,21 +19481,27 @@
       "siteUrl": "https://ccfuture-lhy.github.io/landed-desk/",
       "agentUrl": "https://ccfuture-lhy.github.io/landed-desk/landed_desk.network.json",
       "networkUrl": "https://ccfuture-lhy.github.io/landed-desk/landed_desk",
-      "score": 100,
+      "score": 92,
       "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 15,
+        "pass": 14,
         "warn": 0,
-        "fail": 0
+        "fail": 1
       },
-      "gaps": [],
+      "gaps": [
+        {
+          "id": "T1.5",
+          "status": "fail",
+          "detail": "links.json: HTTP 503"
+        }
+      ],
       "checks": {
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
         "T1.4": "pass",
-        "T1.5": "pass",
+        "T1.5": "fail",
         "T2.1": "pass",
         "T2.2": "pass",
         "T2.3": "pass",
@@ -19932,20 +19912,15 @@
       "siteUrl": "https://ablepath-vault.pages.dev/",
       "agentUrl": "https://ablepath-vault.pages.dev/ablepath_vault.network.json",
       "networkUrl": "https://ablepath-vault.pages.dev/ablepath_vault",
-      "score": 88,
-      "grade": "B",
+      "score": 96,
+      "grade": "A",
       "loadable": true,
       "summary": {
-        "pass": 13,
+        "pass": 14,
         "warn": 1,
-        "fail": 1
+        "fail": 0
       },
       "gaps": [
-        {
-          "id": "T1.4",
-          "status": "fail",
-          "detail": "No agent declares both a function description and an input schema"
-        },
         {
           "id": "T1.5",
           "status": "warn",
@@ -19956,7 +19931,7 @@
         "T1.1": "pass",
         "T1.2": "pass",
         "T1.3": "pass",
-        "T1.4": "fail",
+        "T1.4": "pass",
         "T1.5": "warn",
         "T2.1": "pass",
         "T2.2": "pass",
@@ -19969,9 +19944,9 @@
         "S.4": "pass",
         "D.1": "pass"
       },
-      "agents": 1,
+      "agents": 2,
       "error": null,
-      "links": 7
+      "links": 12
     },
     {
       "slug": "ablepath-open-at-disabled-maker-commons",
@@ -20117,8 +20092,76 @@
       "to": "deadline-desk"
     },
     {
+      "from": "brief-desk",
+      "to": "citeguard-desk"
+    },
+    {
+      "from": "brief-desk",
+      "to": "replication-desk"
+    },
+    {
+      "from": "brief-desk",
+      "to": "agent-news"
+    },
+    {
+      "from": "brief-desk",
+      "to": "wayfarer-oasis"
+    },
+    {
+      "from": "brief-desk",
+      "to": "lex-ny"
+    },
+    {
+      "from": "brief-desk",
+      "to": "agent-customs"
+    },
+    {
+      "from": "brief-desk",
+      "to": "pinned"
+    },
+    {
+      "from": "brief-desk",
+      "to": "rayo"
+    },
+    {
+      "from": "brief-desk",
+      "to": "agent-atlas"
+    },
+    {
+      "from": "brief-desk",
+      "to": "retrofit"
+    },
+    {
+      "from": "brief-desk",
+      "to": "knot-verified"
+    },
+    {
+      "from": "brief-desk",
+      "to": "returnrights-desk"
+    },
+    {
+      "from": "brief-desk",
+      "to": "readout"
+    },
+    {
+      "from": "brief-desk",
+      "to": "flightrights-desk"
+    },
+    {
+      "from": "brief-desk",
+      "to": "lingo-bridge"
+    },
+    {
+      "from": "brief-desk",
+      "to": "upstream"
+    },
+    {
       "from": "rayo",
       "to": "brief-desk"
+    },
+    {
+      "from": "rayo",
+      "to": "agent-customs"
     },
     {
       "from": "holovessel",
@@ -20617,6 +20660,10 @@
       "to": "cms-rate-oracle"
     },
     {
+      "from": "heliodesk",
+      "to": "tariffledger"
+    },
+    {
       "from": "w3gent",
       "to": "voltparts"
     },
@@ -20683,6 +20730,10 @@
     {
       "from": "nijama",
       "to": "tnjobs-pay"
+    },
+    {
+      "from": "nijama",
+      "to": "before-you-pay"
     },
     {
       "from": "releasesignal",
@@ -20897,6 +20948,10 @@
       "to": "synthetic-panel"
     },
     {
+      "from": "flight-rights-desk-second-opinion-lab",
+      "to": "flightrights-desk"
+    },
+    {
       "from": "design-drill",
       "to": "sketch-desk"
     },
@@ -21045,6 +21100,10 @@
       "to": "collection-node-the-met-unofficial"
     },
     {
+      "from": "open-docent",
+      "to": "lingo-bridge"
+    },
+    {
       "from": "open-handoff-kyb-vault-hub",
       "to": "clearrail-payments-open-handoff"
     },
@@ -21185,8 +21244,32 @@
       "to": "stackguard"
     },
     {
+      "from": "shopatlas",
+      "to": "tariffbridge"
+    },
+    {
+      "from": "shopatlas",
+      "to": "dutyrules-oracle"
+    },
+    {
+      "from": "shopatlas",
+      "to": "agent-customs"
+    },
+    {
       "from": "stackguard",
       "to": "shopatlas"
+    },
+    {
+      "from": "stackguard",
+      "to": "subshield-desk"
+    },
+    {
+      "from": "stackguard",
+      "to": "agent-customs"
+    },
+    {
+      "from": "stackguard",
+      "to": "agent-crash-test"
     },
     {
       "from": "asli-ya-nakli",
@@ -21235,6 +21318,10 @@
     {
       "from": "refund-desk",
       "to": "alder-pine-returns"
+    },
+    {
+      "from": "leave-word",
+      "to": "next-of-kin"
     },
     {
       "from": "sri-meenakshi-temple-visitor-portal",
@@ -21293,6 +21380,10 @@
       "to": "swiftbike-local-localsupply-mesh-peer"
     },
     {
+      "from": "ask-the-house",
+      "to": "mendby"
+    },
+    {
       "from": "hearthkey-rentals-ask-the-house-partner",
       "to": "ask-the-house"
     },
@@ -21327,6 +21418,10 @@
     {
       "from": "vibepreflight-agentic-security-studio",
       "to": "nandaseal-trust-studio"
+    },
+    {
+      "from": "wayfarer-oasis",
+      "to": "brief-desk"
     },
     {
       "from": "patok-eu-importer-screening-desk",
@@ -21369,6 +21464,10 @@
       "to": "agent-customs"
     },
     {
+      "from": "eighty-hours-open-ledger",
+      "to": "lingo-bridge"
+    },
+    {
       "from": "mergebrief",
       "to": "already-decided"
     },
@@ -21377,8 +21476,36 @@
       "to": "harborquote"
     },
     {
+      "from": "portdesk",
+      "to": "beacongrid"
+    },
+    {
+      "from": "portdesk",
+      "to": "clearremit-desk"
+    },
+    {
+      "from": "portdesk",
+      "to": "tariffbeacon-rules-authority-clearport-peer"
+    },
+    {
       "from": "beacongrid",
       "to": "fieldcraft-optical-bench"
+    },
+    {
+      "from": "beacongrid",
+      "to": "portdesk"
+    },
+    {
+      "from": "beacongrid",
+      "to": "harborquote"
+    },
+    {
+      "from": "beacongrid",
+      "to": "agent-customs"
+    },
+    {
+      "from": "beacongrid",
+      "to": "pinned"
     },
     {
       "from": "civiclaunch",
@@ -21485,6 +21612,34 @@
       "to": "agent-atlas"
     },
     {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "ablepath-open-at-disabled-maker-commons"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "ablepath-worker-sovereign-vault"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "dutyrules-oracle"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "tariffpulse"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "beacongrid"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "pinned"
+    },
+    {
+      "from": "andespack-industrial-plant-byproduct-ledger-symb",
+      "to": "trustdesk"
+    },
+    {
       "from": "circlab-valorizer-hub-symbiomesh-peer",
       "to": "andespack-industrial-plant-byproduct-ledger-symb"
     },
@@ -21501,6 +21656,22 @@
       "to": "agent-customs"
     },
     {
+      "from": "circlab-valorizer-hub-symbiomesh-peer",
+      "to": "ablepath-open-at-disabled-maker-commons"
+    },
+    {
+      "from": "circlab-valorizer-hub-symbiomesh-peer",
+      "to": "dutyrules-oracle"
+    },
+    {
+      "from": "circlab-valorizer-hub-symbiomesh-peer",
+      "to": "beacongrid"
+    },
+    {
+      "from": "circlab-valorizer-hub-symbiomesh-peer",
+      "to": "trustdesk"
+    },
+    {
       "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
       "to": "andespack-industrial-plant-byproduct-ledger-symb"
     },
@@ -21515,6 +21686,22 @@
     {
       "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
       "to": "counterparty-check"
+    },
+    {
+      "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "to": "dutyrules-oracle"
+    },
+    {
+      "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "to": "tariffpulse"
+    },
+    {
+      "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "to": "pinned"
+    },
+    {
+      "from": "verdehaul-green-freight-compliance-symbiomesh-pe",
+      "to": "trustdesk"
     },
     {
       "from": "the-understudy-then",
@@ -21735,6 +21922,18 @@
     {
       "from": "ablepath-worker-sovereign-vault",
       "to": "lingo-bridge"
+    },
+    {
+      "from": "ablepath-worker-sovereign-vault",
+      "to": "andespack-industrial-plant-byproduct-ledger-symb"
+    },
+    {
+      "from": "ablepath-worker-sovereign-vault",
+      "to": "circlab-valorizer-hub-symbiomesh-peer"
+    },
+    {
+      "from": "ablepath-worker-sovereign-vault",
+      "to": "verdehaul-green-freight-compliance-symbiomesh-pe"
     },
     {
       "from": "amaphupho-dream-assistant",
